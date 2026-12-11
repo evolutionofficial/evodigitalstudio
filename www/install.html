@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara install aplikasi Evo · Evolution Digital Studio</title>
+<meta name="description" content="Cara memasang aplikasi Evo di iPhone dan Android.">
+<meta name="theme-color" content="#05070F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="/lang.js"></script>
+<style>
+:root{--bg:#05070F;--card:#0B1220;--line:#1A2740;--text:#E8EEF9;--muted:#AEBBD0;--orange:#FF9A3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:#FFB870}
+html[data-lang=id] [lang=en],html[data-lang=en] [lang=id]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 4px;color:var(--muted);text-decoration:none;font-size:15px}
+.langs{display:inline-flex;border:1px solid #2A3A57;border-radius:999px;padding:3px}
+.langs button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.langs button[aria-pressed=true]{background:var(--orange);color:#05070F}
+h1{font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.15;margin:28px 0 8px}
+.lead{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.tabs{display:flex;gap:8px;margin:28px 0 8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;font-size:15px;padding:12px 20px;border-radius:999px;border:1px solid #2A3A57;background:none;color:var(--text);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--card);border-color:var(--orange);color:#fff}
+.panel[hidden]{display:none}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px}
+.step{display:flex;flex-direction:column;gap:14px;align-items:center}
+.cap{display:flex;gap:10px;align-items:flex-start;width:100%;max-width:250px}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#05070F;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.cap p{margin:3px 0 0;font-size:15px;line-height:1.5}
+.note{margin-top:32px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.6}
+.note b{color:var(--text)}
+footer{border-top:1px solid #141F33;color:#8593AA;font-size:14px}
+footer .wrap{padding-top:20px;padding-bottom:24px}
+
+/* ---------- phone mockups ---------- */
+.phone{position:relative;width:236px;height:490px;border-radius:40px;padding:9px;background:#1b1d22;box-shadow:0 0 0 1.5px #3a3d45 inset,0 18px 40px rgba(0,0,0,.45)}
+.phone.android{border-radius:30px;padding:8px}
+.scr{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;color:#111;font-family:-apple-system,"SF Pro Text",Roboto,Inter,system-ui,sans-serif}
+.android .scr{border-radius:23px;font-family:Roboto,Inter,system-ui,sans-serif}
+.tap{position:absolute;width:38px;height:38px;border-radius:50%;border:3px solid var(--orange);box-shadow:0 0 0 6px rgba(255,154,61,.28);pointer-events:none;z-index:9;transform:translate(-50%,-50%)}
+.hl{outline:3px solid var(--orange);outline-offset:-3px;border-radius:10px}
+/* status bars */
+.ios-status{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12px;font-weight:600}
+.island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:22px;border-radius:12px;background:#000}
+.sicons{display:flex;gap:4px;align-items:center}
+.and-status{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:11px;font-weight:500}
+.punch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:#000}
+/* fake app page */
+.app{position:absolute;left:0;right:0;background:#111318;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.app img{width:64px;height:64px;border-radius:15px}
+.app b{font-size:16px}
+.app span{font-size:11px;color:#9aa3b2}
+.app .ln{width:70%;height:7px;border-radius:4px;background:#262a33}
+/* iOS safari bottom bar (iOS 26 compact) */
+.sbar{position:absolute;left:10px;right:10px;bottom:22px;display:flex;align-items:center;gap:8px;z-index:3}
+.glass{background:rgba(245,245,247,.86);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 14px rgba(0,0,0,.18);color:#111}
+.sbtn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.surl{flex:1;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:96px;height:4px;border-radius:3px;background:#111;z-index:4}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:5}
+/* iOS popover menu */
+.pop{position:absolute;right:12px;bottom:72px;width:170px;border-radius:18px;z-index:6;padding:6px 0;font-size:13px}
+.pop div{display:flex;align-items:center;justify-content:space-between;padding:9px 14px}
+.pop div+div{border-top:1px solid rgba(0,0,0,.07)}
+/* iOS share sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;top:96px;background:#f2f2f7;border-radius:22px 22px 0 0;z-index:6;padding:10px 10px 0;font-size:12.5px}
+.grab{width:36px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 10px}
+.shead{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:8px}
+.shead img{width:34px;height:34px;border-radius:8px}
+.shead small{display:block;color:#8e8e93;font-size:10.5px}
+.srow{display:flex;gap:10px;margin:12px 0;overflow:hidden}
+.srow i{flex:none;width:44px;height:44px;border-radius:12px;background:#dcdce1;display:block}
+.slist{background:#fff;border-radius:12px;overflow:hidden}
+.slist div{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.slist div+div{border-top:1px solid #e5e5ea}
+/* iOS add dialog */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 10px 10px;font-size:12.5px;white-space:nowrap}
+.nav b{font-size:12px}
+.nav .blue{color:#0a84ff}
+.form{margin:0 12px;background:#fff;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+.form img{width:46px;height:46px;border-radius:11px}
+.form .f{flex:1;font-size:12.5px}
+.form .f div{padding:5px 0}
+.form .f div+div{border-top:1px solid #e5e5ea;color:#8e8e93}
+.toggle{margin:14px 12px 0;background:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.sw{width:40px;height:24px;border-radius:12px;background:#34c759;position:relative}
+.sw:after{content:"";position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.hint{margin:6px 18px 0;color:#8e8e93;font-size:10.5px;line-height:1.4}
+/* home screens */
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#2b3a67,#14182b 55%,#3a1e2e);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:54px 14px 0}
+.ic{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px}
+.ic i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:block}
+.ic img{width:44px;height:44px;border-radius:12px}
+.android .ic i,.android .ic img{border-radius:50%}
+.dock{position:absolute;left:10px;right:10px;bottom:20px;height:64px;border-radius:24px;background:rgba(255,255,255,.18);display:flex;justify-content:space-around;align-items:center}
+.dock i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.25);display:block}
+/* android chrome */
+.cbar{display:flex;align-items:center;gap:8px;padding:6px 8px 8px;background:#fff}
+.omni{flex:1;height:34px;border-radius:17px;background:#eef1f6;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12.5px;color:#202124}
+.cbtn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex:none;color:#444}
+.tabsq{width:16px;height:16px;border:2px solid #444;border-radius:4px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.navbar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:84px;height:4px;border-radius:3px;background:#222;z-index:4}
+.cmenu{position:absolute;top:30px;right:6px;width:180px;background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.3);z-index:6;font-size:12.5px;padding:4px 0}
+.cmenu .icons{display:flex;justify-content:space-around;padding:8px 6px 10px;border-bottom:1px solid #e8eaed;color:#444}
+.cmenu .it{display:flex;align-items:center;gap:12px;padding:9px 14px;color:#202124}
+.cmenu .it svg{flex:none;color:#5f6368}
+.dlg{position:absolute;left:14px;right:14px;top:150px;background:#f3f6fc;border-radius:24px;z-index:6;padding:20px 18px 14px;color:#1f1f1f}
+.dlg h4{margin:0 0 14px;font-size:16px;font-weight:500}
+.dlg .row{display:flex;gap:12px;align-items:center}
+.dlg img{width:44px;height:44px;border-radius:50%}
+.dlg .row div{font-size:13px}
+.dlg .row small{display:block;color:#5f6368;font-size:11px;margin-top:2px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:6px;margin-top:20px;font-size:13px;font-weight:500;color:#0b57d0}
+.dlg .acts span{padding:9px 12px;border-radius:18px}
+.toast{position:absolute;left:12px;right:12px;bottom:70px;background:#303030;color:#fff;border-radius:8px;padding:10px 12px;font-size:11.5px;z-index:6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a class="back" href="/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span lang="id">Kembali</span><span lang="en">Back</span></a>
+<div class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+</div>
+
+<h1><span lang="id">Cara install aplikasi Evo</span><span lang="en">How to install Evo apps</span></h1>
+<p class="lead"><span lang="id">Pasang di layar utama HP kamu, lalu buka seperti aplikasi biasa. Gratis, tanpa App Store atau Play Store. Contoh di bawah pakai EvoLyric; caranya sama untuk semua aplikasi Evo.</span><span lang="en">Put it on your home screen and open it like any other app. Free, no App Store or Play Store needed. The example uses EvoLyric; it works the same for every Evo app.</span></p>
+
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
+<button type="button" role="tab" id="t-and" aria-controls="p-and" aria-selected="false">Android</button>
+</div>
+
+<!-- ================= iPhone ================= -->
+<section class="panel" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+<ol class="steps">
+
+<li class="step">
+<div class="phone" aria-hidden="true"><div class="scr">
+<div class="island"></div>
+<div class="ios-status"><span>9:41</span><span class="sicons"><svg width="15" height="10" viewBox="0 0 15 10"><rect x="0" y="6" width="3" height="4" rx="1"/><rect x="4" y="4" width="3" height="6" rx="1"/><rect x="8" y="2" width="3" height="8" rx="1"/><rect x="12" y="0" width="3" height="10" rx="1"/></svg><svg width="22" height="11" viewBox="0 0 22 11"><rect x=".5" y=".5" width="18" height="10" rx="3" fill="none" stroke="#111" opacity=".5"/><rect x="2" y="2" width="14" height="7" rx="1.5"/><rect x="19.5" y="3.5" width="1.5" height="4" rx=".7" opacity=".5"/></svg></span></div>
+<div class="app" style="top:40px;bottom:0"><img src="/icons/evolyric.png" alt=""><b>EvoLyric</b><div class="ln"></div><div class="ln" style="width:55%"></div><div class="ln" style="width:62%"></div></div>
+<div class="sbar"><div class="sbtn glass"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></div><div class="surl glass"><svg width="11" height="11" viewBox="0 0 24 24" fill="#111"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>evolyric.com</div><div class="sbtn glass"><svg width="18" height="4" viewBox="0 0 18 4" fill="#111"><circle cx="2" cy="2" r="2"/><circle cx="9" cy="2" r="2"/><circle cx="16" cy="2" r="2"/></svg></div></div>
+<div class="tap" style="left:188px;top:430px"></div>
+<div class="homebar"></div>
+</div></div>
+<div class="cap"><span class="num">1</span><p><span lang="id">Buka aplikasinya di <b>Safari</b>, lalu ketuk <b>•••</b> di bilah bawah.</span><span lang="en">Open the app in <b>Safari</b>, then tap <b>•••</b> in the bottom bar.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone" aria-hidden="true"><div class="scr">
+<div class="island"></div>
+<div class="ios-status"><span>9:41</span><span></span></div>
+<div class="app" style="top:40px;bottom:0"><img src="/icons/evolyric.png" alt=""><b>EvoLyric</b></div>
+<div class="dim"></div>
+<div class="pop glass">
+<div class="hl"><span lang="id">Bagikan</span><span lang="en">Share</span><svg width="14" height="16" viewBox="0 0 24 26" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2M7 7l5-5 5 5"/><path d="M8 11H5v13h14V11h-3"/></svg></div>
+<div><span lang="id">Tambah Penanda</span><span lang="en">Add Bookmark</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 4h16v16H4z"/></svg></div>
+<div><span lang="id">Daftar Bacaan</span><span lang="en">Reading List</span><svg width="16" height="10" viewBox="0 0 24 14" fill="none" stroke="#111" stroke-width="2"><circle cx="6" cy="7" r="4"/><circle cx="18" cy="7" r="4"/></svg></div>
+<div><span lang="id">Tab Baru</span><span lang="en">New Tab</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></div>
+</div>
+<div class="tap" style="left:186px;top:271px"></div>
+<div class="sbar" style="z-index:6"><div class="sbtn glass"></div><div class="surl glass">evolyric.com</div><div class="sbtn glass"><svg width="18" height="4" viewBox="0 0 18 4" fill="#111"><circle cx="2" cy="2" r="2"/><circle cx="9" cy="2" r="2"/><circle cx="16" cy="2" r="2"/></svg></div></div>
+<div class="homebar"></div>
+</div></div>
+<div class="cap"><span class="num">2</span><p><span lang="id">Ketuk <b>Bagikan</b>.</span><span lang="en">Tap <b>Share</b>.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone" aria-hidden="true"><div class="scr">
+<div class="island"></div>
+<div class="ios-status"><span>9:41</span><span></span></div>
+<div class="app" style="top:40px;bottom:0"></div>
+<div class="dim"></div>
+<div class="sheet">
+<div class="grab"></div>
+<div class="shead"><img src="/icons/evolyric.png" alt=""><div><b>EvoLyric</b><small>evolyric.com</small></div></div>
+<div class="srow"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="slist">
+<div><span lang="id">Salin</span><span lang="en">Copy</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg></div>
+<div><span lang="id">Tambah ke Favorit</span><span lang="en">Add to Favorites</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg></div>
+<div class="hl"><b lang="id" style="font-weight:600">Tambahkan ke Layar Utama</b><b lang="en" style="font-weight:600">Add to Home Screen</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></div>
+<div><span lang="id">Cari di Halaman</span><span lang="en">Find on Page</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></div>
+</div>
+</div>
+<div class="tap" style="left:200px;top:347px"></div>
+<div class="homebar"></div>
+</div></div>
+<div class="cap"><span class="num">3</span><p><span lang="id">Geser ke bawah, ketuk <b>Tambahkan ke Layar Utama</b>.</span><span lang="en">Scroll down and tap <b>Add to Home Screen</b>.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone" aria-hidden="true"><div class="scr" style="background:#f2f2f7">
+<div class="island"></div>
+<div class="ios-status"><span>9:41</span><span></span></div>
+<div class="nav"><span class="blue" lang="id">Batal</span><span class="blue" lang="en">Cancel</span><b lang="id">Tambah ke Layar Utama</b><b lang="en">Add to Home Screen</b><b class="blue hl" style="padding:4px 6px" lang="id">Tambah</b><b class="blue hl" style="padding:4px 6px" lang="en">Add</b></div>
+<div class="form"><img src="/icons/evolyric.png" alt=""><div class="f"><div>EvoLyric</div><div>https://evolyric.com</div></div></div>
+<div class="toggle"><span lang="id">Buka sebagai App Web</span><span lang="en">Open as Web App</span><span class="sw"></span></div>
+<p class="hint"><span lang="id">Biarkan tetap menyala.</span><span lang="en">Leave this on.</span></p>
+<div class="tap" style="left:196px;top:56px"></div>
+<div class="homebar"></div>
+</div></div>
+<div class="cap"><span class="num">4</span><p><span lang="id">Biarkan <b>Buka sebagai App Web</b> menyala, lalu ketuk <b>Tambah</b>.</span><span lang="en">Keep <b>Open as Web App</b> on, then tap <b>Add</b>.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone" aria-hidden="true"><div class="scr">
+<div class="home">
+<div class="island"></div>
+<div class="ios-status" style="color:#fff"><span>9:41</span><span></span></div>
+<div class="grid" style="padding-top:20px"><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><img class="hl" src="/icons/evolyric.png" alt=""><span>EvoLyric</span></div></div>
+<div class="dock"><i></i><i></i><i></i><i></i></div>
+<div class="homebar" style="background:#fff"></div>
+</div>
+</div></div>
+<div class="cap"><span class="num">5</span><p><span lang="id">Selesai! Ikonnya ada di layar utama. Buka dari situ, tampil penuh tanpa bilah Safari.</span><span lang="en">Done! The icon is on your home screen. Open it from there, full screen without Safari's bars.</span></p></div>
+</li>
+
+</ol>
+<p class="note"><span lang="id"><b>Tidak ada pilihan "Tambahkan ke Layar Utama"?</b> Pastikan kamu pakai Safari. Di daftar Bagikan, geser paling bawah dan ketuk <b>Edit Tindakan</b> untuk memunculkannya. Di iOS lama, tombol Bagikan langsung ada di bilah bawah (kotak dengan panah ke atas).</span><span lang="en"><b>No "Add to Home Screen" option?</b> Make sure you're in Safari. In the Share list, scroll to the bottom and tap <b>Edit Actions</b> to show it. On older iOS, the Share button sits right in the bottom bar (a square with an up arrow).</span></p>
+</section>
+
+<!-- ================= Android ================= -->
+<section class="panel" id="p-and" role="tabpanel" aria-labelledby="t-and" hidden>
+<ol class="steps">
+
+<li class="step">
+<div class="phone android" aria-hidden="true"><div class="scr">
+<div class="punch"></div>
+<div class="and-status"><span>9:41</span><span class="sicons"><svg width="12" height="10" viewBox="0 0 12 10"><path d="M0 10L12 0v10z"/></svg><svg width="8" height="12" viewBox="0 0 8 12"><rect x="1" y="0" width="6" height="2"/><rect x="0" y="2" width="8" height="10" rx="1"/></svg></span></div>
+<div class="cbar"><div class="cbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#444" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg></div><div class="omni"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2"><path d="M4 7h10M4 17h6"/><circle cx="17" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg>evolyric.com</div><div class="cbtn"><span class="tabsq">2</span></div><div class="cbtn"><svg width="4" height="16" viewBox="0 0 4 16" fill="#444"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="8" r="2"/><circle cx="2" cy="14" r="2"/></svg></div></div>
+<div class="app" style="top:74px;bottom:0"><img src="/icons/evolyric.png" alt=""><b>EvoLyric</b><div class="ln"></div><div class="ln" style="width:55%"></div><div class="ln" style="width:62%"></div></div>
+<div class="tap" style="left:196px;top:48px"></div>
+<div class="navbar" style="background:#ddd"></div>
+</div></div>
+<div class="cap"><span class="num">1</span><p><span lang="id">Buka aplikasinya di <b>Chrome</b>, lalu ketuk <b>⋮</b> di kanan atas.</span><span lang="en">Open the app in <b>Chrome</b>, then tap <b>⋮</b> at the top right.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone android" aria-hidden="true"><div class="scr">
+<div class="punch"></div>
+<div class="and-status"><span>9:41</span><span></span></div>
+<div class="app" style="top:26px;bottom:0"><img src="/icons/evolyric.png" alt=""></div>
+<div class="cmenu">
+<div class="icons"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
+<div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span lang="id">Tab baru</span><span lang="en">New tab</span></div>
+<div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span lang="id">Histori</span><span lang="en">History</span></div>
+<div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span lang="id">Download</span><span lang="en">Downloads</span></div>
+<div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span lang="id">Bagikan…</span><span lang="en">Share…</span></div>
+<div class="it hl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 11h6"/></svg><b lang="id" style="font-weight:600">Tambahkan ke layar utama</b><b lang="en" style="font-weight:600">Add to home screen</b></div>
+<div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span lang="id">Setelan</span><span lang="en">Settings</span></div>
+</div>
+<div class="tap" style="left:178px;top:225px"></div>
+<div class="navbar" style="background:#ddd"></div>
+</div></div>
+<div class="cap"><span class="num">2</span><p><span lang="id">Ketuk <b>Tambahkan ke layar utama</b>. Kadang tertulis <b>Instal aplikasi</b>.</span><span lang="en">Tap <b>Add to home screen</b>. It may say <b>Install app</b> instead.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone android" aria-hidden="true"><div class="scr">
+<div class="punch"></div>
+<div class="and-status"><span>9:41</span><span></span></div>
+<div class="app" style="top:26px;bottom:0"><img src="/icons/evolyric.png" alt=""></div>
+<div class="dim" style="background:rgba(0,0,0,.45)"></div>
+<div class="dlg">
+<h4 lang="id">Instal aplikasi</h4><h4 lang="en">Install app</h4>
+<div class="row"><img src="/icons/evolyric.png" alt=""><div>EvoLyric<small>evolyric.com</small></div></div>
+<div class="acts"><span lang="id">Batal</span><span lang="en">Cancel</span><span class="hl" lang="id">Instal</span><span class="hl" lang="en">Install</span></div>
+</div>
+<div class="tap" style="left:178px;top:282px"></div>
+<div class="navbar" style="background:#ddd"></div>
+</div></div>
+<div class="cap"><span class="num">3</span><p><span lang="id">Ketuk <b>Instal</b>.</span><span lang="en">Tap <b>Install</b>.</span></p></div>
+</li>
+
+<li class="step">
+<div class="phone android" aria-hidden="true"><div class="scr">
+<div class="home">
+<div class="punch"></div>
+<div class="and-status" style="color:#fff"><span>9:41</span><span></span></div>
+<div class="grid" style="padding-top:20px"><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><i></i></div><div class="ic"><img class="hl" style="border-radius:50%" src="/icons/evolyric.png" alt=""><span>EvoLyric</span></div></div>
+<div class="toast"><span lang="id">EvoLyric ditambahkan ke layar utama</span><span lang="en">EvoLyric added to home screen</span></div>
+<div class="dock" style="border-radius:32px"><i style="border-radius:50%"></i><i style="border-radius:50%"></i><i style="border-radius:50%"></i><i style="border-radius:50%"></i></div>
+<div class="navbar" style="background:#fff"></div>
+</div>
+</div></div>
+<div class="cap"><span class="num">4</span><p><span lang="id">Selesai! Ikonnya muncul di layar utama dan daftar aplikasi.</span><span lang="en">Done! The icon shows up on your home screen and in your app list.</span></p></div>
+</li>
+
+</ol>
+<p class="note"><span lang="id"><b>Pakai HP Samsung?</b> Di Samsung Internet, ketuk <b>≡</b> di kanan bawah, lalu <b>Tambahkan halaman ke</b> → <b>Layar utama</b>. Paling gampang tetap pakai Chrome.</span><span lang="en"><b>On a Samsung phone?</b> In Samsung Internet, tap <b>≡</b> at the bottom right, then <b>Add page to</b> → <b>Home screen</b>. Chrome is still the easiest.</span></p>
+</section>
+
+<p class="note" style="margin-top:20px"><span lang="id">Gambar di atas adalah ilustrasi; tampilan bisa sedikit beda tergantung versi HP dan browser.</span><span lang="en">The pictures above are illustrations; your screen may look slightly different depending on your phone and browser version.</span></p>
+</div>
+<footer><div class="wrap">© 2026 Evolution Digital Studio · Jeffry Ferdian</div></footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(id){tabs.forEach(function(t){var on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id);});});
+  var ua=navigator.userAgent||'';
+  if(/android/i.test(ua)) show('t-and');
+  if(location.hash==='#android') show('t-and');
+  if(location.hash==='#iphone') show('t-ios');
+})();
+</script>
+</body>
+</html>
