@@ -13,7 +13,11 @@
 body{margin:0;background:#05070F}
 a{color:#7CC4FF}a:hover{color:#B9E0FF}
 @keyframes evospin{to{transform:rotate(360deg)}}
-.evo-rings{transform-origin:100px 100px;animation:evospin 14s linear infinite}
+@keyframes evospinr{to{transform:rotate(-360deg)}}
+.ring-a,.ring-b,.ring-c{transform-origin:100px 100px}
+.ring-a{animation:evospin 16s linear infinite}
+.ring-b{animation:evospinr 5s linear infinite}
+.ring-c{animation:evospin 28s linear infinite}
 .evo-card{transition:transform .2s ease, box-shadow .2s ease}
 .evo-card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(46,140,255,.55),0 18px 50px rgba(46,140,255,.22)}
 </style>
@@ -24,7 +28,7 @@ a{color:#7CC4FF}a:hover{color:#B9E0FF}
 
 <header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #E8EEF9">
-<svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="dl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C8D0DB"/><stop offset=".55" stop-color="#8E99AA"/><stop offset="1" stop-color="#525C6C"/></radialGradient></defs><circle cx="100" cy="100" r="56" fill="url(#dl)"/><rect x="70" y="73" width="60" height="10" rx="2" fill="#0B1220"/><path d="M130 90 H70 V129 H130 V119 H80 V100 H130 Z" fill="#0B1220"/><circle cx="100" cy="100" r="68" fill="none" stroke="#2E8CFF" stroke-width="5"/><g class="evo-rings"><circle cx="100" cy="100" r="84" fill="none" stroke="#2E8CFF" stroke-width="4" stroke-dasharray="70 22"/><circle cx="100" cy="100" r="95" fill="none" stroke="#6FB6FF" stroke-width="2.5" stroke-dasharray="30 40"/></g></svg>
+<svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="dl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C8D0DB"/><stop offset=".55" stop-color="#8E99AA"/><stop offset="1" stop-color="#525C6C"/></radialGradient></defs><circle cx="100" cy="100" r="56" fill="url(#dl)"/><rect x="70" y="73" width="60" height="10" rx="2" fill="#0B1220"/><path d="M130 90 H70 V129 H130 V119 H80 V100 H130 Z" fill="#0B1220"/><circle cx="100" cy="100" r="66" fill="none" stroke="#FF9A3D" stroke-width="5"/><circle class="ring-a" cx="100" cy="100" r="78" fill="none" stroke="#FF9A3D" stroke-width="4" stroke-dasharray="70 22"/><circle class="ring-b" cx="100" cy="100" r="88" fill="none" stroke="#FFB870" stroke-width="3" stroke-dasharray="30 40"/><circle class="ring-c" cx="100" cy="100" r="97" fill="none" stroke="#FF9A3D" stroke-opacity=".6" stroke-width="2" stroke-dasharray="14 26"/></svg>
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .02em">Evolution<span style="color: #6FB6FF; font-weight: 500"> Digital Studio</span></span>
 </a>
 <nav style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -46,7 +50,7 @@ a{color:#7CC4FF}a:hover{color:#B9E0FF}
 </div>
 </div>
 <div style="flex: 1 1 360px; display: flex; justify-content: center">
-<svg width="380" height="380" viewBox="0 0 200 200" role="img" aria-label="Logo Evolution"><defs><radialGradient id="hl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C8D0DB"/><stop offset=".55" stop-color="#8E99AA"/><stop offset="1" stop-color="#525C6C"/></radialGradient><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2E8CFF" stop-opacity=".35"/><stop offset="1" stop-color="#2E8CFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="100" fill="url(#glow)"/><circle cx="100" cy="100" r="50" fill="url(#hl)"/><rect x="72" y="75" width="56" height="9" rx="2" fill="#0B1220"/><path d="M128 90 H72 V126 H128 V117 H81 V99 H128 Z" fill="#0B1220"/><circle cx="100" cy="100" r="60" fill="none" stroke="#2E8CFF" stroke-width="3"/><g class="evo-rings"><circle cx="100" cy="100" r="74" fill="none" stroke="#2E8CFF" stroke-width="3" stroke-dasharray="80 26"/><circle cx="100" cy="100" r="84" fill="none" stroke="#6FB6FF" stroke-width="1.6" stroke-dasharray="34 46"/><circle cx="100" cy="100" r="92" fill="none" stroke="#2E8CFF" stroke-opacity=".5" stroke-width="1" stroke-dasharray="12 30"/></g></svg>
+<svg width="380" height="380" viewBox="0 0 200 200" role="img" aria-label="Logo Evolution"><defs><radialGradient id="hl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#C8D0DB"/><stop offset=".55" stop-color="#8E99AA"/><stop offset="1" stop-color="#525C6C"/></radialGradient><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF9A3D" stop-opacity=".28"/><stop offset="1" stop-color="#FF9A3D" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="100" fill="url(#glow)"/><circle cx="100" cy="100" r="50" fill="url(#hl)"/><rect x="72" y="75" width="56" height="9" rx="2" fill="#0B1220"/><path d="M128 90 H72 V126 H128 V117 H81 V99 H128 Z" fill="#0B1220"/><circle cx="100" cy="100" r="60" fill="none" stroke="#FF9A3D" stroke-width="3"/><circle class="ring-a" cx="100" cy="100" r="74" fill="none" stroke="#FF9A3D" stroke-width="3" stroke-dasharray="80 26"/><circle class="ring-b" cx="100" cy="100" r="84" fill="none" stroke="#FFB870" stroke-width="1.8" stroke-dasharray="34 46"/><circle class="ring-c" cx="100" cy="100" r="92" fill="none" stroke="#FF9A3D" stroke-opacity=".6" stroke-width="1.2" stroke-dasharray="12 30"/></svg>
 </div>
 </section>
 
