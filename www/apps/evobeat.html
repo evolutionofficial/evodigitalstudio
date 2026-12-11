@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoBeat · Evolution Digital Studio</title>
+<meta name="description" content="EvoBeat membantu drummer main tanpa kertas. Partitur drum, kotak birama, dan metronom ada di satu layar, per section lagu. Lagunya satu library dengan EvoLyric dan EvoChord, jadi satu band bisa pakai lagu yang sama.">
+<meta name="theme-color" content="#05070F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="EvoBeat"><meta property="og:description" content="Chart drummer untuk panggung."><meta property="og:image" content="/icons/evobeat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<script src="/lang.js"></script>
+<style>:root{--bg:#05070F;--card:#0B1220;--line:#1A2740;--text:#E8EEF9;--muted:#AEBBD0;--orange:#FF9A3D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+html[data-lang=id] [lang=en],html[data-lang=en] [lang=id]{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 4px;color:var(--muted);text-decoration:none;font-size:15px}
+.back:hover{color:#fff}
+.langs{display:inline-flex;border:1px solid #2A3A57;border-radius:999px;padding:3px}
+.langs button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.langs button[aria-pressed=true]{background:var(--orange);color:#05070F}
+.hero{display:flex;gap:20px;align-items:center;margin:28px 0 0}
+.hero img{width:88px;height:88px;border-radius:22px;box-shadow:0 10px 36px rgba(255,154,61,.22);flex:none}
+h1{font-family:'Space Grotesk',sans-serif;font-size:38px;line-height:1.1;margin:0}
+.tag{margin:6px 0 0;color:var(--muted);font-size:17px;line-height:1.5}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;min-height:48px}
+.btn.pri{background:var(--orange);color:#05070F}
+.btn.pri:hover{background:#FFB870}
+.btn.sec{border:1px solid #2A3A57;color:var(--text)}
+.btn.sec:hover{border-color:var(--orange)}
+h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin:48px 0 14px}
+.about{margin:0;font-size:17px;line-height:1.7;color:#D3DCEB;max-width:720px}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 16px;margin:0 -20px;scrollbar-width:thin}
+.gal figure{margin:0;flex:none;width:212px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ph{width:212px;border-radius:34px;padding:9px;background:#1B1F27;border:1px solid #2C3340;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.ph img{display:block;width:100%;height:auto;border-radius:26px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+figcaption{font-size:14px;color:var(--muted);text-align:center}
+.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 18px 54px;position:relative}
+.feats li svg{position:absolute;left:18px;top:19px}
+.feats b{display:block;font-size:16px;margin-bottom:4px;color:#fff}
+.feats p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.end{margin-top:48px;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.end img{width:56px;height:56px;border-radius:16px}
+.end div{flex:1;min-width:180px}
+.end b{font-size:18px;font-family:'Space Grotesk',sans-serif}
+.end p{margin:4px 0 0;color:var(--muted);font-size:15px}
+footer{border-top:1px solid #141F33;color:#8593AA;font-size:14px}
+footer .wrap{padding-top:20px;padding-bottom:24px}
+@media (max-width:520px){h1{font-size:32px}.hero img{width:72px;height:72px;border-radius:18px}.hero{gap:16px}.cta .btn{width:100%;justify-content:center}.end .btn{width:100%;justify-content:center}}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span lang="id">Semua aplikasi</span><span lang="en">All apps</span></a>
+<div class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div>
+<div class="hero"><img src="/icons/evobeat.png" alt="Ikon EvoBeat"><div><h1>EvoBeat</h1><p class="tag"><span lang="id">Chart drummer untuk panggung.</span><span lang="en">Drum charts for the stage.</span></p></div></div>
+<div class="cta"><a class="btn pri" href="https://evobeat.evolution-official-id.workers.dev/"><span lang="id">Buka EvoBeat</span><span lang="en">Open EvoBeat</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn sec" href="/install.html"><span lang="id">Cara install di HP</span><span lang="en">How to install</span></a></div>
+<h2><span lang="id">Apa itu EvoBeat?</span><span lang="en">What is EvoBeat?</span></h2>
+<p class="about"><span lang="id">EvoBeat membantu drummer main tanpa kertas. Partitur drum, kotak birama, dan metronom ada di satu layar, per section lagu. Lagunya satu library dengan EvoLyric dan EvoChord, jadi satu band bisa pakai lagu yang sama.</span><span lang="en">EvoBeat lets drummers play without paper charts. Drum notation, bar boxes and a metronome sit on one screen, section by section. Songs share one library with EvoLyric and EvoChord, so the whole band works from the same songs.</span></p>
+<h2><span lang="id">Tampilan</span><span lang="en">Screenshots</span></h2>
+<div class="gal"><figure><div class="ph"><img src="/shots/evobeat-1.webp" width="390" height="844" loading="lazy" alt="Song mode"></div><figcaption><span lang="id">Song mode</span><span lang="en">Song mode</span></figcaption></figure><figure><div class="ph"><img src="/shots/evobeat-2.webp" width="390" height="844" loading="lazy" alt="Notation &amp; bar boxes"></div><figcaption><span lang="id">Partitur &amp; kotak birama</span><span lang="en">Notation &amp; bar boxes</span></figcaption></figure><figure><div class="ph"><img src="/shots/evobeat-3.webp" width="390" height="844" loading="lazy" alt="Song library"></div><figcaption><span lang="id">Library lagu</span><span lang="en">Song library</span></figcaption></figure></div>
+<h2><span lang="id">Fitur unggulan</span><span lang="en">Highlights</span></h2>
+<ul class="feats"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Song mode</span><span lang="en">Song mode</span></b><p><span lang="id">Chip section, lampu ketukan, partitur drum, dan kotak birama yang menunjukkan bar sekarang dan berikutnya.</span><span lang="en">Section chips, beat lights, drum notation and bar boxes showing the current and next bar.</span></p></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Metronom</span><span lang="en">Metronome</span></b><p><span lang="id">Hitungan awal, klik 1/4 atau 1/8, dan tempo atau birama yang bisa berubah per section.</span><span lang="en">Count-in, 1/4 or 1/8 clicks, and tempo or time signature that can change per section.</span></p></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Tap build</span><span lang="en">Tap build</span></b><p><span lang="id">Bikin chart cukup dengan mengetuk BAR, FILL, atau DRUM OFF, satu bar per ketukan.</span><span lang="en">Build a chart by tapping BAR, FILL or DRUM OFF, one bar per tap.</span></p></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Loncat sinkron</span><span lang="en">Synced jumps</span></b><p><span lang="id">Pindah ke bar atau section lain saat main tanpa kehilangan ketukan.</span><span lang="en">Jump to another bar or section while playing without losing the beat.</span></p></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Impor Guitar Pro &amp; tab drum</span><span lang="en">Guitar Pro &amp; drum tab import</span></b><p><span lang="id">Track drum dari file Guitar Pro atau tab teks langsung jadi section, bar, dan not.</span><span lang="en">The drum track of a Guitar Pro file or a text tab becomes sections, bars and notes.</span></p></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF9A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".35"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><b><span lang="id">Tuner drum</span><span lang="en">Drum tuner</span></b><p><span lang="id">Setel nada kepala drum per drum dan per lug, dengan target sesuai gaya musik.</span><span lang="en">Tune each drum head, lug by lug, against a target that fits your style.</span></p></li></ul>
+<div class="end"><img src="/icons/evobeat.png" alt=""><div><b><span lang="id">Siap coba EvoBeat?</span><span lang="en">Ready to try EvoBeat?</span></b><p><span lang="id">Gratis, langsung jalan di browser HP kamu.</span><span lang="en">Free, and it runs right in your phone&#x27;s browser.</span></p></div><a class="btn pri" href="https://evobeat.evolution-official-id.workers.dev/"><span lang="id">Buka EvoBeat</span><span lang="en">Open EvoBeat</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</div>
+<footer><div class="wrap">© 2026 Evolution Digital Studio · Jeffry Ferdian</div></footer>
+</body>
+</html>
