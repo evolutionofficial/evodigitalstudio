@@ -1,7 +1,10 @@
 {
   "name": "evodigitalstudio",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./www"
+    "directory": "./www",
+    "binding": "ASSETS",
+    "run_worker_first": ["/dl/*"]
   }
 }
