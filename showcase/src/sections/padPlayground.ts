@@ -11,33 +11,40 @@ interface PadDef {
 }
 
 const PAD_LIST: PadDef[] = [
-  { slug: 'ambient', name: 'Ambient', key: 'Q', color: '#2f6fd6', desc: 'Atmospheric pad bed' },
-  { slug: 'riser', name: 'Riser', key: 'W', color: '#22dcff', desc: 'Tension build riser' },
-  { slug: 'crowd', name: 'Crowd', key: 'E', color: '#7a48d6', desc: 'Live crowd cheer' },
-  { slug: 'impact', name: 'Impact', key: 'R', color: '#ff5c63', desc: 'Sub cinematic impact' },
-  { slug: 'shaker', name: 'Shaker', key: 'A', color: '#35a374', desc: 'Rhythmic shaker hit' },
-  { slug: 'vocal-chop', name: 'Vocal Chop', key: 'S', color: '#d63fc0', desc: 'Vocal chop accent' },
-  { slug: 'clap', name: 'Clap', key: 'D', color: '#e9c23a', desc: 'Crisp snare clap' },
-  { slug: 'drop', name: 'Drop', key: 'F', color: '#ff7a2e', desc: 'Stage drop FX' },
+  { slug: 'kick', name: 'Kick', key: 'Q', color: '#2f6fd6', desc: 'Punchy drum kick' },
+  { slug: 'snare', name: 'Snare', key: 'W', color: '#22dcff', desc: 'Crisp studio snare' },
+  { slug: 'clap', name: 'Clap', key: 'E', color: '#e9c23a', desc: 'Layered hand clap' },
+  { slug: 'hat', name: 'Hi-Hat', key: 'R', color: '#35a374', desc: 'Metallic hi-hat' },
+  { slug: 'perc', name: 'Perc', key: 'A', color: '#7a48d6', desc: 'Groove percussion hit' },
+  { slug: 'perc-2', name: 'Perc 2', key: 'S', color: '#d63fc0', desc: 'Secondary percussion accent' },
+  { slug: 'shaker', name: 'Shaker', key: 'D', color: '#ff7a2e', desc: 'Tight shaker hit' },
+  { slug: 'crash', name: 'Crash', key: 'F', color: '#ff5c63', desc: 'Bright crash cymbal' },
 ];
 
 const STEPS = 16;
 
+// Pop-house / 4-on-the-floor groove
 const PRESET_PULSE = new Map<number, number[]>([
-  [4, [0, 2, 4, 6, 8, 10, 12, 14]],
-  [6, [4, 12]],
-  [3, [0]],
-  [5, [6, 14]],
-  [0, [0]],
+  [0, [0, 4, 8, 12]],            // Kick
+  [1, [4, 12]],                  // Snare
+  [2, [4, 12]],                  // Clap
+  [3, [2, 6, 10, 14]],           // Hi-Hat
+  [4, [3, 11]],                  // Perc
+  [5, [7, 15]],                  // Perc 2
+  [6, [0, 2, 4, 6, 8, 10, 12, 14]], // Shaker
+  [7, [0]],                      // Crash
 ]);
 
+// Syncopated breakbeat
 const PRESET_DROP = new Map<number, number[]>([
-  [1, [0, 8]],
-  [3, [0, 12]],
-  [7, [15]],
-  [2, [4]],
-  [4, [2, 6, 10, 14]],
-  [6, [4, 12]],
+  [0, [0, 3, 6, 10]],            // Kick
+  [1, [4, 12]],                  // Snare
+  [2, [12, 15]],                 // Clap
+  [3, [0, 2, 4, 6, 8, 10, 12, 14]], // Hi-Hat
+  [4, [7, 9]],                   // Perc
+  [5, [14]],                     // Perc 2
+  [6, [1, 5, 9, 13]],            // Shaker
+  [7, [0, 8]],                   // Crash
 ]);
 
 export function mountPadPlayground(container: HTMLElement): void {
@@ -52,12 +59,12 @@ export function mountPadPlayground(container: HTMLElement): void {
         <div class="section-head reveal">
           <span class="eyebrow">${bi({ en: 'Interactive Lab // 16-Step Sequencer', id: 'Lab Interaktif // Sequencer 16-Step' })}</span>
           <h2 id="pg-title" class="section-title">
-            <strong>SFX Pad</strong> Playground
+            <strong>Pad</strong> Playground
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Play all 8 real samples from Evo Studio’s Show Page SFX Pad using keys Q W E R / A S D F. Drag vertically on a pad to shift pitch, horizontally to sweep the low-pass filter, build a 16-step beat, or hit Explode.',
-              id: 'Mainkan 8 sampel asli SFX Pad Show Page Evo Studio dengan tombol Q W E R / A S D F. Seret vertikal di pad untuk ubah pitch, horizontal untuk filter low-pass, susun pola 16-step, atau tekan Explode.',
+              en: 'Play the custom 8-pad Drum & Percussion kit (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) with keys Q W E R / A S D F. Drag vertically on a pad to shift pitch, horizontally to sweep the low-pass filter, build a 16-step beat, or hit Explode.',
+              id: 'Mainkan 8 sampel Drum & Perkusi kustom (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) dengan tombol Q W E R / A S D F. Seret vertikal di pad untuk ubah pitch, horizontal untuk filter low-pass, susun pola 16-step, atau tekan Explode.',
             })}
           </p>
         </div>
@@ -98,7 +105,7 @@ export function mountPadPlayground(container: HTMLElement): void {
 
           <!-- 8 Draggable Pads (with 3D Explode transform) -->
           <div class="pg-pads-wrap">
-            <div class="pg-pads" id="pg-pads" role="group" aria-label="8 draggable SFX pads">
+            <div class="pg-pads" id="pg-pads" role="group" aria-label="8 draggable Drum and Percussion pads">
               ${PAD_LIST.map(
                 (p, i) => `
                 <button
@@ -119,7 +126,7 @@ export function mountPadPlayground(container: HTMLElement): void {
           </div>
 
           <!-- 16-Step Sequencer Grid -->
-          <div class="pg-seq-wrap" role="region" aria-label="16-step drum and SFX sequencer">
+          <div class="pg-seq-wrap" role="region" aria-label="16-step drum and percussion sequencer">
             <div class="pg-seq" id="pg-seq">
               ${PAD_LIST.map(
                 (p, r) => `
@@ -138,8 +145,8 @@ export function mountPadPlayground(container: HTMLElement): void {
             </div>
           </div>
           <p class="sr-only">${bi({
-            en: 'Audio playground containing 8 real Evo Studio SFX samples triggered by keys Q, W, E, R, A, S, D, and F, plus a 16-step sequencer grid.',
-            id: 'Arena audio interaktif berisi 8 sampel SFX asli Evo Studio yang bisa dipicu dengan tombol Q, W, E, R, A, S, D, dan F, serta sequencer 16 langkah.',
+            en: 'Audio playground containing 8 custom Drum and Percussion samples (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) triggered by keys Q, W, E, R, A, S, D, and F, plus a 16-step sequencer grid.',
+            id: 'Arena audio interaktif berisi 8 sampel Drum dan Perkusi kustom (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) yang bisa dipicu dengan tombol Q, W, E, R, A, S, D, dan F, serta sequencer 16 langkah.',
           })}</p>
         </div>
       </div>
@@ -159,7 +166,7 @@ export function mountPadPlayground(container: HTMLElement): void {
   const trigger = (idx: number) => {
     const p = PAD_LIST[idx];
     const params = padParams[idx];
-    audioEngine.triggerSample(`/evostudio-assets/audio/pads/${p.slug}`, params.pitch, params.filter, 0.85);
+    audioEngine.triggerSample(`/evostudio-assets/audio/playground/${p.slug}`, params.pitch, params.filter, 0.85);
     const el = padEls[idx];
     if (el) {
       el.classList.add('is-hit');

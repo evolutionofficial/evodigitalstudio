@@ -14,26 +14,26 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # Map logical output name -> (relative path inside captures-raw, theme, method, view label)
 SOURCES = {
-    # Themes (identical scene across all 3 native themes)
-    "session-evo-blue":       ("tour-evo-blue/1920x1080/02-session.png", "Evo Blue", "--shots-ui", "Session / Arrangement View"),
-    "session-dark-neon":      ("tour-dark-neon/1920x1080/02-session.png", "Dark Neon", "--shots-ui", "Session / Arrangement View"),
-    "session-teal-orange":    ("tour-teal-orange/1920x1080/02-session.png", "Teal Orange", "--shots-ui", "Session / Arrangement View"),
-    "mixer-evo-blue":         ("tour-evo-blue/1920x1080/06-session-mixer.png", "Evo Blue", "--shots-ui", "Mixer Console"),
-    "mixer-dark-neon":        ("tour-dark-neon/1920x1080/06-session-mixer.png", "Dark Neon", "--shots-ui", "Mixer Console"),
-    "mixer-teal-orange":      ("tour-teal-orange/1920x1080/06-session-mixer.png", "Teal Orange", "--shots-ui", "Mixer Console"),
-    "mixer-sends-evo-blue":   ("tour-evo-blue/1920x1080/06b-session-mixer-sends.png", "Evo Blue", "--shots-ui", "Mixer Console Sends"),
-    "show-evo-blue":          ("tour-evo-blue/1920x1080/10-show.png", "Evo Blue", "--shots-ui", "Show Page"),
-    "show-dark-neon":         ("tour-dark-neon/1920x1080/10-show.png", "Dark Neon", "--shots-ui", "Show Page"),
-    "show-teal-orange":       ("tour-teal-orange/1920x1080/10-show.png", "Teal Orange", "--shots-ui", "Show Page"),
-    "show-controls":          ("tour-evo-blue/1920x1080/10b-show-controls.png", "Evo Blue", "--shots-ui", "Show Page Controls"),
-    "performance-evo-blue":   ("tour-evo-blue/1920x1080/12-performance.png", "Evo Blue", "--shots-ui", "Performance View"),
+    # Themes (identical colorful 7-stem Blue Moonlite scene across all 3 native themes)
+    "session-evo-blue":       ("bm-shots/session-evo-blue.png", "Evo Blue", "live-window", "Session / Arrangement View (7-Stem Blue Moonlite)"),
+    "session-dark-neon":      ("bm-shots/session-dark-neon.png", "Dark Neon", "live-window", "Session / Arrangement View (7-Stem Blue Moonlite)"),
+    "session-teal-orange":    ("bm-shots/session-teal-orange.png", "Teal Orange", "live-window", "Session / Arrangement View (7-Stem Blue Moonlite)"),
+    "mixer-evo-blue":         ("bm-shots/mixer-evo-blue.png", "Evo Blue", "live-window", "Mixer Console (7-Stem Blue Moonlite)"),
+    "mixer-dark-neon":        ("bm-shots/mixer-dark-neon.png", "Dark Neon", "live-window", "Mixer Console (7-Stem Blue Moonlite)"),
+    "mixer-teal-orange":      ("bm-shots/mixer-teal-orange.png", "Teal Orange", "live-window", "Mixer Console (7-Stem Blue Moonlite)"),
+    "mixer-sends-evo-blue":   ("bm-shots/mixer-sends-evo-blue.png", "Evo Blue", "live-window", "Mixer Console Sends (7-Stem Blue Moonlite)"),
+    "show-evo-blue":          ("bm-shots/show-evo-blue.png", "Evo Blue", "live-window", "Show Page (7-Stem Blue Moonlite)"),
+    "show-dark-neon":         ("bm-shots/show-dark-neon.png", "Dark Neon", "live-window", "Show Page (7-Stem Blue Moonlite)"),
+    "show-teal-orange":       ("bm-shots/show-teal-orange.png", "Teal Orange", "live-window", "Show Page (7-Stem Blue Moonlite)"),
+    "show-controls":          ("bm-shots/show-controls.png", "Evo Blue", "live-window", "Show Page Controls (7-Stem Blue Moonlite)"),
+    "performance-evo-blue":   ("bm-shots/performance-evo-blue.png", "Evo Blue", "live-window", "Performance View (7-Stem Blue Moonlite)"),
 
     # Arrangement & Editing
-    "session-tempo-arranger":   ("tour-evo-blue/1920x1080/03-session-tempo-arranger.png", "Evo Blue", "--shots-ui", "Tempo & Arranger Track"),
+    "session-tempo-arranger":   ("bm-shots/session-tempo-arranger.png", "Evo Blue", "live-window", "Tempo & Arranger Track (Blue Moonlite)"),
     "session-automation":       ("tour-evo-blue/1920x1080/04-session-automation.png", "Evo Blue", "--shots-ui", "Automation View"),
-    "session-automation-lanes": ("tour-evo-blue/1920x1080/04b-session-automation-lanes.png", "Evo Blue", "--shots-ui", "Automation Lanes"),
+    "session-automation-lanes": ("bm-shots/session-automation-lanes.png", "Evo Blue", "live-window", "Automation Lanes (Blue Moonlite)"),
     "session-bend":             ("tour-evo-blue/1920x1080/05-session-bend.png", "Evo Blue", "--shots-ui", "Audio Bend / Stretch"),
-    "session-tall":             ("tour-evo-blue/1920x1080/06d-session-tall.png", "Evo Blue", "--shots-ui", "Tall Track View"),
+    "session-tall":             ("bm-shots/session-evo-blue.png", "Evo Blue", "live-window", "Tall Track View (Blue Moonlite)"),
     "session-audio-editor":     ("tour-evo-blue/1920x1080/07-session-audio-editor.png", "Evo Blue", "--shots-ui", "Audio Editor"),
     "browser-evo-blue":         ("tour-evo-blue/1920x1080/09-session-browser.png", "Evo Blue", "--shots-ui", "Built-in Browser"),
 
@@ -72,18 +72,18 @@ SOURCES = {
     "mixer-cables-base":        ("shots-base/03b-session-cables.png", "Evo Blue", "--shots", "Mixer Routing Cables (Selected)"),
     "mixer-cables-master":      ("shots-base/03c-session-cables-master.png", "Evo Blue", "--shots", "Mixer Routing Cables (Master)"),
 
-    # Live Captures (optional — populated by capture_live.py)
-    "mixer-routing-default":    ("live/mixer-routing-default.png", "Evo Blue", "live-window", "Mixer Routing Default"),
-    "mixer-routing-bass":       ("live/mixer-routing-bass.png", "Evo Blue", "live-window", "Mixer Routing Bass Multi-Path"),
-    "mixer-routing-multi":      ("live/mixer-routing-multi.png", "Evo Blue", "live-window", "Mixer Routing Multi-Selected"),
-    "mixer-routing-master":     ("live/mixer-routing-master.png", "Evo Blue", "live-window", "Mixer Routing Master"),
-    "mixer-evofx-inserts":      ("live/mixer-evofx-inserts.png", "Evo Blue", "live-window", "Mixer w/ EvoFX Inserts"),
+    # Live Captures (real colorful 7-stem Blue Moonlite project)
+    "mixer-routing-default":    ("bm-shots/mixer-routing-default.png", "Evo Blue", "live-window", "Mixer Routing Default (Blue Moonlite)"),
+    "mixer-routing-bass":       ("bm-shots/mixer-routing-bass.png", "Evo Blue", "live-window", "Mixer Routing Bass Multi-Path (Blue Moonlite)"),
+    "mixer-routing-multi":      ("bm-shots/mixer-routing-multi.png", "Evo Blue", "live-window", "Mixer Routing Multi-Selected (Blue Moonlite)"),
+    "mixer-routing-master":     ("bm-shots/mixer-routing-master.png", "Evo Blue", "live-window", "Mixer Routing Master (Blue Moonlite)"),
+    "mixer-evofx-inserts":      ("bm-shots/mixer-evofx-inserts.png", "Evo Blue", "live-window", "Mixer w/ EvoFX Inserts (Blue Moonlite)"),
     "midi-note-properties":     ("live/midi-note-properties.png", "Evo Blue", "live-window", "Note Properties Dialog"),
     "midi-arpeggiator":         ("live/midi-arpeggiator.png", "Evo Blue", "live-window", "Built-in MIDI Arpeggiator"),
-    "midi-channel-rack":        ("live/midi-channel-rack.png", "Evo Blue", "live-window", "Channel Rack"),
-    "launcher":                 ("live/launcher.png", "Evo Blue", "live-window", "Clip & Scene Launcher"),
+    "midi-channel-rack":        ("bm-shots/midi-channel-rack.png", "Evo Blue", "live-window", "Channel Rack (Blue Moonlite)"),
+    "launcher":                 ("bm-shots/launcher.png", "Evo Blue", "live-window", "Clip & Scene Launcher (Blue Moonlite)"),
     "evodownload":              ("live/evodownload.png", "Evo Blue", "live-window", "EvoDownload Tab"),
-    "stems-tracks":             ("live/stems-tracks.png", "Evo Blue", "live-window", "Separated Stem Tracks"),
+    "stems-tracks":             ("bm-shots/stems-tracks.png", "Evo Blue", "live-window", "Separated 7-Stem Tracks (Blue Moonlite)"),
 }
 
 # All 22 EvoFX plugin panels

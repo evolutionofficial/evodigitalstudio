@@ -24,10 +24,10 @@ const ROUTING_STATES: RoutingState[] = [
     label: { en: 'Bass Multi-Path', id: 'Bass Multi-Jalur' },
     img: '/evostudio-assets/captures/mixer-routing-bass.webp',
     desc: {
-      en: 'Bass channel selected: follow its intricate routing cables simultaneously — primary output routed through a Bus, parallel send into FX processing, and sidechain feed driving dynamic ducking.',
-      id: 'Channel Bass dipilih: ikuti jalur kabel routing-nya yang kompleks — output utama ke Bus, send paralel ke FX, dan jalur sidechain untuk dynamic ducking.',
+      en: 'Blue Moonlite Bass channel (Track 4) selected: follow 3 simultaneous real routing cables — main output routed to Rhythm Bus (8), FX Send to FX Bus (9, -7.5 dB), and Sidechain feed to Guitar (5, -9.5 dB).',
+      id: 'Channel Bass Blue Moonlite (Track 4) dipilih: ikuti 3 kabel routing asli sekaligus — output utama ke Rhythm Bus (8), FX Send ke FX Bus (9, -7.5 dB), dan Sidechain ke Guitar (5, -9.5 dB).',
     },
-    badges: ['Bass → Bus', 'Bass → FX Send', 'Sidechain Feed'],
+    badges: ['Bass → Rhythm Bus', 'Bass → FX Bus (-7.5 dB)', 'SC → Guitar (-9.5 dB)'],
   },
   {
     id: 'multi',
