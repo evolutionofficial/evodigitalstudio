@@ -17,28 +17,38 @@ export function mountCtaSection(container: HTMLElement): void {
         </h2>
         <p class="section-lead cta-lead">
           ${bi({
-            en: 'Official Windows and Apple Silicon macOS installers are being finalized for public distribution. Public download links will be enabled once Evolution Digital Studio confirms the release package.',
-            id: 'Installer resmi Windows dan macOS Apple Silicon sedang difinalisasi untuk distribusi publik. Tautan unduhan akan diaktifkan setelah Evolution Digital Studio mengonfirmasi paket rilisnya.',
+            en: 'Download Evo Studio v.1 directly for Windows 10/11 (64-bit) or macOS Apple Silicon (M-series) — streamed straight from our server with zero intermediate scan pages.',
+            id: 'Unduh langsung Evo Studio v.1 untuk Windows 10/11 (64-bit) atau macOS Apple Silicon (seri M) — dialirkan langsung dari server kami tanpa halaman perantara.',
           })}
         </p>
 
         <div class="cta-platforms">
-          <article class="platform-card" aria-disabled="true">
+          <a href="/dl/windows" class="platform-card is-live" data-magnetic data-magnetic-strength="10" aria-label="Download Evo Studio for Windows">
             <span class="platform-os">Windows</span>
-            <span class="platform-meta">${bi({ en: 'Windows 10/11 (64-bit)', id: 'Windows 10/11 (64-bit)' })}</span>
-            <span class="platform-status">${bi({ en: 'Distribution pending confirmation', id: 'Menunggu konfirmasi distribusi' })}</span>
-          </article>
-          <article class="platform-card" aria-disabled="true">
+            <span class="platform-meta">${bi({ en: 'Windows 10/11 (64-bit) · .zip', id: 'Windows 10/11 (64-bit) · .zip' })}</span>
+            <span class="platform-status is-ready">${bi({ en: 'Direct Download →', id: 'Unduh Langsung →' })}</span>
+          </a>
+          <a href="/dl/mac" class="platform-card is-live" data-magnetic data-magnetic-strength="10" aria-label="Download Evo Studio for macOS">
             <span class="platform-os">macOS</span>
-            <span class="platform-meta">${bi({ en: 'Apple Silicon (M-series)', id: 'Apple Silicon (seri M)' })}</span>
-            <span class="platform-status">${bi({ en: 'Distribution pending confirmation', id: 'Menunggu konfirmasi distribusi' })}</span>
-          </article>
+            <span class="platform-meta">${bi({ en: 'Apple Silicon (M-series) · .dmg', id: 'Apple Silicon (seri M) · .dmg' })}</span>
+            <span class="platform-status is-ready">${bi({ en: 'Direct Download →', id: 'Unduh Langsung →' })}</span>
+          </a>
         </div>
 
-        <button type="button" class="btn-primary cta-magnetic" id="cta-notify-btn" data-magnetic data-magnetic-strength="12">
-          ${bi({ en: 'Download Links — Coming Soon', id: 'Tautan Download — Segera Hadir' })}
-        </button>
-        <p class="cta-note" id="cta-note" role="status" aria-live="polite"></p>
+        <div class="cta-download-row">
+          <a href="/dl/windows" class="btn-primary cta-magnetic" data-magnetic data-magnetic-strength="12">
+            ${bi({ en: 'Download for Windows', id: 'Unduh untuk Windows' })}
+          </a>
+          <a href="/dl/mac" class="btn-ghost cta-magnetic" data-magnetic data-magnetic-strength="12">
+            ${bi({ en: 'Download for macOS', id: 'Unduh untuk macOS' })}
+          </a>
+        </div>
+        <p class="cta-note" id="cta-note" role="status" aria-live="polite">
+          ${bi({
+            en: 'Downloads stream directly via /dl/windows and /dl/mac.',
+            id: 'Unduhan dialirkan langsung melalui /dl/windows dan /dl/mac.',
+          })}
+        </p>
       </div>
 
       <footer class="site-footer container">
@@ -55,14 +65,4 @@ export function mountCtaSection(container: HTMLElement): void {
       </footer>
     </section>
   `;
-
-  const btn = container.querySelector<HTMLButtonElement>('#cta-notify-btn');
-  const note = container.querySelector<HTMLElement>('#cta-note');
-  btn?.addEventListener('click', () => {
-    if (!note) return;
-    note.innerHTML = bi({
-      en: 'No active download links are attached yet — awaiting distribution confirmation from Evolution Digital Studio.',
-      id: 'Belum ada tautan unduhan aktif — menunggu konfirmasi distribusi dari Evolution Digital Studio.',
-    });
-  });
 }

@@ -75,7 +75,7 @@ Left out of public claims or noted conservatively per `D:\EvoStudio\docs\`:
 
 ## Items Awaiting User Confirmation
 
-1. **Distribution Download Links:** CTA buttons currently show *"Download Links — Coming Soon"* with **NO active `/dl/windows` or `/dl/mac` links** per your instruction. Let us know when you want download URLs wired.
+1. **Distribution Download Links:** Active and pointing to `/dl/windows` and `/dl/mac` (streamed directly from Google Drive by `src/worker.js` with `run_worker_first: ["/dl/*"]`).
 2. **Git Branch / PR:** This update runs on branch `fix/bluemoonlite-real-captures` (following merged PR #14 on `main`).
 3. **Cloudflare Workers Deployment:** Production URL `https://evodigitalstudio.evolution-official-id.workers.dev/evostudio`.
 4. **Optional Follow-up Captures:** Confirm if you'd like us to run a follow-up live capture pass specifically for `midi-note-properties`, `midi-arpeggiator`, and `evodownload`.
