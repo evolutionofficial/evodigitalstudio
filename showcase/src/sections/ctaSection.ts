@@ -1,0 +1,68 @@
+import { bi } from '../lib/i18n';
+
+export function mountCtaSection(container: HTMLElement): void {
+  container.innerHTML = `
+    <section id="cta" class="section-block cta-section" aria-labelledby="cta-title">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container cta-inner reveal">
+        <div class="cta-logo-wrap" data-evo-logo>
+          <img src="/evostudio-assets/brand/app-icon.png" alt="Evo Studio logo" width="84" height="84" loading="lazy" />
+        </div>
+        <span class="eyebrow">${bi({ en: 'Release Distribution', id: 'Distribusi Rilis' })}</span>
+        <h2 id="cta-title" class="section-title">
+          ${bi({
+            en: 'Ready to enter Evo Studio?',
+            id: 'Siap masuk ke Evo Studio?',
+          })}
+        </h2>
+        <p class="section-lead cta-lead">
+          ${bi({
+            en: 'Official Windows and Apple Silicon macOS installers are being finalized for public distribution. Public download links will be enabled once Evolution Digital Studio confirms the release package.',
+            id: 'Installer resmi Windows dan macOS Apple Silicon sedang difinalisasi untuk distribusi publik. Tautan unduhan akan diaktifkan setelah Evolution Digital Studio mengonfirmasi paket rilisnya.',
+          })}
+        </p>
+
+        <div class="cta-platforms">
+          <article class="platform-card" aria-disabled="true">
+            <span class="platform-os">Windows</span>
+            <span class="platform-meta">${bi({ en: 'Windows 10/11 (64-bit)', id: 'Windows 10/11 (64-bit)' })}</span>
+            <span class="platform-status">${bi({ en: 'Distribution pending confirmation', id: 'Menunggu konfirmasi distribusi' })}</span>
+          </article>
+          <article class="platform-card" aria-disabled="true">
+            <span class="platform-os">macOS</span>
+            <span class="platform-meta">${bi({ en: 'Apple Silicon (M-series)', id: 'Apple Silicon (seri M)' })}</span>
+            <span class="platform-status">${bi({ en: 'Distribution pending confirmation', id: 'Menunggu konfirmasi distribusi' })}</span>
+          </article>
+        </div>
+
+        <button type="button" class="btn-primary cta-magnetic" id="cta-notify-btn" data-magnetic data-magnetic-strength="12">
+          ${bi({ en: 'Download Links — Coming Soon', id: 'Tautan Download — Segera Hadir' })}
+        </button>
+        <p class="cta-note" id="cta-note" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer class="site-footer container">
+        <div class="footer-brand">
+          <img src="/logo-disc.webp" alt="Evolution Digital Studio" width="32" height="32" loading="lazy" />
+          <span>© 2026 Evolution Digital Studio</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">${bi({ en: 'All Evo Apps', id: 'Semua Aplikasi Evo' })}</a>
+          <a href="#features">${bi({ en: 'Features', id: 'Fitur' })}</a>
+          <a href="#plugins">${bi({ en: 'EvoFX Suite', id: 'Suite EvoFX' })}</a>
+          <a href="#intro">${bi({ en: 'Back to top', id: 'Kembali ke atas' })}</a>
+        </div>
+      </footer>
+    </section>
+  `;
+
+  const btn = container.querySelector<HTMLButtonElement>('#cta-notify-btn');
+  const note = container.querySelector<HTMLElement>('#cta-note');
+  btn?.addEventListener('click', () => {
+    if (!note) return;
+    note.innerHTML = bi({
+      en: 'No active download links are attached yet — awaiting distribution confirmation from Evolution Digital Studio.',
+      id: 'Belum ada tautan unduhan aktif — menunggu konfirmasi distribusi dari Evolution Digital Studio.',
+    });
+  });
+}

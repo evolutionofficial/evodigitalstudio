@@ -1,0 +1,135 @@
+import { bi } from '../lib/i18n';
+
+interface RoutingState {
+  id: string;
+  label: { en: string; id: string };
+  img: string;
+  desc: { en: string; id: string };
+  badges: string[];
+}
+
+const ROUTING_STATES: RoutingState[] = [
+  {
+    id: 'default',
+    label: { en: 'Default Console', id: 'Konsol Default' },
+    img: '/evostudio-assets/captures/mixer-routing-default.webp',
+    desc: {
+      en: 'Clean channel strip console with input gain, low cut, 48V indicator, expandable Inserts & Sends racks, dual pan, and OUT/IN jacks at the base of every strip.',
+      id: 'Konsol strip channel bersih dengan input gain, low cut, indikator 48V, rak Inserts & Sends yang bisa diperluas, dual pan, serta jack OUT/IN di dasar tiap strip.',
+    },
+    badges: ['Inserts Rack', 'Sends (Pre/Post)', 'OUT / IN Jacks'],
+  },
+  {
+    id: 'bass',
+    label: { en: 'Bass Multi-Path', id: 'Bass Multi-Jalur' },
+    img: '/evostudio-assets/captures/mixer-routing-bass.webp',
+    desc: {
+      en: 'Bass channel selected: follow its intricate routing cables simultaneously — primary output routed through a Bus, parallel send into FX processing, and sidechain feed driving dynamic ducking.',
+      id: 'Channel Bass dipilih: ikuti jalur kabel routing-nya yang kompleks — output utama ke Bus, send paralel ke FX, dan jalur sidechain untuk dynamic ducking.',
+    },
+    badges: ['Bass → Bus', 'Bass → FX Send', 'Sidechain Feed'],
+  },
+  {
+    id: 'multi',
+    label: { en: 'Multi-Channel Web', id: 'Multi-Channel' },
+    img: '/evostudio-assets/captures/mixer-routing-multi.webp',
+    desc: {
+      en: 'Hold Ctrl or Shift to select multiple mixer strips at once and inspect every active signal path simultaneously across buses, FX channels, and sidechain targets.',
+      id: 'Tahan Ctrl atau Shift untuk memilih beberapa strip mixer sekaligus dan melihat seluruh jalur sinyal aktif ke bus, channel FX, dan sidechain secara bersamaan.',
+    },
+    badges: ['Multi-Select', 'Parallel Sends', 'Sidechain Web'],
+  },
+  {
+    id: 'master',
+    label: { en: 'Master / Bus In', id: 'Masuk ke Master / Bus' },
+    img: '/evostudio-assets/captures/mixer-routing-master.webp',
+    desc: {
+      en: 'Select any Bus or the Master channel to highlight every incoming routing cable feeding it — zero guesswork in dense live or studio mixes.',
+      id: 'Pilih Bus atau Master untuk menyorot seluruh kabel masuk yang mengarah ke sana — tanpa menebak di mix studio maupun panggung.',
+    },
+    badges: ['Incoming Paths', 'Bus Summing', 'Zero-Loop Protection'],
+  },
+];
+
+export function mountMixerRoutingSection(container: HTMLElement): void {
+  container.innerHTML = `
+    <section id="mixer-routing" class="section-block routing-section" aria-labelledby="routing-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">${bi({ en: 'Mixer // Visual Signal Flow', id: 'Mixer // Alur Sinyal Visual' })}</span>
+          <h2 id="routing-title" class="section-title">
+            <strong>Interactive Routing</strong> — ${bi({ en: 'Real cables, zero mockups', id: 'Kabel asli, tanpa rekayasa' })}
+          </h2>
+          <p class="section-lead">
+            ${bi({
+              en: 'Click channels below to crossfade directly between real captured cable states of Evo Studio’s mixer — including the Bass channel feeding multiple paths (Bus output, FX send, and sidechain).',
+              id: 'Klik channel di bawah untuk beralih langsung antar tangkapan asli kondisi kabel routing mixer Evo Studio — termasuk channel Bass yang mengirim ke banyak jalur sekaligus (Bus, FX send, dan sidechain).',
+            })}
+          </p>
+        </div>
+
+        <div class="routing-toolbar reveal" role="tablist" aria-label="Mixer routing selection states">
+          ${ROUTING_STATES.map(
+            (st, i) => `
+            <button
+              type="button"
+              role="tab"
+              class="routing-btn ${i === 1 ? 'is-active' : ''}"
+              aria-selected="${i === 1}"
+              data-route-idx="${i}"
+            >
+              <span class="r-dot" aria-hidden="true"></span>
+              ${bi(st.label)}
+            </button>
+          `,
+          ).join('')}
+        </div>
+
+        <div class="routing-stage capture-frame reveal">
+          ${ROUTING_STATES.map(
+            (st, i) => `
+            <img
+              src="${st.img}"
+              alt="Evo Studio mixer routing capture — ${st.label.en}"
+              class="routing-img ${i === 1 ? 'is-active' : ''}"
+              data-route-img="${i}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.dataset.fallback='1'; this.src='/evostudio-assets/captures/mixer-cables-base.webp';"
+            />
+          `,
+          ).join('')}
+          <div class="routing-badges" id="routing-badges"></div>
+        </div>
+        <p class="stage-caption" id="routing-desc">${bi(ROUTING_STATES[1].desc)}</p>
+
+        <div class="routing-note reveal">
+          <span class="legend-chip pre"><i></i>${bi({ en: 'Yellow: Pre-fader send', id: 'Kuning: Send pre-fader' })}</span>
+          <span class="legend-chip post"><i></i>${bi({ en: 'Blue: Post-fader / Output cable', id: 'Biru: Kabel post-fader / Output' })}</span>
+          <span class="legend-chip sc"><i></i>${bi({ en: 'Green ring: Sidechain input', id: 'Cincin hijau: Input sidechain' })}</span>
+        </div>
+      </div>
+    </section>
+  `;
+
+  const btns = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-route-idx]'));
+  const imgs = Array.from(container.querySelectorAll<HTMLImageElement>('[data-route-img]'));
+  const desc = container.querySelector<HTMLElement>('#routing-desc');
+  const badges = container.querySelector<HTMLElement>('#routing-badges');
+
+  const select = (idx: number) => {
+    const st = ROUTING_STATES[idx];
+    btns.forEach((b, i) => {
+      b.classList.toggle('is-active', i === idx);
+      b.setAttribute('aria-selected', String(i === idx));
+    });
+    imgs.forEach((im, i) => im.classList.toggle('is-active', i === idx));
+    if (desc) desc.innerHTML = bi(st.desc);
+    if (badges) {
+      badges.innerHTML = st.badges.map((lbl) => `<span class="r-badge">${lbl}</span>`).join('');
+    }
+  };
+
+  btns.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  select(1); // Start on Bass Multi-Path showcase
+}
