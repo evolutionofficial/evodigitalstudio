@@ -29,8 +29,8 @@ export const FEATURES: FeatureItem[] = [
     detail: { en: 'Drop multiple audio files or an entire folder onto the timeline to create aligned tracks in one undo step. Drag effects from the Browser onto mixer strips, insert racks, or directly onto clips as Event FX.', id: 'Lepas banyak berkas audio atau satu folder ke timeline untuk membuat track sejajar dalam satu langkah Undo. Seret efek dari Browser ke strip mixer, rak insert, atau langsung ke klip sebagai Event FX.' },
     img: '/evostudio-assets/captures/browser-evo-blue.webp',
     callouts: [
-      { x: 86, y: 40, label: { en: 'Instruments, Effects, Files & Pool tabs', id: 'Tab Instruments, Effects, Files & Pool' } },
-      { x: 52, y: 30, label: { en: 'Drop zone on timeline clips & lanes', id: 'Area lepas di klip & lajur timeline' } },
+      { x: 89, y: 18, label: { en: 'Instruments, Effects, Files & Pool tabs', id: 'Tab Instruments, Effects, Files & Pool' } },
+      { x: 46, y: 45, label: { en: 'Drop zone on timeline clips & lanes', id: 'Area lepas di klip & lajur timeline' } },
     ],
   },
   {
@@ -65,8 +65,8 @@ export const FEATURES: FeatureItem[] = [
     detail: { en: 'Sculpt dynamic clip volume directly on the waveform, snap transients non-destructively with Audio Bend, Alt-drag clip edges to time-stretch, and pick Sound, Drums, Solo, or Tape stretch engines per track.', id: 'Bentuk volume klip langsung di atas gelombang, rapikan transien non-destruktif dengan Audio Bend, Alt+seret tepi klip untuk time-stretch, serta pilih mode Sound, Drums, Solo, atau Tape.' },
     img: '/evostudio-assets/captures/session-bend.webp',
     callouts: [
-      { x: 46, y: 20, label: { en: 'Audio Bend & Stretch mode selector', id: 'Pemilih mode Audio Bend & Stretch' } },
-      { x: 35, y: 26, label: { en: 'Clip Gain Envelope nodes', id: 'Titik Gain Envelope klip' } },
+      { x: 42.5, y: 4.5, label: { en: 'Audio Bend & Stretch mode selector', id: 'Pemilih mode Audio Bend & Stretch' } },
+      { x: 52, y: 26, label: { en: 'Clip Gain Envelope nodes', id: 'Titik Gain Envelope klip' } },
     ],
   },
   {
@@ -101,7 +101,7 @@ export const FEATURES: FeatureItem[] = [
     detail: { en: 'Drag the upper corner handles of any MIDI clip on the timeline and right-click to pick linear, equal-power, fast, slow, or S-curve fade shapes — applied smoothly even to held notes.', id: 'Seret sudut atas klip MIDI di timeline dan klik kanan untuk memilih kurva linear, equal-power, cepat, lambat, atau S-curve — bekerja mulus bahkan pada nada panjang.' },
     img: '/evostudio-assets/captures/piano-roll-properties.webp',
     callouts: [
-      { x: 35, y: 38, label: { en: 'Fade In / Out curve on MIDI clip', id: 'Kurva Fade In / Out di klip MIDI' } },
+      { x: 32, y: 40.5, label: { en: 'Fade In / Out curve on MIDI clip', id: 'Kurva Fade In / Out di klip MIDI' } },
     ],
   },
   // MIDI
@@ -113,8 +113,8 @@ export const FEATURES: FeatureItem[] = [
     detail: { en: 'See modified note properties at a glance: dots mark edited properties, triangles mark Slide notes, and arrows mark Portamento transitions, paired with tabbed per-note expression lanes.', id: 'Lihat properti nada secara instan: titik menandai properti yang diubah, segitiga untuk Slide, dan panah untuk Portamento, lengkap dengan lajur ekspresi bertab.' },
     img: '/evostudio-assets/captures/piano-roll-properties.webp',
     callouts: [
-      { x: 52, y: 66, label: { en: 'Slide & Portamento note markers', id: 'Penanda nada Slide & Portamento' } },
-      { x: 46, y: 84, label: { en: 'Per-note Pan expression lane', id: 'Lajur ekspresi Pan per nada' } },
+      { x: 48, y: 63, label: { en: 'Slide & Portamento note markers', id: 'Penanda nada Slide & Portamento' } },
+      { x: 32, y: 82.5, label: { en: 'Per-note Pan expression lane', id: 'Lajur ekspresi Pan per nada' } },
     ],
   },
   {

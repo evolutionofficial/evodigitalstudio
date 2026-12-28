@@ -28,28 +28,28 @@ SOURCES = {
     "show-controls":          ("bm-shots/show-controls.png", "Evo Blue", "live-window", "Show Page Controls (7-Stem Blue Moonlite)"),
     "performance-evo-blue":   ("bm-shots/performance-evo-blue.png", "Evo Blue", "live-window", "Performance View (7-Stem Blue Moonlite)"),
 
-    # Arrangement & Editing
+    # Arrangement & Editing (real 7-stem Blue Moonlite)
     "session-tempo-arranger":   ("bm-shots/session-tempo-arranger.png", "Evo Blue", "live-window", "Tempo & Arranger Track (Blue Moonlite)"),
-    "session-automation":       ("tour-evo-blue/1920x1080/04-session-automation.png", "Evo Blue", "--shots-ui", "Automation View"),
+    "session-automation":       ("bm-shots/session-automation-lanes.png", "Evo Blue", "live-window", "Automation View (Blue Moonlite)"),
     "session-automation-lanes": ("bm-shots/session-automation-lanes.png", "Evo Blue", "live-window", "Automation Lanes (Blue Moonlite)"),
-    "session-bend":             ("tour-evo-blue/1920x1080/05-session-bend.png", "Evo Blue", "--shots-ui", "Audio Bend / Stretch"),
+    "session-bend":             ("bm-shots/session-bend.png", "Evo Blue", "live-window", "Audio Bend & Gain Envelope (Blue Moonlite)"),
     "session-tall":             ("bm-shots/session-evo-blue.png", "Evo Blue", "live-window", "Tall Track View (Blue Moonlite)"),
-    "session-audio-editor":     ("tour-evo-blue/1920x1080/07-session-audio-editor.png", "Evo Blue", "--shots-ui", "Audio Editor"),
-    "browser-evo-blue":         ("tour-evo-blue/1920x1080/09-session-browser.png", "Evo Blue", "--shots-ui", "Built-in Browser"),
+    "session-audio-editor":     ("bm-shots/session-audio-editor.png", "Evo Blue", "live-window", "Audio Editor (Blue Moonlite Backing Vocals)"),
+    "browser-evo-blue":         ("bm-shots/browser-evo-blue.png", "Evo Blue", "live-window", "Built-in Browser (Blue Moonlite)"),
 
-    # MIDI & Score
-    "piano-roll-evo-blue":      ("tour-evo-blue/1920x1080/08-session-piano-roll.png", "Evo Blue", "--shots-ui", "Piano Roll"),
-    "piano-roll-properties":    ("tour-evo-blue/1920x1080/08c-session-piano-roll-properties.png", "Evo Blue", "--shots-ui", "Piano Roll w/ Slide, Porta & Pan"),
-    "piano-roll-drum":          ("tour-evo-blue/1920x1080/08b-session-drum.png", "Evo Blue", "--shots-ui", "Drum Editor Mode"),
+    # MIDI & Score (real Blue Moonlite Synth Lead + 7 stems)
+    "piano-roll-evo-blue":      ("bm-shots/piano-roll-evo-blue.png", "Evo Blue", "live-window", "Piano Roll (Blue Moonlite)"),
+    "piano-roll-properties":    ("bm-shots/piano-roll-properties.png", "Evo Blue", "live-window", "Piano Roll w/ Slide, Porta & Pan (Blue Moonlite)"),
+    "piano-roll-drum":          ("bm-shots/piano-roll-drum.png", "Evo Blue", "live-window", "Drum Editor Mode (Blue Moonlite)"),
     "menu-note":                ("tour-evo-blue/dialog/41-menu-nada.png", "Evo Blue", "--shots-ui", "Note Right-Click Menu"),
     "menu-action":              ("tour-evo-blue/dialog/42-menu-action.png", "Evo Blue", "--shots-ui", "Action Menu (Slide/Porta/Arp)"),
-    "score-grand":              ("selftest-score/score-grand.png", "Evo Blue", "--ui-selftest w", "Score View Grand Staff"),
+    "score-grand":              ("bm-shots/score-grand.png", "Evo Blue", "live-window", "Score View (Blue Moonlite Synth Lead)"),
     "score-symbols":            ("selftest-score/score-simbol.png", "Evo Blue", "--ui-selftest w", "Score View Symbols"),
     "score-page":               ("selftest-score/score-halaman.png", "Evo Blue", "--ui-selftest w", "Score View Full Page"),
 
-    # EvoCorrector
-    "corrector-before":         ("selftest-corrector/ec-01-open.png", "Evo Blue", "--ui-selftest e", "EvoCorrector Open (Note Tab)"),
-    "corrector-after":          ("selftest-corrector/ec-04-auto.png", "Evo Blue", "--ui-selftest e", "EvoCorrector Auto Mode"),
+    # EvoCorrector (real Blue Moonlite Vocals Chorus)
+    "corrector-before":         ("bm-shots/corrector-before.png", "Evo Blue", "live-window", "EvoCorrector Note Tab (Blue Moonlite Vocals)"),
+    "corrector-after":          ("bm-shots/corrector-after.png", "Evo Blue", "live-window", "EvoCorrector Auto Tab (Blue Moonlite Vocals)"),
 
     # EvoNotes
     "evonotes":                 ("selftest-notes/chord-angka.png", "Evo Blue", "--ui-selftest o", "EvoNotes Chord Sheet"),
@@ -68,9 +68,9 @@ SOURCES = {
     "evopad-1":                 ("tour-evo-blue/sampler/evopad-1.png", "Evo Blue", "--shots-ui", "EvoPad Main"),
     "evosample-1":              ("tour-evo-blue/sampler/evosample-1.png", "Evo Blue", "--shots-ui", "EvoSample Main"),
 
-    # Mixer Routing Cables (from --shots)
-    "mixer-cables-base":        ("shots-base/03b-session-cables.png", "Evo Blue", "--shots", "Mixer Routing Cables (Selected)"),
-    "mixer-cables-master":      ("shots-base/03c-session-cables-master.png", "Evo Blue", "--shots", "Mixer Routing Cables (Master)"),
+    # Mixer Routing Cables (real Blue Moonlite)
+    "mixer-cables-base":        ("bm-shots/mixer-routing-bass.png", "Evo Blue", "live-window", "Mixer Routing Cables (Blue Moonlite Bass)"),
+    "mixer-cables-master":      ("bm-shots/mixer-routing-master.png", "Evo Blue", "live-window", "Mixer Routing Cables (Blue Moonlite Master)"),
 
     # Live Captures (real colorful 7-stem Blue Moonlite project)
     "mixer-routing-default":    ("bm-shots/mixer-routing-default.png", "Evo Blue", "live-window", "Mixer Routing Default (Blue Moonlite)"),

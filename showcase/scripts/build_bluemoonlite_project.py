@@ -10,11 +10,11 @@ SR = 44100
 # 20 bars at 112 BPM (4/4) = 80 beats = 42.857s -> 1,890,000 samples
 BAR_SMP = int(round(SR * 4 * 60 / 112.0))  # 94,500 samples per bar
 
-def clip(path, start=0, length=0, gain=0.0, envelope=None):
+def clip(path, start=0, length=0, gain=0.0, source_offset=0, envelope=None):
     c = {
         "path": str(path),
         "timelineStart": start,
-        "sourceOffset": 0,
+        "sourceOffset": source_offset,
         "length": length,
         "loop": False,
         "loopLength": 0,
@@ -26,7 +26,7 @@ def clip(path, start=0, length=0, gain=0.0, envelope=None):
         "clipMute": False,
     }
     if envelope:
-        c["envelope"] = [{"t": int(t), "v": float(v)} for t, v in envelope]
+        c["envelope"] = [{"p": int(p), "g": float(g), "c": float(cv)} for p, g, cv in envelope]
     return c
 
 def track(name, kind=0, role=0, out=-1, color=0, gain=0.0, pan=0.0, clips=None, inserts=None, cables=None, folder=-1):
@@ -143,14 +143,14 @@ for t in tracks:
         if c["target"] == 9:
             c["target"] = 8
 
-def make_view(page=1, console=False, bottom_h=430, track_h=78, tempo=False, arranger=True, automation=False, browser=False, controls=False, inspector=False):
+def make_view(page=1, console=False, editor=False, bottom_h=430, track_h=78, tempo=False, arranger=True, automation=False, browser=False, browser_tab=0, controls=False, inspector=False, midi_tab=False, corrector_tab=False):
     return json.dumps({
         "page": page,
         "song": 0,
         "playhead": 0.0,
         "session": {
             "inspector": inspector,
-            "editor": False,
+            "editor": editor,
             "console": console,
             "browser": browser,
             "trackW": 240,
@@ -159,11 +159,11 @@ def make_view(page=1, console=False, bottom_h=430, track_h=78, tempo=False, arra
             "editorHost": {"floating": False, "x": 0, "y": 0, "w": 0, "h": 0},
             "consoleHost": {"floating": False, "x": 0, "y": 0, "w": 0, "h": 0},
             "mixer": {"panel": 0, "ins": False, "outs": True, "width": 1, "hideFx": False, "scroll": 0},
-            "browserTab": 0,
+            "browserTab": browser_tab,
             "pattern": False,
             "launcher": False,
-            "midiTab": False,
-            "correctorTab": False,
+            "midiTab": midi_tab,
+            "correctorTab": corrector_tab,
             "arrange": {
                 "heights": [], "trackH": track_h, "marker": True, "signature": True, "tempo": tempo,
                 "arranger": arranger, "chords": False, "lyrics": False, "automation": automation,
@@ -179,7 +179,61 @@ def make_view(page=1, console=False, bottom_h=430, track_h=78, tempo=False, arra
         },
     })
 
-def build_project(out_path: pathlib.Path, **view_kw):
+def build_project(out_path: pathlib.Path, custom_tracks=None, midi_project=None, **view_kw):
+    song_obj = {
+        "title": "Blue Moonlite",
+        "sampleRate": float(SR),
+        "loopEnabled": False,
+        "loopStart": 0,
+        "loopEnd": 0,
+        "bpm": 112.0,
+        "targetBpm": 0.0,
+        "stretchMode": 0,
+        "color": 0,
+        "playbackMode": 0,
+        "enabled": True,
+        "needsSetup": False,
+        "globalTranspose": 0,
+        "folders": True,
+        "timeSigNum": 4,
+        "timeSigDen": 4,
+        "key": "Am",
+        "markers": [
+            {"name": "Intro", "position": 0},
+            {"name": "Verse", "position": BAR_SMP * 4},
+            {"name": "Chorus", "position": BAR_SMP * 6},
+            {"name": "Bridge", "position": BAR_SMP * 12},
+            {"name": "Outro", "position": BAR_SMP * 14},
+        ],
+        "sections": [
+            {"name": "Intro", "start": 0, "end": BAR_SMP * 4, "mode": 0, "count": 1},
+            {"name": "Verse", "start": BAR_SMP * 4, "end": BAR_SMP * 6, "mode": 0, "count": 1},
+            {"name": "Chorus", "start": BAR_SMP * 6, "end": BAR_SMP * 12, "mode": 2, "count": 2},
+            {"name": "Bridge", "start": BAR_SMP * 12, "end": BAR_SMP * 14, "mode": 0, "count": 1},
+            {"name": "Outro", "start": BAR_SMP * 14, "end": BAR_SMP * 20, "mode": 0, "count": 1},
+        ],
+        "automation": [
+            # Curved Volume Automation on Vocals (AutoKind::Gain = 1)
+            auto_lane(1, 0, [
+                (0, -14.0),
+                (BAR_SMP * 2, -2.0),
+                (BAR_SMP * 6, 0.0),
+                (BAR_SMP * 12, -4.5),
+                (BAR_SMP * 16, 0.5),
+                (BAR_SMP * 19, -12.0),
+            ]),
+            # Volume Automation on Guitar
+            auto_lane(1, 4, [
+                (0, -8.0),
+                (BAR_SMP * 4, -2.5),
+                (BAR_SMP * 8, 0.0),
+                (BAR_SMP * 14, -6.0),
+            ]),
+        ],
+        "tracks": custom_tracks if custom_tracks is not None else tracks,
+    }
+    if midi_project is not None:
+        song_obj["midi"] = midi_project
     project = {
         "version": 5,
         "name": "Blue Moonlite",
@@ -190,63 +244,12 @@ def build_project(out_path: pathlib.Path, **view_kw):
         "sortKey": 0,
         "sortDescending": False,
         "view": make_view(**view_kw),
-        "songs": [
-            {
-                "title": "Blue Moonlite",
-                "sampleRate": float(SR),
-                "loopEnabled": False,
-                "loopStart": 0,
-                "loopEnd": 0,
-                "bpm": 112.0,
-                "targetBpm": 0.0,
-                "stretchMode": 0,
-                "color": 0,
-                "playbackMode": 0,
-                "enabled": True,
-                "needsSetup": False,
-                "globalTranspose": 0,
-                "folders": True,
-                "timeSigNum": 4,
-                "timeSigDen": 4,
-                "key": "Am",
-                "markers": [
-                    {"name": "Intro", "position": 0},
-                    {"name": "Verse", "position": BAR_SMP * 4},
-                    {"name": "Chorus", "position": BAR_SMP * 6},
-                    {"name": "Bridge", "position": BAR_SMP * 12},
-                    {"name": "Outro", "position": BAR_SMP * 14},
-                ],
-                "sections": [
-                    {"name": "Intro", "start": 0, "end": BAR_SMP * 4, "mode": 0, "count": 1},
-                    {"name": "Verse", "start": BAR_SMP * 4, "end": BAR_SMP * 6, "mode": 0, "count": 1},
-                    {"name": "Chorus", "start": BAR_SMP * 6, "end": BAR_SMP * 12, "mode": 2, "count": 2},
-                    {"name": "Bridge", "start": BAR_SMP * 12, "end": BAR_SMP * 14, "mode": 0, "count": 1},
-                    {"name": "Outro", "start": BAR_SMP * 14, "end": BAR_SMP * 20, "mode": 0, "count": 1},
-                ],
-                "automation": [
-                    # Curved Volume Automation on Vocals (AutoKind::Gain = 1)
-                    auto_lane(1, 0, [
-                        (0, -14.0),
-                        (BAR_SMP * 2, -2.0),
-                        (BAR_SMP * 6, 0.0),
-                        (BAR_SMP * 12, -4.5),
-                        (BAR_SMP * 16, 0.5),
-                        (BAR_SMP * 19, -12.0),
-                    ]),
-                    # Volume Automation on Guitar
-                    auto_lane(1, 4, [
-                        (0, -8.0),
-                        (BAR_SMP * 4, -2.5),
-                        (BAR_SMP * 8, 0.0),
-                        (BAR_SMP * 14, -6.0),
-                    ]),
-                ],
-                "tracks": tracks,
-            }
-        ],
+        "songs": [song_obj],
     }
     out_path.write_text(json.dumps(project, indent=2), encoding="utf-8")
     print("WROTE", out_path.name)
+
+import copy
 
 # Variant A: Clean full 7-stem Arrangement view (NO console, all 7 varied dynamic waveforms clearly framed!)
 build_project(BASE / "BM_Stems_Full.evoset", page=1, console=False, track_h=92, tempo=True, arranger=True, automation=False, inspector=True)
@@ -256,3 +259,101 @@ build_project(BASE / "BM_Mixer.evoset", page=1, console=True, bottom_h=560, trac
 build_project(BASE / "BM_Show.evoset", page=2, console=False, controls=False, inspector=True)
 # Variant D: Automation Lanes View
 build_project(BASE / "BM_Auto.evoset", page=1, console=False, track_h=88, tempo=True, arranger=True, automation=True, inspector=True)
+
+# Variant E: Built-in Browser open alongside real 7-stem Blue Moonlite
+build_project(BASE / "BM_Browser.evoset", page=1, console=False, browser=True, browser_tab=2, track_h=88, tempo=True, arranger=True, inspector=True)
+
+# Variant F: Audio Bend & Gain Envelope (real gain envelopes on Vocals & Guitar)
+bend_tracks = copy.deepcopy(tracks)
+bend_tracks[0]["clips"] = [
+    clip(
+        STEMS / "Blue Moonlite - Vocals.wav",
+        envelope=[
+            (0, -4.0, 0.0),
+            (BAR_SMP * 4, 2.5, 0.2),
+            (BAR_SMP * 8, -3.5, -0.2),
+            (BAR_SMP * 12, 3.0, 0.0),
+            (BAR_SMP * 16, -2.0, 0.0),
+            (BAR_SMP * 19, -8.0, 0.0),
+        ],
+    )
+]
+bend_tracks[4]["clips"] = [
+    clip(
+        STEMS / "Blue Moonlite - Guitar.wav",
+        envelope=[
+            (0, -6.0, 0.0),
+            (BAR_SMP * 3, 2.0, 0.0),
+            (BAR_SMP * 7, -2.5, 0.0),
+            (BAR_SMP * 11, 3.0, 0.0),
+            (BAR_SMP * 15, -4.0, 0.0),
+        ],
+    )
+]
+build_project(BASE / "BM_Bend.evoset", custom_tracks=bend_tracks, page=1, console=False, track_h=88, tempo=True, arranger=True, inspector=True)
+
+# Variant G: MIDI Synth Lead + 7 real Blue Moonlite stems (Piano Roll w/ Pan, Velocity, Slide, Portamento & Fade In/Out!)
+midi_tracks = copy.deepcopy(tracks)
+# Shift routing indices >= 4 by +1 since we insert Synth Lead at index 4
+for t in midi_tracks:
+    if t["outputTo"] >= 4:
+        t["outputTo"] += 1
+    for c in t["cables"]:
+        if c["target"] >= 4:
+            c["target"] += 1
+synth_track = track("Synth Lead", kind=1, out=-1, color=0xffd6b02e, gain=-2.5, pan=0.0)
+synth_track["instrument"] = {"kind": 1, "midiTrack": 0}
+midi_tracks.insert(4, synth_track)
+
+# 960 PPQ -> 1 beat = 960, 1 bar (4/4) = 3840, 4 bars = 15360
+# A minor melody w/ varied velocities, pan (-60..+65), Slide (flags=1), Portamento (flags=2)
+# [startTick, lengthTicks, pitch, velocity, channel, pan, release, cents, modX, modY, flags]
+melody_notes = [
+    [0,     960,  57, 92,  0, -45, 64, 0,  0,  0, 0],   # A3
+    [960,   480,  60, 104, 0, -25, 64, 0, 15, 10, 2],   # C4 (Portamento)
+    [1440,  480,  64, 112, 0,  20, 64, 0, 25, 15, 0],   # E4
+    [1920,  960,  67, 98,  0,  55, 64, 0,  0,  0, 1],   # G4 (Slide)
+    [2880,  960,  69, 118, 0, -35, 64, 0, 30, 20, 0],   # A4
+    [3840,  720,  67, 90,  0,  40, 64, 0,  0,  0, 2],   # G4 (Portamento)
+    [4800,  960,  64, 108, 0, -60, 64, 0, 10,  0, 0],   # E4
+    [5760,  960,  62, 95,  0,  30, 64, 0,  0,  0, 1],   # D4 (Slide)
+    [6720,  960,  60, 88,  0, -20, 64, 0,  0,  0, 0],   # C4
+    [7680,  960,  57, 100, 0,  65, 64, 0, 20,  0, 0],   # A3
+    [8640,  480,  64, 114, 0, -50, 64, 0,  0, 25, 2],   # E4 (Portamento)
+    [9120,  480,  67, 110, 0,  15, 64, 0, 15, 10, 0],   # G4
+    [9600,  960,  72, 122, 0,  50, 64, 0, 40, 30, 1],   # C5 (Slide)
+    [10560, 960,  71, 102, 0, -40, 64, 0,  0,  0, 0],   # B4
+    [11520, 1440, 69, 116, 0,  25, 64, 0, 10, 15, 2],   # A4 (Portamento)
+    [13440, 1920, 64, 96,  0,   0, 64, 0,  0,  0, 0],   # E4
+]
+midi_proj = {
+    "tracks": [
+        {
+            "name": "Synth Lead",
+            "port": 0,
+            "channel": -1,
+            "mute": False,
+            "clips": [
+                {
+                    "start": 0,
+                    "name": "Blue Moonlite Lead",
+                    "length": 15360,
+                    "fadeIn": 1920,
+                    "fadeOut": 1920,
+                    "fadeInShape": 1,
+                    "fadeOutShape": 1,
+                    "notes": melody_notes,
+                    "controls": [],
+                }
+            ],
+        }
+    ]
+}
+build_project(BASE / "BM_Midi.evoset", custom_tracks=midi_tracks, midi_project=midi_proj, page=1, console=False, editor=True, midi_tab=True, bottom_h=500, track_h=58, tempo=False, arranger=True, inspector=True)
+
+# Variant H: EvoCorrector & Audio Editor on real active Blue Moonlite Vocals Chorus (Bar 7–14: smp=567000, len=756000)
+corr_tracks = copy.deepcopy(tracks)
+corr_tracks[0]["clips"] = [
+    clip(STEMS / "Blue Moonlite - Vocals.wav", start=0, source_offset=567000, length=756000)
+]
+build_project(BASE / "BM_Corrector.evoset", custom_tracks=corr_tracks, page=1, console=False, editor=True, bottom_h=520, track_h=58, tempo=False, arranger=True, inspector=True)
