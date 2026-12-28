@@ -32,12 +32,19 @@ export const EVOFX_PLUGINS: EvoFxItem[] = [
   { id: 'imager', name: 'Evo-Image', cat: 'space', desc: { en: 'Stereo width and imaging processor with mono-compatibility and stereoize controls.', id: 'Prosesor lebar stereo dan imaging dengan kontrol kompatibilitas mono dan stereoize.' } },
 ];
 
+const CAT_LABELS: Record<EvoFxItem['cat'], { en: string; id: string }> = {
+  eq: { en: 'EQ & Tone', id: 'EQ & Warna Nada' },
+  dynamics: { en: 'Dynamics', id: 'Dinamika' },
+  color: { en: 'Saturation', id: 'Saturasi & Karakter' },
+  space: { en: 'Space & Mod', id: 'Ruang & Modulasi' },
+};
+
 const CATS = [
-  { id: 'all', label: { en: 'All 22 Plugins', id: 'Semua 22 Plugin' } },
-  { id: 'eq', label: { en: 'EQ & Tone', id: 'EQ & Warna Nada' } },
-  { id: 'dynamics', label: { en: 'Dynamics', id: 'Dinamika' } },
-  { id: 'color', label: { en: 'Saturation & Color', id: 'Saturasi & Karakter' } },
-  { id: 'space', label: { en: 'Space & Mod', id: 'Ruang & Modulasi' } },
+  { id: 'all', label: { en: `All ${EVOFX_PLUGINS.length} Plugins`, id: `Semua ${EVOFX_PLUGINS.length} Plugin` } },
+  { id: 'eq', label: { en: `EQ & Tone (${EVOFX_PLUGINS.filter((p) => p.cat === 'eq').length})`, id: `EQ & Warna Nada (${EVOFX_PLUGINS.filter((p) => p.cat === 'eq').length})` } },
+  { id: 'dynamics', label: { en: `Dynamics (${EVOFX_PLUGINS.filter((p) => p.cat === 'dynamics').length})`, id: `Dinamika (${EVOFX_PLUGINS.filter((p) => p.cat === 'dynamics').length})` } },
+  { id: 'color', label: { en: `Saturation & Color (${EVOFX_PLUGINS.filter((p) => p.cat === 'color').length})`, id: `Saturasi & Karakter (${EVOFX_PLUGINS.filter((p) => p.cat === 'color').length})` } },
+  { id: 'space', label: { en: `Space & Mod (${EVOFX_PLUGINS.filter((p) => p.cat === 'space').length})`, id: `Ruang & Modulasi (${EVOFX_PLUGINS.filter((p) => p.cat === 'space').length})` } },
 ] as const;
 
 export function mountPluginsSection(container: HTMLElement): void {
@@ -83,7 +90,7 @@ export function mountPluginsSection(container: HTMLElement): void {
               </div>
               <div class="fx-meta">
                 <strong>${p.name}</strong>
-                <span>${p.cat.toUpperCase()}</span>
+                <span>${bi(CAT_LABELS[p.cat])}</span>
               </div>
             </button>
           `,
@@ -152,37 +159,51 @@ export function mountPluginsSection(container: HTMLElement): void {
   const dDesc = container.querySelector<HTMLElement>('#fx-dialog-desc');
   const dCounter = container.querySelector<HTMLElement>('#fx-counter');
 
+  let activeCat: string = 'all';
+  let activeList: EvoFxItem[] = EVOFX_PLUGINS.slice();
   let activeIdx = 0;
+
+  const getFiltered = (cat: string) =>
+    cat === 'all' ? EVOFX_PLUGINS.slice() : EVOFX_PLUGINS.filter((p) => p.cat === cat);
 
   filters.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.dataset.fxCat || 'all';
+      activeCat = btn.dataset.fxCat || 'all';
+      activeList = getFiltered(activeCat);
       filters.forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-selected', String(on));
       });
       cards.forEach((card) => {
-        card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+        card.hidden = activeCat !== 'all' && card.dataset.cat !== activeCat;
       });
     });
   });
 
   const openAt = (idx: number) => {
-    activeIdx = (idx + EVOFX_PLUGINS.length) % EVOFX_PLUGINS.length;
-    const p = EVOFX_PLUGINS[activeIdx];
+    if (!activeList.length) return;
+    activeIdx = (idx + activeList.length) % activeList.length;
+    const p = activeList[activeIdx];
     if (dImg) {
       dImg.src = `/evostudio-assets/captures/evofx-${p.id}.webp`;
       dImg.alt = `${p.name} native plugin panel capture`;
     }
     if (dTitle) dTitle.textContent = p.name;
-    if (dCat) dCat.textContent = `EVOFX // ${p.cat.toUpperCase()}`;
+    if (dCat) dCat.innerHTML = `EVOFX // ${bi(CAT_LABELS[p.cat])}`;
     if (dDesc) dDesc.innerHTML = bi(p.desc);
-    if (dCounter) dCounter.textContent = `${activeIdx + 1} / ${EVOFX_PLUGINS.length}`;
+    if (dCounter) dCounter.textContent = `${activeIdx + 1} / ${activeList.length}`;
     if (dialog && !dialog.open) dialog.showModal();
   };
 
-  cards.forEach((card, i) => card.addEventListener('click', () => openAt(i)));
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      activeList = getFiltered(activeCat);
+      const id = card.dataset.fxId;
+      const idx = activeList.findIndex((p) => p.id === id);
+      openAt(idx >= 0 ? idx : 0);
+    });
+  });
   container.querySelector('#fx-dialog-close')?.addEventListener('click', () => dialog?.close());
   container.querySelector('#fx-prev')?.addEventListener('click', () => openAt(activeIdx - 1));
   container.querySelector('#fx-next')?.addEventListener('click', () => openAt(activeIdx + 1));

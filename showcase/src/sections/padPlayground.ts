@@ -23,16 +23,16 @@ const PAD_LIST: PadDef[] = [
 
 const STEPS = 16;
 
-// Pop-house / 4-on-the-floor groove
+// Default initial pattern (matched to user groove)
 const PRESET_PULSE = new Map<number, number[]>([
-  [0, [0, 4, 8, 12]],            // Kick
-  [1, [4, 12]],                  // Snare
-  [2, [4, 12]],                  // Clap
-  [3, [2, 6, 10, 14]],           // Hi-Hat
-  [4, [3, 11]],                  // Perc
-  [5, [7, 15]],                  // Perc 2
-  [6, [0, 2, 4, 6, 8, 10, 12, 14]], // Shaker
-  [7, [0]],                      // Crash
+  [0, [0, 3, 6, 9, 10, 14]],                                // Kick
+  [1, [4, 12]],                                             // Snare
+  [2, [2, 11, 13]],                                         // Clap
+  [3, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]], // Hi-Hat
+  [4, [0, 6, 9, 14]],                                       // Perc
+  [5, [1, 4, 7, 10, 13]],                                   // Perc 2
+  [6, [0, 2, 4, 6, 8, 10, 12, 14]],                         // Shaker
+  [7, [0]],                                                 // Crash
 ]);
 
 // Syncopated breakbeat
