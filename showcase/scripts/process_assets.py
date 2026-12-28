@@ -1,0 +1,185 @@
+"""
+Optimize fresh raw Evo Studio captures -> lossless/near-lossless WebP (ZERO retouching).
+Computes SHA-256 of every raw PNG and PSNR vs decoded WebP output, logging everything
+into showcase/capture-manifest.json.
+"""
+import datetime, hashlib, json, math, pathlib, sys
+import numpy as np
+from PIL import Image
+
+RAW = pathlib.Path(r"D:\evodigitalstudio\showcase\captures-raw")
+OUT = pathlib.Path(r"D:\evodigitalstudio\www\evostudio-assets\captures")
+MANIFEST = pathlib.Path(r"D:\evodigitalstudio\showcase\capture-manifest.json")
+OUT.mkdir(parents=True, exist_ok=True)
+
+# Map logical output name -> (relative path inside captures-raw, theme, method, view label)
+SOURCES = {
+    # Themes (identical scene across all 3 native themes)
+    "session-evo-blue":       ("tour-evo-blue/1920x1080/02-session.png", "Evo Blue", "--shots-ui", "Session / Arrangement View"),
+    "session-dark-neon":      ("tour-dark-neon/1920x1080/02-session.png", "Dark Neon", "--shots-ui", "Session / Arrangement View"),
+    "session-teal-orange":    ("tour-teal-orange/1920x1080/02-session.png", "Teal Orange", "--shots-ui", "Session / Arrangement View"),
+    "mixer-evo-blue":         ("tour-evo-blue/1920x1080/06-session-mixer.png", "Evo Blue", "--shots-ui", "Mixer Console"),
+    "mixer-dark-neon":        ("tour-dark-neon/1920x1080/06-session-mixer.png", "Dark Neon", "--shots-ui", "Mixer Console"),
+    "mixer-teal-orange":      ("tour-teal-orange/1920x1080/06-session-mixer.png", "Teal Orange", "--shots-ui", "Mixer Console"),
+    "mixer-sends-evo-blue":   ("tour-evo-blue/1920x1080/06b-session-mixer-sends.png", "Evo Blue", "--shots-ui", "Mixer Console Sends"),
+    "show-evo-blue":          ("tour-evo-blue/1920x1080/10-show.png", "Evo Blue", "--shots-ui", "Show Page"),
+    "show-dark-neon":         ("tour-dark-neon/1920x1080/10-show.png", "Dark Neon", "--shots-ui", "Show Page"),
+    "show-teal-orange":       ("tour-teal-orange/1920x1080/10-show.png", "Teal Orange", "--shots-ui", "Show Page"),
+    "show-controls":          ("tour-evo-blue/1920x1080/10b-show-controls.png", "Evo Blue", "--shots-ui", "Show Page Controls"),
+    "performance-evo-blue":   ("tour-evo-blue/1920x1080/12-performance.png", "Evo Blue", "--shots-ui", "Performance View"),
+
+    # Arrangement & Editing
+    "session-tempo-arranger":   ("tour-evo-blue/1920x1080/03-session-tempo-arranger.png", "Evo Blue", "--shots-ui", "Tempo & Arranger Track"),
+    "session-automation":       ("tour-evo-blue/1920x1080/04-session-automation.png", "Evo Blue", "--shots-ui", "Automation View"),
+    "session-automation-lanes": ("tour-evo-blue/1920x1080/04b-session-automation-lanes.png", "Evo Blue", "--shots-ui", "Automation Lanes"),
+    "session-bend":             ("tour-evo-blue/1920x1080/05-session-bend.png", "Evo Blue", "--shots-ui", "Audio Bend / Stretch"),
+    "session-tall":             ("tour-evo-blue/1920x1080/06d-session-tall.png", "Evo Blue", "--shots-ui", "Tall Track View"),
+    "session-audio-editor":     ("tour-evo-blue/1920x1080/07-session-audio-editor.png", "Evo Blue", "--shots-ui", "Audio Editor"),
+    "browser-evo-blue":         ("tour-evo-blue/1920x1080/09-session-browser.png", "Evo Blue", "--shots-ui", "Built-in Browser"),
+
+    # MIDI & Score
+    "piano-roll-evo-blue":      ("tour-evo-blue/1920x1080/08-session-piano-roll.png", "Evo Blue", "--shots-ui", "Piano Roll"),
+    "piano-roll-properties":    ("tour-evo-blue/1920x1080/08c-session-piano-roll-properties.png", "Evo Blue", "--shots-ui", "Piano Roll w/ Slide, Porta & Pan"),
+    "piano-roll-drum":          ("tour-evo-blue/1920x1080/08b-session-drum.png", "Evo Blue", "--shots-ui", "Drum Editor Mode"),
+    "menu-note":                ("tour-evo-blue/dialog/41-menu-nada.png", "Evo Blue", "--shots-ui", "Note Right-Click Menu"),
+    "menu-action":              ("tour-evo-blue/dialog/42-menu-action.png", "Evo Blue", "--shots-ui", "Action Menu (Slide/Porta/Arp)"),
+    "score-grand":              ("selftest-score/score-grand.png", "Evo Blue", "--ui-selftest w", "Score View Grand Staff"),
+    "score-symbols":            ("selftest-score/score-simbol.png", "Evo Blue", "--ui-selftest w", "Score View Symbols"),
+    "score-page":               ("selftest-score/score-halaman.png", "Evo Blue", "--ui-selftest w", "Score View Full Page"),
+
+    # EvoCorrector
+    "corrector-before":         ("selftest-corrector/ec-01-open.png", "Evo Blue", "--ui-selftest e", "EvoCorrector Open (Note Tab)"),
+    "corrector-after":          ("selftest-corrector/ec-04-auto.png", "Evo Blue", "--ui-selftest e", "EvoCorrector Auto Mode"),
+
+    # EvoNotes
+    "evonotes":                 ("selftest-notes/chord-angka.png", "Evo Blue", "--ui-selftest o", "EvoNotes Chord Sheet"),
+
+    # Dialogs & Windows
+    "dialog-separate-stems":    ("tour-evo-blue/dialog/24-Separate-Stems.png", "Evo Blue", "--shots-ui", "Separate Stems Dialog"),
+    "dialog-extract-notes":     ("tour-evo-blue/dialog/25-Extract-Notes.png", "Evo Blue", "--shots-ui", "Extract Notes (Audio-to-MIDI)"),
+    "dialog-extract-drums":     ("tour-evo-blue/dialog/26-Extract-Drums.png", "Evo Blue", "--shots-ui", "Extract Drums (Audio-to-MIDI)"),
+    "dialog-export-mixdown":    ("tour-evo-blue/dialog/01-Export-Mixdown.png", "Evo Blue", "--shots-ui", "Multi Export Mixdown Dialog"),
+    "dialog-export-stems":      ("tour-evo-blue/dialog/02-Export-Stems.png", "Evo Blue", "--shots-ui", "Export Stems Dialog"),
+    "jendela-event-fx":         ("tour-evo-blue/dialog/jendela-event-fx.png", "Evo Blue", "--shots-ui", "Event FX Window"),
+    "jendela-channel-editor":   ("tour-evo-blue/dialog/jendela-channel-editor.png", "Evo Blue", "--shots-ui", "Channel Editor Window"),
+    "jendela-cue-mix":          ("tour-evo-blue/dialog/jendela-cue-mix.png", "Evo Blue", "--shots-ui", "Cue Mix Window"),
+
+    # EvoPad & EvoSample
+    "evopad-1":                 ("tour-evo-blue/sampler/evopad-1.png", "Evo Blue", "--shots-ui", "EvoPad Main"),
+    "evosample-1":              ("tour-evo-blue/sampler/evosample-1.png", "Evo Blue", "--shots-ui", "EvoSample Main"),
+
+    # Mixer Routing Cables (from --shots)
+    "mixer-cables-base":        ("shots-base/03b-session-cables.png", "Evo Blue", "--shots", "Mixer Routing Cables (Selected)"),
+    "mixer-cables-master":      ("shots-base/03c-session-cables-master.png", "Evo Blue", "--shots", "Mixer Routing Cables (Master)"),
+
+    # Live Captures (optional — populated by capture_live.py)
+    "mixer-routing-default":    ("live/mixer-routing-default.png", "Evo Blue", "live-window", "Mixer Routing Default"),
+    "mixer-routing-bass":       ("live/mixer-routing-bass.png", "Evo Blue", "live-window", "Mixer Routing Bass Multi-Path"),
+    "mixer-routing-multi":      ("live/mixer-routing-multi.png", "Evo Blue", "live-window", "Mixer Routing Multi-Selected"),
+    "mixer-routing-master":     ("live/mixer-routing-master.png", "Evo Blue", "live-window", "Mixer Routing Master"),
+    "mixer-evofx-inserts":      ("live/mixer-evofx-inserts.png", "Evo Blue", "live-window", "Mixer w/ EvoFX Inserts"),
+    "midi-note-properties":     ("live/midi-note-properties.png", "Evo Blue", "live-window", "Note Properties Dialog"),
+    "midi-arpeggiator":         ("live/midi-arpeggiator.png", "Evo Blue", "live-window", "Built-in MIDI Arpeggiator"),
+    "midi-channel-rack":        ("live/midi-channel-rack.png", "Evo Blue", "live-window", "Channel Rack"),
+    "launcher":                 ("live/launcher.png", "Evo Blue", "live-window", "Clip & Scene Launcher"),
+    "evodownload":              ("live/evodownload.png", "Evo Blue", "live-window", "EvoDownload Tab"),
+    "stems-tracks":             ("live/stems-tracks.png", "Evo Blue", "live-window", "Separated Stem Tracks"),
+}
+
+# All 22 EvoFX plugin panels
+EVOFX_17 = [
+    "eq", "multiband", "imager", "delay", "reverb", "saturator", "limiter", "fet",
+    "clarity", "comp", "gate", "deesser", "transient", "waveshaper", "lowair", "vinyl", "modulation"
+]
+for fx in EVOFX_17:
+    SOURCES[f"evofx-{fx}"] = (f"tour-evo-blue/dialog/efek-evofx.{fx}.png", "Evo Blue", "--shots-ui", f"EvoFX {fx}")
+
+EVOFX_5 = ["optowhite", "optoblack", "vca", "distortion", "filter"]
+for fx in EVOFX_5:
+    SOURCES[f"evofx-{fx}"] = (f"live/evofx-{fx}.png", "Evo Blue", "live-window", f"EvoFX {fx}")
+
+def sha256(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def calc_psnr(a: Image.Image, b: Image.Image) -> float:
+    arr_a = np.asarray(a.convert("RGB"), dtype=np.float64)
+    arr_b = np.asarray(b.convert("RGB"), dtype=np.float64)
+    mse = float(np.mean((arr_a - arr_b) ** 2))
+    if mse == 0.0:
+        return 999.0
+    return 10.0 * math.log10((255.0 ** 2) / mse)
+
+def main():
+    today = datetime.date.today().isoformat()
+    entries = []
+    captured = 0
+    missing = 0
+    low_psnr = []
+
+    for slug, (rel, theme, method, view) in SOURCES.items():
+        src = RAW / rel
+        if not src.exists():
+            entries.append({
+                "slug": slug,
+                "file": None,
+                "rawFile": rel,
+                "view": view,
+                "theme": theme,
+                "method": method,
+                "date": today,
+                "status": "MISSING",
+            })
+            missing += 1
+            continue
+
+        dst = OUT / f"{slug}.webp"
+        raw_img = Image.open(src).convert("RGB")
+        # Lossless / near-lossless WebP only — zero retouching, zero resizing, zero recoloring
+        raw_img.save(dst, "WEBP", quality=92, method=6)
+        dec_img = Image.open(dst).convert("RGB")
+        psnr = calc_psnr(raw_img, dec_img)
+        if psnr < 38.0:
+            # Retry lossless for razor-sharp pixel-exact UI captures
+            raw_img.save(dst, "WEBP", lossless=True, method=6)
+            dec_img = Image.open(dst).convert("RGB")
+            psnr = calc_psnr(raw_img, dec_img)
+        if psnr < 38.0:
+            low_psnr.append((slug, psnr))
+
+        entries.append({
+            "slug": slug,
+            "file": f"www/evostudio-assets/captures/{slug}.webp",
+            "rawFile": rel,
+            "view": view,
+            "theme": theme,
+            "width": raw_img.width,
+            "height": raw_img.height,
+            "rawBytes": src.stat().st_size,
+            "webpBytes": dst.stat().st_size,
+            "sha256Raw": sha256(src),
+            "psnrVsRaw": round(psnr, 2),
+            "method": method,
+            "date": today,
+            "status": "CAPTURED",
+        })
+        captured += 1
+
+    MANIFEST.write_text(json.dumps({
+        "generatedAt": today,
+        "sourceExe": r"D:\EvoStudio\Evo Studio.exe",
+        "capturedCount": captured,
+        "missingCount": missing,
+        "captures": entries,
+    }, indent=2), encoding="utf-8")
+
+    print(f"PROCESSED: {captured} CAPTURED, {missing} MISSING, {len(low_psnr)} LOW PSNR")
+    if low_psnr:
+        print("LOW PSNR:", low_psnr)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
