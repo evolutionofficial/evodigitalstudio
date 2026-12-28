@@ -41,8 +41,8 @@ export const FEATURES: FeatureItem[] = [
     detail: { en: 'Manage gradual tempo ramps, time signature changes, arranger song sections, flag markers, detected chords, and synced lyrics lanes together above your audio and MIDI clips.', id: 'Kelola perubahan tempo bertahap, birama, bagian lagu arranger, marker bendera, chord, dan lajur lirik tersinkron tepat di atas klip audio dan MIDI.' },
     img: '/evostudio-assets/captures/session-tempo-arranger.webp',
     callouts: [
-      { x: 45, y: 12, label: { en: 'Tempo & Signature Track', id: 'Track Tempo & Birama' } },
-      { x: 60, y: 18, label: { en: 'Arranger Sections & Flag Markers', id: 'Section Arranger & Marker Bendera' } },
+      { x: 38, y: 19.5, label: { en: 'Tempo & Signature Track', id: 'Track Tempo & Birama' } },
+      { x: 56, y: 15.5, label: { en: 'Arranger Sections & Flag Markers', id: 'Section Arranger & Marker Bendera' } },
     ],
   },
   {
@@ -267,10 +267,10 @@ export const FEATURES: FeatureItem[] = [
     title: { en: 'Advanced Mixer Routing', id: 'Routing Mixer Lanjutan' },
     summary: { en: 'Visual patch cables, Bus/FX/Aux/VCA channels, pre/post sends, dual pan, and sidechain rings.', id: 'Kabel patch visual, channel Bus/FX/Aux/VCA, send pre/post, dual pan, dan cincin sidechain.' },
     detail: { en: 'Click any strip (or Ctrl+click multiple) to illuminate live routing cables connecting track outputs, buses, FX sends, and sidechains — with zero-loop protection and smooth ducked live rewiring.', id: 'Klik strip (atau Ctrl+klik beberapa) untuk melihat kabel routing aktif yang menghubungkan output track, bus, FX send, dan sidechain dengan proteksi anti-loop.' },
-    img: '/evostudio-assets/captures/mixer-cables-base.webp',
+    img: '/evostudio-assets/captures/mixer-routing-bass.webp',
     fallback: '/evostudio-assets/captures/mixer-sends-evo-blue.webp',
     callouts: [
-      { x: 46, y: 88, label: { en: 'Live OUT → IN routing cables', id: 'Kabel routing OUT → IN aktif' } },
+      { x: 38, y: 89, label: { en: 'Live OUT → IN routing cables (Bass multi-path)', id: 'Kabel routing OUT → IN aktif (Bass multi-jalur)' } },
     ],
   },
   {

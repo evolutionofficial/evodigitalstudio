@@ -32,11 +32,12 @@ npx wrangler dev
 | `www/evostudio-assets/brand/app-icon.png` | Unaltered copy of `D:\EvoStudio\App\Images\app-icon.png` (SHA-256 verified) |
 | `www/evostudio-assets/audio/blue-moonlite.{mp3,ogg}` | Transcoded from `D:\EvoStudio\Project Sample\Blue Moonlite.wav` (~192 kbps) |
 | `www/evostudio-assets/audio/pads/*.{mp3,ogg}` | 8 transcoded SFX Pad samples from `D:\EvoStudio\Project Sample\Sample Sfx Sample Pad\` (`ambient`, `clap`, `crowd`, `drop`, `impact`, `riser`, `shaker`, `vocal-chop`) |
-| `www/evostudio-assets/captures/*.webp` | 71 fresh, unaltered Evo Studio captures (near-lossless/lossless WebP, PSNR 38.33 dB – lossless) |
+| `www/evostudio-assets/audio/playground/*.{mp3,ogg}` | 8 transcoded custom Drum & Percussion kit samples from `D:\EvoStudio\Project Sample\Playground\` (`kick`, `snare`, `clap`, `hat`, `perc`, `perc-2`, `shaker`, `crash`) |
+| `www/evostudio-assets/captures/*.webp` | 72 fresh, unaltered Evo Studio captures (near-lossless/lossless WebP, PSNR 38.33 dB – lossless; 39 lossless) |
 | `www/moon/` | Existing 7-stem AudioWorklet engine (`player.js` + `0.mp3`–`14.mp3`) reused for the interactive live sample console |
-| `showcase/capture-manifest.json` | Tracked manifest of all 75 target captures (71 `CAPTURED`, 4 `MISSING`) with raw SHA-256 & PSNR |
+| `showcase/capture-manifest.json` | Tracked manifest of all 75 target captures (72 `CAPTURED`, 3 `MISSING`) with raw SHA-256 & PSNR |
 | `showcase/captures-raw/` | Local gitignored raw PNGs captured from `D:\EvoStudio\Evo Studio.exe` |
-| `showcase/scripts/` | Reproducible capture & integrity scripts (`make_showcase_evoset.py`, `capture_live_batch.py`, `capture_live_all.py`, `capture_live_fix.py`, `process_assets.py`, `verify_captures.py`) |
+| `showcase/scripts/` | Reproducible capture & integrity scripts (`build_bluemoonlite_project.py`, `capture_bm_clean.py`, `capture_bm_perf.py`, `process_assets.py`, `verify_captures.py`) |
 
 ## Capture Integrity Verification
 
@@ -49,20 +50,20 @@ python D:\evodigitalstudio\showcase\scripts\verify_captures.py
 
 Latest run (`2026-12-29`):
 - **Total slots:** 75
-- **Captured & Verified:** **71** (`0` low PSNR, `0` failed, `18.37 MB` raw PNG → `9.41 MB` WebP, largest WebP `475.7 KB`)
+- **Captured & Verified:** **72** (`0` low PSNR, `0` failed, `19.28 MB` raw PNG → `10.07 MB` WebP, `39` lossless, min PSNR `38.33 dB`, largest WebP `evofx-saturator` `475.7 KB`)
 - **All 22/22 EvoFX Plugin Panels Captured:** `eq`, `comp`, `fet`, `optowhite`, `optoblack`, `vca`, `gate`, `deesser`, `multiband`, `limiter`, `transient`, `saturator`, `distortion`, `waveshaper`, `clarity`, `lowair`, `vinyl`, `delay`, `reverb`, `modulation`, `imager`, `filter`
-- **All 3 Themes Captured (identical scenes):** `Evo Blue`, `Dark Neon`, `Teal Orange` (`Session`, `Mixer`, `Show`)
-- **Complex Mixer Routing Captured (live `Blue Moonlite Showcase.evoset`):** `default`, `bass` (3 simultaneous cables: Output → Rhythm Bus, Send → FX Bus, Sidechain → Pad), `multi` (multi-selected cable web), `master`, plus `mixer-cables-base` and `mixer-cables-master` from `--shots`
+- **All 3 Themes Captured on Real 7-Stem `Blue Moonlite` Project (112 BPM, 4/4):** `Evo Blue`, `Dark Neon`, `Teal Orange` (`Session`, `Mixer`, `Show`), plus `Show Controls` & `Performance View` (`2560×1440`)
+- **Complex Mixer Routing Captured (live `BM_Mixer.evoset`):** `default`, `bass` (3 simultaneous cables: Output → Rhythm Bus 8, Send → FX Bus 9 `-7.5 dB`, Sidechain → Guitar 5 `-9.5 dB`), `multi` (multi-selected cable web), `master`, plus `mixer-cables-base` and `mixer-cables-master` from `--shots`
+- **Separated 7-Stem Tracks Captured (`stems-tracks.webp`):** Full colorful dynamic waveforms for `Vocals`, `Backing Vocals`, `Drums`, `Bass`, `Guitar`, `Piano`, `Other` + `Rhythm Bus` with exact pixel-measured highlight bands (`top`/`height`/`left`/`right`) in `#stems`
 - **Audio & Logo:** Originals in `D:\EvoStudio\Project Sample\` untouched; `app-icon.png` SHA-256 matched (`1A17A1D241B1DB337F2A1017CB1A13E6639070C83D44FF304BFEBA167E07F904`).
 
 ## MISSING Captures (Honest Disclosure)
 
-The following 4 secondary captures were **not** produced during this session and are marked `MISSING` in `showcase/capture-manifest.json` (zero fake images substituted, zero 404 image requests in the site):
+The following 3 secondary captures were **not** produced during this session and are marked `MISSING` in `showcase/capture-manifest.json` (zero fake images substituted, zero 404 image requests in the site):
 
 1. `midi-note-properties` — Floating Note Properties dialog (double-clicking a note inside Piano Roll); Piano Roll with modified markers + Pan lane + Action/Note menus *are* captured (`piano-roll-properties.webp`, `menu-action.webp`, `menu-note.webp`).
 2. `midi-arpeggiator` — Floating Arpeggiator panel (`Alt+A` inside Piano Roll); referenced honestly via `menu-action.webp` showing `Arpeggiator (Alt+A)`.
 3. `evodownload` — Live EvoDownload Browser tab (requires YouTube/network UI state inside the app); EvoNotes + Built-in Browser *are* captured (`evonotes.webp`, `browser-evo-blue.webp`).
-4. `stems-tracks` — Post-separation 7+1 stem tracks rendered inside Arrange view (requires running offline Demucs GPU separation on a full song); the full Separate Stems dialog with all 7 stems + Instrumental + Consolidate *is* captured (`dialog-separate-stems.webp`).
 
 ## Unverified Features (TODO)
 
@@ -75,6 +76,6 @@ Left out of public claims or noted conservatively per `D:\EvoStudio\docs\`:
 ## Items Awaiting User Confirmation
 
 1. **Distribution Download Links:** CTA buttons currently show *"Download Links — Coming Soon"* with **NO active `/dl/windows` or `/dl/mac` links** per your instruction. Let us know when you want download URLs wired.
-2. **Git Push & PR:** Changes are committed locally on branch `feat/evo-studio-showcase` in `D:\evodigitalstudio` only — **not pushed** to GitHub and **not merged** to `main`.
-3. **Cloudflare Workers Deployment:** Not deployed to production yet. Confirm when you want to deploy.
-4. **Optional Follow-up Captures:** Confirm if you'd like us to run a second live capture pass specifically for `midi-note-properties`, `midi-arpeggiator`, `evodownload`, and a live Demucs stem separation output for `stems-tracks`.
+2. **Git Branch / PR:** This update runs on branch `fix/bluemoonlite-real-captures` (following merged PR #14 on `main`).
+3. **Cloudflare Workers Deployment:** Production URL `https://evodigitalstudio.evolution-official-id.workers.dev/evostudio`.
+4. **Optional Follow-up Captures:** Confirm if you'd like us to run a follow-up live capture pass specifically for `midi-note-properties`, `midi-arpeggiator`, and `evodownload`.

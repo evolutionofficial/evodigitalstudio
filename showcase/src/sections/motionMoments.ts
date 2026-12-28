@@ -35,13 +35,13 @@ export function mountMotionMoments(container: HTMLElement): void {
           <article class="moment-card">
             <div class="moment-stage capture-frame moment-zoom" id="moment-zoom">
               <img class="mz-base" src="/evostudio-assets/captures/mixer-sends-evo-blue.webp" alt="Mixer console zoom into plugin" loading="lazy" />
-              <img class="mz-plugin" src="/evostudio-assets/captures/evofx-comp.webp" alt="Evo-Comp full plugin reveal" loading="lazy" />
+              <img class="mz-plugin" src="/evostudio-assets/captures/evofx-eq.webp" alt="Evo-EQ full plugin reveal" loading="lazy" />
               <button type="button" class="mz-trigger" id="mz-trigger">
                 ${bi({ en: 'Zoom to Plugin', id: 'Zoom ke Plugin' })}
               </button>
             </div>
             <h3>02 // ${bi({ en: 'Insert → Plugin Reveal', id: 'Insert → Panel Plugin' })}</h3>
-            <p>${bi({ en: 'Click to dolly straight into the mixer insert rack and reveal the full-size Evo-Comp processor panel.', id: 'Klik untuk zoom masuk ke rak insert mixer dan menampilkan panel penuh Evo-Comp.' })}</p>
+            <p>${bi({ en: 'Click to dolly straight into the mixer insert rack and reveal the full-size Evo-EQ processor panel.', id: 'Klik untuk zoom masuk ke rak insert mixer dan menampilkan panel penuh Evo-EQ.' })}</p>
           </article>
 
           <!-- Moment 3: Live Stage Glitch Transition -->

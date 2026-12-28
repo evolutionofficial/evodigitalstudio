@@ -1,14 +1,14 @@
 import { bi } from '../lib/i18n';
 
 const STEMS = [
-  { id: 'vocals', label: 'Vocals / Lead', color: '#ffb454' },
-  { id: 'backing', label: 'Backing Vocals', color: '#ff8ac2' },
-  { id: 'drums', label: 'Drums', color: '#5dff8f' },
-  { id: 'bass', label: 'Bass', color: '#ff5a52' },
-  { id: 'guitar', label: 'Guitar', color: '#2ea6ff' },
-  { id: 'piano', label: 'Piano', color: '#7a6bff' },
-  { id: 'other', label: 'Other', color: '#5fb8c0' },
-  { id: 'instrumental', label: 'Instrumental', color: '#c8d2e0' },
+  { id: 'vocals', label: 'Vocals / Lead', color: '#d0762f', top: 22.86, height: 8.84 },
+  { id: 'backing', label: 'Backing Vocals', color: '#b43f9c', top: 31.70, height: 8.84 },
+  { id: 'drums', label: 'Drums', color: '#35a374', top: 40.54, height: 8.84 },
+  { id: 'bass', label: 'Bass', color: '#2f6fd6', top: 49.38, height: 8.84 },
+  { id: 'guitar', label: 'Guitar', color: '#a9b21f', top: 58.21, height: 8.84 },
+  { id: 'piano', label: 'Piano', color: '#7a48d6', top: 67.05, height: 8.84 },
+  { id: 'other', label: 'Other', color: '#2a93c4', top: 75.89, height: 8.84 },
+  { id: 'instrumental', label: 'Instrumental (3–7)', color: '#3fc8ff', top: 40.54, height: 44.19 },
 ];
 
 export function mountStemSection(container: HTMLElement): void {
@@ -56,12 +56,16 @@ export function mountStemSection(container: HTMLElement): void {
 
             <div class="stem-tracks-frame capture-frame" id="stem-tracks-frame">
               <img
-                src="/evostudio-assets/captures/session-tall.webp"
-                alt="Multitrack stem-ready Arrangement view in Evo Studio"
+                src="/evostudio-assets/captures/stems-tracks.webp"
+                alt="Real 7-stem Blue Moonlite multitrack project inside Evo Studio showing Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, and Other"
                 loading="lazy"
                 decoding="async"
               />
-              <div class="stem-highlight-band" id="stem-band" style="--st-c:${STEMS[0].color}"></div>
+              <div
+                class="stem-highlight-band is-lit"
+                id="stem-band"
+                style="--st-c:${STEMS[0].color}; top:${STEMS[0].top}%; height:${STEMS[0].height}%;"
+              ></div>
               <div class="stem-mode-badges">
                 <span>Multitrack</span>
                 <span>Consolidate</span>
@@ -70,8 +74,8 @@ export function mountStemSection(container: HTMLElement): void {
             </div>
             <p class="stage-caption" id="stem-note">
               ${bi({
-                en: 'Runs offline on GPU (with CPU fallback) using bundled Demucs & audio-separator models — zero internet required after install. Note: post-separation stem tracks capture is logged as MISSING in README (Arrangement view shown above).',
-                id: 'Berjalan offline di GPU (dengan cadangan CPU) memakai model Demucs & audio-separator bawaan — tanpa internet. Catatan: tangkapan hasil pisah stem tercantum MISSING di README (tampilan Aransemen di atas sebagai konteks).',
+                en: 'Real 7-stem separation of Blue Moonlite (112 BPM, 4/4) loaded directly in Evo Studio. Runs offline on GPU (with CPU fallback) using bundled Demucs & audio-separator models — zero internet required after install.',
+                id: 'Pemisahan 7 stem asli lagu Blue Moonlite (112 BPM, 4/4) yang dimuat langsung di Evo Studio. Berjalan offline di GPU (dengan cadangan CPU) memakai model Demucs & audio-separator bawaan — tanpa internet.',
               })}
             </p>
           </div>
@@ -84,10 +88,12 @@ export function mountStemSection(container: HTMLElement): void {
   const band = container.querySelector<HTMLElement>('#stem-band');
   pills.forEach((p, idx) => {
     p.addEventListener('click', () => {
+      const s = STEMS[idx];
       pills.forEach((x, i) => x.classList.toggle('is-active', i === idx));
       if (band) {
-        band.style.setProperty('--st-c', STEMS[idx].color);
-        band.style.top = `${14 + (idx % 6) * 12}%`;
+        band.style.setProperty('--st-c', s.color);
+        band.style.top = `${s.top}%`;
+        band.style.height = `${s.height}%`;
         band.classList.add('is-lit');
       }
     });

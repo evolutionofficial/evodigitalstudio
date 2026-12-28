@@ -1097,21 +1097,28 @@
 }
 .stem-tracks-frame {
   position: relative;
+  overflow: hidden;
+}
+.stem-tracks-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 .stem-highlight-band {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 14%;
-  height: 11%;
-  border-top: 2px solid var(--st-c);
-  border-bottom: 2px solid var(--st-c);
-  background: color-mix(in srgb, var(--st-c) 14%, transparent);
+  left: 12.45%;
+  right: 1.63%;
+  top: 22.86%;
+  height: 8.84%;
+  border: 2px solid var(--st-c);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--st-c) 16%, transparent);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--st-c) 35%, transparent), 0 0 18px color-mix(in srgb, var(--st-c) 45%, transparent);
   opacity: 0;
   pointer-events: none;
-  transition: top 0.35s var(--ease-out), opacity 0.25s;
+  transition: top 0.35s var(--ease-out), height 0.35s var(--ease-out), border-color 0.25s, background 0.25s, opacity 0.25s;
 }
-.stem-highlight-band.is-lit { opacity: 0.72; }
+.stem-highlight-band.is-lit { opacity: 1; }
 .stem-mode-badges {
   position: absolute;
   bottom: 12px;
@@ -1621,7 +1628,7 @@
 .moment-card p { margin: 0; font-size: 14px; color: var(--text-dim); }
 .moment-stage {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1904 / 1041;
   overflow: hidden;
   background: #000;
 }
@@ -1632,29 +1639,30 @@
 }
 .sweep-line {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 12%;
+  bottom: 8%;
   width: 2px;
   background: var(--accent-cyan);
   box-shadow: 0 0 18px var(--accent-cyan), 0 0 6px #fff;
   animation: sweepX 5.5s linear infinite;
 }
 @keyframes sweepX {
-  0% { left: 26%; }
-  100% { left: 96%; }
+  0% { left: 25.0%; }
+  100% { left: 98.3%; }
 }
 .sweep-clip {
   position: absolute;
-  height: 9%;
-  border-radius: 4px;
-  border: 1px solid rgba(63, 200, 255, 0.65);
-  background: rgba(63, 200, 255, 0.16);
+  height: 8.84%;
+  border-radius: 3px;
+  border: 1.5px solid rgba(63, 200, 255, 0.85);
+  background: rgba(63, 200, 255, 0.22);
+  box-shadow: 0 0 14px rgba(63, 200, 255, 0.45);
   opacity: 0;
   animation: clipGlow 5.5s linear infinite;
 }
-.sweep-clip.c1 { left: 31%; top: 15%; width: 22%; animation-delay: 0.4s; }
-.sweep-clip.c2 { left: 48%; top: 24%; width: 26%; animation-delay: 1.8s; }
-.sweep-clip.c3 { left: 66%; top: 34%; width: 22%; animation-delay: 3.1s; }
+.sweep-clip.c1 { left: 39.6%; top: 22.86%; width: 29.4%; animation-delay: 0.7s; }
+.sweep-clip.c2 { left: 32.3%; top: 40.54%; width: 40.3%; animation-delay: 0.3s; }
+.sweep-clip.c3 { left: 54.4%; top: 49.38%; width: 29.3%; animation-delay: 2.0s; }
 @keyframes clipGlow {
   0%, 10% { opacity: 0; }
   20%, 36% { opacity: 1; }
@@ -1663,7 +1671,7 @@
 
 .moment-zoom .mz-base {
   transition: transform 0.65s var(--ease-out), opacity 0.45s;
-  transform-origin: 44% 72%;
+  transform-origin: 30.5% 49%;
 }
 .moment-zoom .mz-plugin {
   position: absolute;
