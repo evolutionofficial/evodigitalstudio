@@ -12,9 +12,9 @@ const MIDI_STAGES = [
       id: 'Toolbar satu baris, scale lock, lajur Pan / Velocity / Release / Mod X / Mod Y / Pitch per nada, serta kurva Fade In / Fade Out klip MIDI langsung di timeline.',
     },
     callouts: [
-      { x: 52, y: 66, label: { en: 'Slide triangle & Portamento arrow markers', id: 'Penanda segitiga Slide & panah Portamento' } },
-      { x: 35, y: 38, label: { en: 'MIDI clip Fade In / Fade Out curve', id: 'Kurva Fade In / Fade Out klip MIDI' } },
-      { x: 46, y: 84, label: { en: 'Per-note Pan lane (switchable tabs)', id: 'Lajur Pan per nada (tab bisa diganti)' } },
+      { x: 48, y: 63, label: { en: 'Slide triangle & Portamento arrow markers', id: 'Penanda segitiga Slide & panah Portamento' } },
+      { x: 32, y: 40.5, label: { en: 'MIDI clip Fade In / Fade Out curve', id: 'Kurva Fade In / Fade Out klip MIDI' } },
+      { x: 32, y: 82.5, label: { en: 'Per-note Pan lane (switchable tabs)', id: 'Lajur Pan per nada (tab bisa diganti)' } },
     ],
   },
   {
