@@ -1,40 +1,69 @@
-let playing=false, beat=0, bpm=112, key=0, sec=0, queued=null, kick=0, flash=0, flashCol='111,178,255', last=0;
-let padStop=0, ctx, master, player, pending, generation=0, level=Array(7).fill(0);
+let lastLabel;
+let playing=false, beat=0, bpm=112, key=0, sec=0, queued=null, kick=0, flash=0, flashCol='111,178,255';
+let ctx, player, pending, loading=false, stopped=false, version=0, level=Array(7).fill(0);
 const starts=[0,16,24,48,56], mute=Array(7).fill(false), solo=Array(7).fill(false);
 const audible=i=>!mute[i]&&(!solo.some(Boolean)||solo[i]);
-const statusText=(id,en)=>$('#state').textContent=document.documentElement.lang==='en'?en:id;
-const sounds=new Map(), pads=new Map();
-function context(){
-  if(!ctx){
-    ctx=new AudioContext({sampleRate:44100});
-    master=ctx.createGain();
-    master.gain.value=.84;
-    const limiter=ctx.createDynamicsCompressor(); limiter.threshold.value=-2; limiter.knee.value=0; limiter.ratio.value=16; limiter.attack.value=.002; limiter.release.value=.12; master.connect(limiter).connect(ctx.destination);
-  }
-  return ctx.resume();
+const padButtons=$$('[data-p]'), sections=$$('.secs button');
+const lang=(id,en)=>document.documentElement.lang==='en'?en:id;
+const statusText=(id,en)=>$('#state').textContent=lang(id,en);
+function showState(){
+  document.body.classList.toggle('playing',playing||loading);
+  document.body.classList.toggle('loading',loading);
+  document.body.classList.toggle('locked',!playing&&!loading&&!stopped);
+  const name=loading?lang('Memuat…','Loading…'):playing?lang('Berhenti','Stop'):lang('Putar','Play');
+  $$('[data-play]').forEach(b=>b.setAttribute('aria-label',name+' Blue Moonlite'));
+  $('#transportText').textContent=name;
+  if(loading)statusText('Memuat audio…','Loading audio…');
+  else if(playing)statusText('Sedang diputar','Playing');
+  else statusText('Tekan Play untuk mulai','Press Play to start');
 }
 async function decode(i){
-  const res=await fetch('/moon/'+i+'.mp3');
+  const res=await fetch('/moon/'+i+'.mp3?grid=2');
   if(!res.ok)throw Error('Audio '+res.status);
-  return ctx.decodeAudioData(await res.arrayBuffer());
+  const buf=await ctx.decodeAudioData(await res.arrayBuffer());
+  const left=buf.getChannelData(0);
+  return [left,buf.numberOfChannels>1?buf.getChannelData(1):left.slice()];
 }
-async function loadSong(){
-  await ctx.audioWorklet.addModule('/moon/player.js');
-  const tracks=await Promise.all(Array.from({length:7}).map(async(_,i)=>{
-    const buf=await decode(i);
-    return [buf.getChannelData(0),buf.getChannelData(1)];
-  }));
-  player=new AudioWorkletNode(ctx,'moon-player',{outputChannelCount:[2]});
-  player.connect(master);
-  player.port.postMessage({tracks},tracks.flat().map(x=>x.buffer));
-  player.port.onmessage=({data})=>{
-    if(!playing)return;
-    if(data.end){stop();return}
-    beat=data.seconds*112/60;
+const samples=new Map();
+function preloadPad(i){
+  if(!samples.has(i))samples.set(i,decode(i+7).then(sample=>{
+    player.port.postMessage({index:i,sample},sample.map(x=>x.buffer));
+  }).catch(err=>{samples.delete(i);throw err}));
+  return samples.get(i);
+}
+function receive({data}){
+  if(playing){
+    beat=data.beat;
+    $('.bar').style.setProperty('--progress',beat/80*100+'%');
     sec=starts.findLastIndex(v=>beat>=v);
+    queued=data.jump===null?null:starts.indexOf(data.jump);
     level=data.levels;
     kick=Math.min(.85,level[2]*1.5);
-  };
+  }
+  data.pads.forEach((state,i)=>{
+    const b=padButtons[i];
+    if((state&1)&&!b.classList.contains('hit')){
+      flash=.32;flashCol=COL[i];
+    }
+    b.classList.toggle('hit',!!(state&1));
+    b.classList.toggle('armed',!!(state&2));
+    b.setAttribute('aria-pressed',String(!!(state&1)));
+  });
+}
+async function loadSong(){
+  const [,tracks]=await Promise.all([
+    ctx.audioWorklet.addModule('/moon/player.js?v=2'),
+    Promise.all(Array.from({length:7},(_,i)=>decode(i)))
+  ]);
+  player=new AudioWorkletNode(ctx,'moon-player',{outputChannelCount:[2]});
+  const master=ctx.createGain(),limiter=ctx.createDynamicsCompressor();
+  master.gain.value=.84;
+  limiter.threshold.value=-2;limiter.knee.value=0;limiter.ratio.value=16;
+  limiter.attack.value=.002;limiter.release.value=.12;
+  player.connect(master).connect(limiter).connect(ctx.destination);
+  player.port.onmessage=receive;
+  player.port.postMessage({tracks},tracks.flat().map(x=>x.buffer));
+  padButtons.forEach((_,i)=>preloadPad(i).catch(()=>{}));
 }
 function apply(){
   const mix=$$('.strip').map((el,i)=>{
@@ -42,60 +71,77 @@ function apply(){
     return audible(i)?1:0;
   });
   player?.port.postMessage({mix,bpm,key});
+  $('#tempoRead').textContent=bpm;
 }
 function stop(){
-  padStop++;generation++;playing=false;beat=sec=0;queued=null;
+  $('.bar').style.setProperty('--progress','0%');
+  stopped=true;version++;loading=playing=false;beat=sec=0;queued=null;
   player?.port.postMessage({stop:true});
-  pads.forEach(source=>source.stop());
-  document.body.classList.remove('playing');
-  statusText('Siap','Ready');
+  showState();
 }
-async function play(from=0){
-  const token=++generation;
-  playing=true;
-  document.body.classList.add('playing');
-  statusText('Memuat audio…','Loading audio…');
+function unlock(){
+  ctx??=new AudioContext({sampleRate:44100});
+  return ctx.resume();
+}
+async function play(from=0,auto=false){
+  const token=++version;
+  stopped=false;
   try{
-    await context();
+    const ready=unlock();
+    if(!auto||ctx.state==='running'){loading=true;showState()}
+    await ready;
+    if(token!==version)return;
+    loading=true;showState();
     await (pending??=loadSong());
-    if(token!==generation)return;
+    if(token!==version)return;
     apply();
-    player.port.postMessage({start:from*60/112});
-    statusText('Diputar','Playing');
+    player.port.postMessage({start:from});
+    playing=true;loading=false;showState();
   }catch(err){
+    if(token!==version)return;
     pending=null;stop();statusText('Audio gagal dimuat. Coba lagi.','Audio failed to load. Retry.');
     console.error(err);
   }
 }
-function toggle(){if(playing)stop();else play()}
+function toggle(){if(playing||loading)stop();else play()}
 const COL=['255,79,147','47,123,246','212,75,224','227,194,41','47,181,124','255,122,46','34,196,196','255,255,255'];
 async function pad(n){
-  const button=$$('.pads button')[n];
-  if(pads.has(n)){pads.get(n).stop();return}
-  if(button.disabled)return;
-  button.disabled=true;
-  const token=padStop;
+  const b=padButtons[n];
+  if(b.disabled)return;
+  b.disabled=true;
   try{
-    await context();
-    if(!sounds.has(n))sounds.set(n,await decode(7+n));
-    if(token!==padStop)return;
-    const src=ctx.createBufferSource(),gain=ctx.createGain();
-    src.buffer=sounds.get(n); gain.gain.value=.42;
-    src.connect(gain).connect(master);
-    pads.set(n,src);
-    src.onended=()=>{pads.delete(n);button.classList.remove('hit')};
-    src.start(ctx.currentTime+(playing?((1-beat%1)%1)*60/bpm:0));
-    flash=.55;flashCol=COL[n];button.classList.add('hit');
+    if(!playing&&!stopped&&!loading)play();
+    const token=version;
+    await unlock();
+    await (pending??=loadSong());
+    await preloadPad(n);
+    if(token===version)player.port.postMessage({pad:n});
   }catch{statusText('Pad gagal dimuat','Pad failed to load')}
-  finally{button.disabled=false}
+  finally{b.disabled=false}
 }
 function meterLevel(i){return playing&&audible(i)?Math.min(1,Math.sqrt(level[i]*1.6)):.02}
-$$('[data-play]').forEach(b=>b.onclick=()=>{
-  if(b.matches('.go'))$('#play').scrollIntoView({behavior:calm?'instant':'smooth'});
-  toggle();
+$$('[data-play]').forEach(b=>b.onclick=toggle);
+$('.go').onclick=()=>{
+  $('#play').scrollIntoView({behavior:calm?'instant':'smooth'});
+  if(!playing&&!loading)play();
+};
+sections.forEach((b,i)=>b.onclick=()=>{
+  if(playing)player.port.postMessage({jump:starts[i]});
+  else play(starts[i]);
 });
-$$('.secs button').forEach(b=>b.onclick=()=>play(starts[+b.dataset.s]));
-$('#scope').onclick=e=>play(80.03*e.offsetX/e.currentTarget.clientWidth);
+$('#scope').onclick=e=>play(80*e.offsetX/e.currentTarget.clientWidth);
+function gridDisplay(){
+  const tick=Math.floor(beat)%4;
+  const label=[playing,tick,queued,document.documentElement.lang,Math.floor(beat/4)].join('/');
+  if(label===lastLabel)return;
+  lastLabel=label;
+  $('#pulse').dataset.tick=playing?tick:'';
+  $('#gridLabel').textContent=queued===null?lang('Awal bar berikutnya','Next bar'):
+    sections[queued].textContent+' · '+(4-tick);
+  $('#gridLabel').classList.toggle('waiting',queued!==null);
+
+  $('#barPosition').textContent=(Math.floor(beat/4)+1)+'.'+(tick+1);
+}
 $$('.strip').forEach((el,i)=>{
   for(const [selector,values] of [['.m',mute],['.s',solo]]){
     el.querySelector(selector).onclick=e=>{
@@ -103,7 +149,7 @@ $$('.strip').forEach((el,i)=>{
     };
   }
 });
-$$('.pads button').forEach(b=>b.onclick=()=>pad(+b.dataset.p));
+padButtons.forEach(b=>b.onclick=()=>pad(+b.dataset.p));
 function update(){
   $('#bpm').textContent=bpm;
   $('#key').textContent=(key>0?'+':'')+key;
@@ -125,3 +171,13 @@ addEventListener('keydown',e=>{
 });
 
 
+
+function resumeOnInput(e){
+  if(stopped||loading||playing||e.target.closest?.('[data-play],.go,.secs,.pads,#scope'))return;
+  if(e.type==='keydown' && (/^[1-8]$/.test(e.key)||e.code==='Space'||e.ctrlKey||e.metaKey||e.altKey))return;
+  play();
+}
+for(const event of ['click','keydown'])document.addEventListener(event,resumeOnInput,true);
+document.querySelectorAll('[data-set-lang]').forEach(b=>b.addEventListener('click',()=>setTimeout(showState)));
+showState();
+play(0,true);
