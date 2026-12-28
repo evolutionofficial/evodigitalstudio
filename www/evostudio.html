@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evo Studio: DAW untuk panggung</title>
+<meta name="description" content="Evo Studio: DAW untuk panggung dengan Performance View, setlist, pemisah stem offline, dan plugin VST3. Untuk Windows dan Mac Apple Silicon.">
+<meta name="theme-color" content="#090C13">
+<link rel="icon" href="/icons/evostudio.png" type="image/png">
+<meta property="og:title" content="Evo Studio"><meta property="og:description" content="DAW untuk panggung. Windows dan Mac.">
+<meta property="og:image" content="https://evodigitalstudio.evolution-official-id.workers.dev/evs/m01.webp"><meta property="og:url" content="https://evodigitalstudio.evolution-official-id.workers.dev/evostudio">
+<script src="/lang.js"></script>
+<style>
+@font-face{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-style:italic;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:root{--bg:#090C13;--bg2:#0D1220;--panel:#171D2A;--line:#273146;--blue:#2F7BF6;--sky:#6FB2FF;--ink:#EAF0FA;--mut:#98A6C0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[data-lang=id] [lang=en],html[data-lang=en] [lang=id]{display:none!important}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.w{width:min(1560px,100% - 96px);margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solid{background:rgba(9,12,19,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+header .w{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:italic 700 24px/1 'IBM Plex Sans',sans-serif;letter-spacing:-.01em}
+.brand img{width:40px;height:40px}.brand em{color:var(--blue);font-style:inherit}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--mut)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}
+.langs button{font:600 13px 'IBM Plex Sans',sans-serif;background:none;border:0;color:var(--mut);padding:6px 11px;border-radius:7px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.get{background:var(--blue);text-decoration:none;font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px}
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;padding:96px 0 48px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 620px at 72% 46%,rgba(47,123,246,.30),transparent 70%)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+h1{font-size:clamp(40px,4.3vw,72px);line-height:1.04;letter-spacing:-.025em;margin:0 0 22px;font-weight:700;text-wrap:balance}
+.lead{color:var(--mut);font-size:clamp(17px,1.25vw,21px);max-width:34em;margin:0 0 32px}
+.dl{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;padding:13px 22px 13px 18px;border-radius:14px;background:linear-gradient(180deg,#4690FF,#2064DA);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(47,123,246,.35);transition:transform .15s,filter .15s}
+.btn.alt{background:linear-gradient(180deg,#252F43,#1A2233);box-shadow:inset 0 0 0 1px #34425F}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn span{display:flex;flex-direction:column;line-height:1.3}.btn small{font-size:12.5px;opacity:.75}
+.screen{border:1px solid #33415E;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 6px rgba(23,29,42,.8),0 0 90px rgba(47,123,246,.22)}
+.hero .tilt{perspective:1800px}.hero .screen{transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,3deg));transition:transform .25s ease-out;animation:in 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;translate:0 40px;scale:.96}}
+section{padding:120px 0;position:relative;scroll-margin-top:40px}
+h2{font-size:clamp(30px,3vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.sub{color:var(--mut);max-width:40em;margin:0 0 48px}
+/* simulator */
+#sim{background:var(--bg2);border-block:1px solid var(--line)}
+.rig{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.rtop{display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:14px}
+.song b{display:block;font-size:24px}.song span{color:var(--mut);font-size:14px}
+.clock{margin-left:auto;font:500 clamp(36px,4vw,60px)/1 'IBM Plex Mono',monospace;letter-spacing:-.02em}
+#wave{display:block;width:100%;height:150px;cursor:pointer}
+.secs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+.secs button{font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--c) 26%,#171D2A)}
+.secs button small{display:block;opacity:.7;font-size:13px}
+.secs button.now{background:var(--c);color:#06080D}
+.secs button.next{animation:blink .5s steps(2) infinite;box-shadow:0 0 0 2px var(--c)}
+@keyframes blink{50%{background:var(--c)}}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.ctl button{font:600 18px 'IBM Plex Sans',sans-serif;color:var(--ink);background:#222B3C;border:1px solid #34425F;border-radius:10px;min-width:52px;min-height:52px;cursor:pointer}
+.ctl button:hover{background:#2C374D}
+#play{min-width:120px;background:var(--blue);border-color:#6FB2FF}
+.num{display:flex;align-items:center;gap:10px;background:#0B0F18;border-radius:12px;padding:6px}
+.num output{font:500 26px 'IBM Plex Mono',monospace;min-width:4.6ch;text-align:center}
+.num span{color:var(--mut);font-size:13px;padding-left:10px}
+.say{margin-left:auto;align-self:center;color:var(--sky);font-size:15px;min-height:1.6em}
+/* stage */
+.story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.step{min-height:64vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .3s}
+.step.on{opacity:1}.step h3{font-size:28px;line-height:1.2;margin:0 0 12px}.step p{color:var(--mut);margin:0}.step .inline{display:none}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.stick .screen{position:relative;width:100%;aspect-ratio:16/9;cursor:zoom-in}
+.stick img{position:absolute;inset:0;opacity:0;scale:1.04;transition:opacity .5s,scale .8s}.stick img.on{opacity:1;scale:1}
+/* stems */
+#stems{background:linear-gradient(180deg,var(--bg),#0E1526 50%,var(--bg))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.lanes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lanes li{display:grid;grid-template-columns:130px 1fr;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:6px 14px;font-size:14px;translate:0 calc((3 - var(--n))*56px);transition:translate .9s cubic-bezier(.2,.7,.2,1),opacity .9s;opacity:0}
+.lanes li:nth-child(4){opacity:1}
+.lanes.go li{translate:0 0;opacity:1;transition-delay:calc(var(--n)*70ms)}
+.lanes canvas{width:100%;height:40px}
+/* daw */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tabs button{font:500 15px 'IBM Plex Sans',sans-serif;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 16px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--sky);color:#fff}
+#view{cursor:zoom-in;transition:opacity .2s;width:100%}
+.reqs{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.req h3{display:flex;gap:12px;align-items:center;font-size:24px;margin:0 0 8px}
+.req dl{display:grid;grid-template-columns:80px 1fr;margin:0}
+.req dt,.req dd{margin:0;padding:14px 0;border-top:1px solid var(--line)}.req dt{color:var(--sky);font-weight:600}
+.req small{display:block;color:var(--mut)}
+.end{text-align:center;padding:140px 0;background:radial-gradient(700px 380px at 50% 100%,rgba(47,123,246,.35),transparent 70%)}
+.end img{width:150px;margin:0 auto 24px}.end .dl{justify-content:center;margin-top:28px;text-align:left}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:26px 0}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94vh}dialog::backdrop{background:rgba(4,6,10,.92)}dialog img{max-height:94vh;width:auto;border-radius:10px;cursor:zoom-out}
+
+.hero .tilt{position:relative}.hero .screen{position:relative}
+.orbit{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;stroke:var(--sky);pointer-events:none}
+.orbit circle{animation:spin 30s linear infinite}
+.orbit .o0{stroke:var(--blue);opacity:.14}.orbit .o1{opacity:.45;animation-duration:22s}.orbit .o2{opacity:.3;animation-duration:11s;animation-direction:reverse}.orbit .o3{opacity:.2;animation-duration:40s}
+@keyframes spin{to{rotate:360deg}}
+h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.lead{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}.hero .dl{animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+.tape{overflow:hidden;border-top:1px solid var(--line);background:#0B101B;padding:18px 0}
+.tape>div{display:flex;align-items:center;width:max-content;animation:tape 36s linear infinite}
+.tape span{font:italic 700 34px/1 'IBM Plex Sans',sans-serif;padding:0 34px}
+.tape i{width:38px;height:28px;background:repeating-linear-gradient(90deg,var(--blue) 0 4px,transparent 4px 9px);transform-origin:center;animation:eq .9s ease-in-out infinite alternate}
+.tape i:nth-of-type(2n){animation-delay:-.45s}
+@keyframes tape{to{translate:-50% 0}}@keyframes eq{from{scale:1 .3}to{scale:1 1}}
+.hero{min-height:max(640px,calc(100svh - 72px))}
+@media (max-width:1000px){
+.orbit{width:120%}.tape span{font-size:24px;padding:0 20px}
+.w{width:calc(100% - 36px)}nav{display:none}.langs{margin-left:auto}.get{display:none}
+.hero .w,.split,.reqs,.story{grid-template-columns:minmax(0,1fr)}.hero .screen{transform:none}
+section{padding:72px 0}.stick{display:none}.step{min-height:0;opacity:1;margin-bottom:44px}.step .inline{display:block;margin-top:16px;border-radius:10px;border:1px solid var(--line)}
+.secs{grid-template-columns:repeat(3,1fr)}.clock{margin-left:0}.say{margin-left:0;width:100%}.btn{flex:1 1 260px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="brand" href="#top"><img src="/icons/evostudio.png" alt=""><span><em>Evo</em>Studio</span></a>
+<nav><a href="#sim"><span lang="id">Coba</span><span lang="en">Try it</span></a><a href="#stage"><span lang="id">Panggung</span><span lang="en">Stage</span></a><a href="#stems"><span lang="id">Stem</span><span lang="en">Stems</span></a><a href="#daw">DAW</a><a href="#spec"><span lang="id">Spesifikasi</span><span lang="en">Requirements</span></a></nav>
+<div class="langs" role="group" aria-label="Bahasa / Language"><button type="button" data-set-lang="id" aria-pressed="true">ID</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+<a class="get" href="#download">Download</a></div></header>
+<main id="top">
+<div class="hero"><canvas id="bg" aria-hidden="true"></canvas><div class="w">
+<div><h1><span lang="id">DAW yang lahir untuk panggung.</span><span lang="en">A DAW born for the stage.</span></h1>
+<p class="lead"><span lang="id">Setlist, backing track, click, dan cue dalam satu layar. Di belakangnya, studio rekaman yang lengkap.</span><span lang="en">Setlist, backing tracks, click and cues on one screen. Behind it, a complete recording studio.</span></p><div class="dl"><a class="btn" href="/dl/mac"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><b>Download for Mac</b><small>Apple Silicon, .dmg, 2.0 GB</small></span></a><a class="btn alt" href="/dl/windows"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.6l8.7-1.2v8.2H2zM11.7 2.25L22 .8v9.8H11.7zM2 11.6h8.7v8.2L2 18.6zM11.7 11.6H22v9.8l-10.3-1.45z"/></svg><span><b>Download for Windows</b><small>Windows 10/11 64-bit, .zip, 3.1 GB</small></span></a></div></div>
+<div class="tilt"><svg class="orbit" viewBox="-500 -500 1000 1000" fill="none" stroke-linecap="round" aria-hidden="true"><circle class="o0" r="300" stroke-width="14" /><circle class="o1" r="360" stroke-width="4" stroke-dasharray="1500 762"/><circle class="o2" r="412" stroke-width="4" stroke-dasharray="1100 1489"/><circle class="o3" r="466" stroke-width="4" stroke-dasharray="1900 1028"/></svg><div class="screen"><img class="" src="/evs/m01.webp" width="2400" height="1350" alt="Beranda Evo Studio" loading="eager" decoding="async"></div></div></div></div>
+
+<div class="tape" aria-hidden="true"><div><span>Create</span><i></i><span>Record</span><i></i><span>Arrange</span><i></i><span>Mix</span><i></i><span>Perform</span><i></i><span>Create</span><i></i><span>Record</span><i></i><span>Arrange</span><i></i><span>Mix</span><i></i><span>Perform</span><i></i><span>Create</span><i></i><span>Record</span><i></i><span>Arrange</span><i></i><span>Mix</span><i></i><span>Perform</span><i></i><span>Create</span><i></i><span>Record</span><i></i><span>Arrange</span><i></i><span>Mix</span><i></i><span>Perform</span><i></i></div></div>
+
+<section id="sim"><div class="w"><h2><span lang="id">Penyanyi minta ulang chorus? Klik.</span><span lang="en">Singer wants the chorus again? Click.</span></h2>
+<p class="sub"><span lang="id">Pilih section saat lagu berjalan. Perpindahannya menunggu bar berikutnya, jadi band tetap utuh. Ini simulasi tanpa suara, coba saja.</span><span lang="en">Pick a section while the song plays. The jump waits for the next bar, so the band stays together. This is a silent simulation, try it.</span></p>
+<div class="rig"><div class="rtop"><div class="song"><b>Neon Avenue</b><span>1 / 8, <span lang="id">berikutnya</span><span lang="en">next</span>: City Lights</span></div><div class="clock" id="clock">1.1</div></div>
+<canvas id="wave" role="img" aria-label="Waveform"></canvas><div class="secs"><button type="button" data-s="0" style="--c:#2F6FD6"><b>Intro</b><small>4 bar</small></button><button type="button" data-s="1" style="--c:#7A4FD0"><b>Verse</b><small>8 bar</small></button><button type="button" data-s="2" style="--c:#C3C71F"><b>Chorus</b><small>8 bar</small></button><button type="button" data-s="3" style="--c:#2F9A68"><b>Bridge</b><small>4 bar</small></button><button type="button" data-s="4" style="--c:#2A93BE"><b>Chorus 2</b><small>8 bar</small></button><button type="button" data-s="5" style="--c:#B8479C"><b>Outro</b><small>4 bar</small></button></div>
+<div class="ctl"><button type="button" id="play">Play</button>
+<div class="num"><span>Tempo</span><button type="button" data-t="-1" aria-label="Tempo -1">−</button><output id="bpm">120.0</output><button type="button" data-t="1" aria-label="Tempo +1">+</button></div>
+<div class="num"><span>Transpose</span><button type="button" data-k-step="-1" aria-label="Transpose -1">−</button><output id="key">0</output><button type="button" data-k-step="1" aria-label="Transpose +1">+</button></div>
+<div class="say" id="say" aria-live="polite"></div></div></div></div></section>
+
+<section id="stage"><div class="w"><h2><span lang="id">Semua yang kamu butuhkan saat tampil</span><span lang="en">Everything you need while playing</span></h2>
+<div class="story"><div><article class="step" data-i="0"><h3><span lang="id">Performance View</span><span lang="en">Performance View</span></h3><p><span lang="id">Play, tempo, transpose, posisi lagu, dan section ada di depan mata. Pad, metronom, lirik, dan mixer kecil ikut di layar yang sama.</span><span lang="en">Play, tempo, transpose, song position and sections are right in front of you. Pads, metronome, lyrics and a small mixer share the same screen.</span></p><img class="inline" src="/evs/f01.webp" width="2400" height="1350" alt="Performance View" loading="lazy" decoding="async"></article><article class="step" data-i="1"><h3><span lang="id">Satu folder, satu setlist</span><span lang="en">One folder, one setlist</span></h3><p><span lang="id">Buka folder lagu milik satu artis dan setlist langsung siap. Urutan lagu, tempo, transpose, dan mixer kembali persis seperti saat terakhir disimpan.</span><span lang="en">Open one artist&#x27;s song folder and the setlist is ready. Song order, tempo, transpose and mixer come back exactly as you saved them.</span></p><img class="inline" src="/evs/f02.webp" width="2400" height="1350" alt="One folder, one setlist" loading="lazy" decoding="async"></article><article class="step" data-i="2"><h3><span lang="id">Kontrol dari MIDI controller</span><span lang="en">MIDI controller control</span></h3><p><span lang="id">Play, section, dan kontrol penting lainnya bisa dihubungkan ke controller MIDI, jadi tanganmu tidak perlu mencari mouse.</span><span lang="en">Play, sections and other key controls can be mapped to a MIDI controller, so your hands never hunt for the mouse.</span></p><img class="inline" src="/evs/f03.webp" width="2400" height="1350" alt="MIDI controller control" loading="lazy" decoding="async"></article><article class="step" data-i="3"><h3><span lang="id">Mixer kecil di layar yang sama</span><span lang="en">A small mixer on the same screen</span></h3><p><span lang="id">Atur drum, bass, click, dan cue tanpa meninggalkan tampilan panggung.</span><span lang="en">Set drums, bass, click and cues without leaving the stage view.</span></p><img class="inline" src="/evs/f04.webp" width="2400" height="1350" alt="A small mixer on the same screen" loading="lazy" decoding="async"></article><article class="step" data-i="4"><h3><span lang="id">Launcher</span><span lang="en">Launcher</span></h3><p><span lang="id">Pemicu loop dan bagian lagu dalam satu grid.</span><span lang="en">Trigger loops and song parts from one grid.</span></p><img class="inline" src="/evs/f07.webp" width="2400" height="1350" alt="Launcher" loading="lazy" decoding="async"></article></div><div class="stick"><div class="screen"><img class="on" src="/evs/f01.webp" width="2400" height="1350" alt="Performance View" loading="lazy" decoding="async"><img class="" src="/evs/f02.webp" width="2400" height="1350" alt="One folder, one setlist" loading="lazy" decoding="async"><img class="" src="/evs/f03.webp" width="2400" height="1350" alt="MIDI controller control" loading="lazy" decoding="async"><img class="" src="/evs/f04.webp" width="2400" height="1350" alt="A small mixer on the same screen" loading="lazy" decoding="async"><img class="" src="/evs/f07.webp" width="2400" height="1350" alt="Launcher" loading="lazy" decoding="async"></div></div></div></div></section>
+
+<section id="stems"><div class="w split"><div><h2><span lang="id">Satu lagu jadi tujuh stem, tanpa internet</span><span lang="en">One song into seven stems, offline</span></h2>
+<p class="sub"><span lang="id">Pemisah stem bekerja langsung di komputermu. Matikan drum, sisakan piano, atau ambil vokalnya saja.</span><span lang="en">The stem separator runs right on your computer. Mute the drums, keep the piano, or take just the vocal.</span></p>
+<div class="screen"><img class="" src="/evs/f05.webp" width="2400" height="1350" alt="Stem separation" loading="lazy" decoding="async"></div></div><ul class="lanes"><li style="--c:#FF4F93;--n:0"><span><span lang="id">Vokal</span><span lang="en">Vocals</span></span><canvas data-seed="3" data-color="#FF4F93"></canvas></li><li style="--c:#D44BE0;--n:1"><span><span lang="id">Backing vocal</span><span lang="en">Backing vocals</span></span><canvas data-seed="4" data-color="#D44BE0"></canvas></li><li style="--c:#3B8CFF;--n:2"><span><span lang="id">Drum</span><span lang="en">Drums</span></span><canvas data-seed="5" data-color="#3B8CFF"></canvas></li><li style="--c:#2FB57C;--n:3"><span><span lang="id">Bass</span><span lang="en">Bass</span></span><canvas data-seed="6" data-color="#2FB57C"></canvas></li><li style="--c:#FF7A2E;--n:4"><span><span lang="id">Gitar</span><span lang="en">Guitar</span></span><canvas data-seed="7" data-color="#FF7A2E"></canvas></li><li style="--c:#E6B422;--n:5"><span><span lang="id">Piano</span><span lang="en">Piano</span></span><canvas data-seed="8" data-color="#E6B422"></canvas></li><li style="--c:#22C4C4;--n:6"><span><span lang="id">Lainnya</span><span lang="en">Other</span></span><canvas data-seed="9" data-color="#22C4C4"></canvas></li></ul></div></section>
+
+<section id="daw"><div class="w"><h2><span lang="id">Di balik panggung, DAW lengkap</span><span lang="en">Behind the stage, a full DAW</span></h2>
+<p class="sub"><span lang="id">Rekam, edit audio dan MIDI, piano roll, notasi, automation, koreksi nada vokal, serta plugin VST3 dan VST2.</span><span lang="en">Record, edit audio and MIDI, piano roll, notation, automation, vocal pitch correction, plus VST3 and VST2 plugins.</span></p>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-k="m02"><span lang="id">Susunan lagu</span><span lang="en">Arrangement</span></button><button type="button" role="tab" aria-selected="false" data-k="m03"><span lang="id">Console</span><span lang="en">Console</span></button><button type="button" role="tab" aria-selected="false" data-k="m04"><span lang="id">Automation</span><span lang="en">Automation</span></button><button type="button" role="tab" aria-selected="false" data-k="m05"><span lang="id">Editor audio</span><span lang="en">Audio editor</span></button><button type="button" role="tab" aria-selected="false" data-k="m06"><span lang="id">Piano roll</span><span lang="en">Piano roll</span></button><button type="button" role="tab" aria-selected="false" data-k="m07"><span lang="id">Editor drum</span><span lang="en">Drum editor</span></button><button type="button" role="tab" aria-selected="false" data-k="m08"><span lang="id">Notasi</span><span lang="en">Score</span></button><button type="button" role="tab" aria-selected="false" data-k="m09"><span lang="id">EvoPad</span><span lang="en">EvoPad</span></button><button type="button" role="tab" aria-selected="false" data-k="m10"><span lang="id">EvoSample</span><span lang="en">EvoSample</span></button><button type="button" role="tab" aria-selected="false" data-k="f06"><span lang="id">EvoCorrector</span><span lang="en">EvoCorrector</span></button><button type="button" role="tab" aria-selected="false" data-k="f08"><span lang="id">Evo-EQ</span><span lang="en">Evo-EQ</span></button><button type="button" role="tab" aria-selected="false" data-k="f09"><span lang="id">Evo-Comp</span><span lang="en">Evo-Comp</span></button><button type="button" role="tab" aria-selected="false" data-k="f10"><span lang="id">Evo-Reverb</span><span lang="en">Evo-Reverb</span></button></div><div class="screen"><img id="view" src="/evs/m02.webp" width="2400" height="1350" alt="Arrangement" loading="lazy" decoding="async"></div></div></section>
+
+<section id="spec"><div class="w"><h2><span lang="id">Kebutuhan sistem minimum</span><span lang="en">Minimum requirements</span></h2><div class="reqs"><div class="req"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</h3><dl><dt>OS</dt><dd>macOS 11 Big Sur<small>macOS 26 for stem separation</small></dd><dt>CPU</dt><dd>Apple Silicon, M1<small>Intel Macs are not supported</small></dd><dt>RAM</dt><dd>8 GB</dd><dt>SSD</dt><dd>15 GB free space</dd><dt>GPU</dt><dd>Built into the Apple chip</dd><dt>VRAM</dt><dd>Shared with RAM</dd></dl></div><div class="req"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.6l8.7-1.2v8.2H2zM11.7 2.25L22 .8v9.8H11.7zM2 11.6h8.7v8.2L2 18.6zM11.7 11.6H22v9.8l-10.3-1.45z"/></svg>Windows</h3><dl><dt>OS</dt><dd>Windows 10 (version 1809) or Windows 11, 64-bit</dd><dt>CPU</dt><dd>Intel Core Gen 4 or AMD Ryzen, with AVX2</dd><dt>RAM</dt><dd>8 GB</dd><dt>SSD</dt><dd>20 GB free space</dd><dt>GPU</dt><dd>NVIDIA GeForce GTX 10 series</dd><dt>VRAM</dt><dd>4 GB</dd></dl></div></div></div></section>
+
+<div class="end" id="download"><div class="w"><img src="/icons/evostudio.png" alt="Evo Studio"><h2><span lang="id">Siap naik panggung?</span><span lang="en">Ready for the stage?</span></h2><div class="dl"><a class="btn" href="/dl/mac"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><b>Download for Mac</b><small>Apple Silicon, .dmg, 2.0 GB</small></span></a><a class="btn alt" href="/dl/windows"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.6l8.7-1.2v8.2H2zM11.7 2.25L22 .8v9.8H11.7zM2 11.6h8.7v8.2L2 18.6zM11.7 11.6H22v9.8l-10.3-1.45z"/></svg><span><b>Download for Windows</b><small>Windows 10/11 64-bit, .zip, 3.1 GB</small></span></a></div></div></div>
+</main>
+<footer><div class="w"><span>© 2026 Evolution Digital Studio · Jeffry Ferdian</span><a href="/"><span lang="id">Aplikasi Evo lainnya</span><span lang="en">More Evo apps</span></a></div></footer>
+<dialog><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const id=()=>document.documentElement.dataset.lang!=='en';
+addEventListener('scroll',()=>$('header').classList.toggle('solid',scrollY>20),{passive:true});
+function fit(c){const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=w*r;c.height=h*r}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return[x,w,h]}
+const amp=(i,s)=>.18+.82*Math.abs(Math.sin(i*.37+s)*Math.sin(i*.11+s*2.1)*.7+Math.sin(i*1.9+s*5)*.3);
+/* hero: spectrum at the bottom */
+const bg=$('#bg');let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(bg);
+function spectrum(t){const[x,w,h]=fit(bg);x.clearRect(0,0,w,h);const n=Math.floor(w/14);for(let i=0;i<n;i++){const v=(Math.sin(i*.21+t/700)*.5+.5)*(Math.sin(i*.057-t/1300)*.5+.5)*.8+.04;x.fillStyle='rgba(47,123,246,'+(.1+v*.45)+')';x.fillRect(i*14,h-v*h*.2,8,v*h*.2)}}
+/* tilt follows the pointer */
+const hs=$('.hero .screen');if(!calm)$('.hero').addEventListener('pointermove',e=>{hs.style.setProperty('--ry',((e.clientX/innerWidth-.5)*10-5)+'deg');hs.style.setProperty('--rx',(-(e.clientY/innerHeight-.5)*6)+'deg')});
+/* stage simulator: 4/4, jumps happen on the next bar */
+const LEN=[4,8,8,4,8,4],COL=['#2F6FD6','#7A4FD0','#C3C71F','#2F9A68','#2A93BE','#B8479C'],NAME=['Intro','Verse','Chorus','Bridge','Chorus 2','Outro'];
+const START=LEN.map((_,i)=>LEN.slice(0,i).reduce((a,b)=>a+b,0)),TOTAL=START[5]+LEN[5];
+let beat=0,playing=!calm,bpm=120,key=0,queued=null,last=0;const wave=$('#wave'),btns=$$('.secs button');
+const secAt=b=>{let k=0;START.forEach((s,i)=>{if(b/4>=s)k=i});return k};
+function sim(){const[x,w,h]=fit(wave);x.clearRect(0,0,w,h);const n=Math.floor(w/6),p=beat/(TOTAL*4);
+for(let i=0;i<n;i++){const s=secAt(i/n*TOTAL*4),v=amp(i,1)*(s===2||s===4?1:.7)*h*.86;x.fillStyle=i/n<p?COL[s]:'#3A465E';x.fillRect(i*6,(h-v)/2,3.5,v)}
+x.fillStyle='#fff';x.fillRect(p*w-1,0,2,h);
+const cur=secAt(beat),b=Math.floor(beat);$('#clock').textContent=(Math.floor(b/4)+1)+'.'+(b%4+1);
+btns.forEach((el,i)=>{el.classList.toggle('now',i===cur);el.classList.toggle('next',i===queued)});
+$('#bpm').textContent=bpm.toFixed(1);$('#key').textContent=(key>0?'+':'')+key;
+$('#play').textContent=playing?'Stop':'Play';
+$('#say').textContent=queued!==null?(id()?'Pindah ke '+NAME[queued]+' di bar berikutnya':'Jumping to '+NAME[queued]+' on the next bar'):''}
+function loop(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
+if(playing){let nb=beat+dt*bpm/60;if(queued!==null&&Math.floor(nb/4)>Math.floor(beat/4)){nb=START[queued]*4;queued=null}beat=nb%(TOTAL*4)}
+sim();if(seen&&!calm)spectrum(t);requestAnimationFrame(loop)}
+function go(i){if(playing)queued=i;else{beat=START[i]*4;queued=null}}
+btns.forEach((el,i)=>el.onclick=()=>go(i));
+wave.onclick=e=>{const r=wave.getBoundingClientRect();go(secAt((e.clientX-r.left)/r.width*TOTAL*4))};
+$('#play').onclick=()=>{playing=!playing;if(!playing)queued=null};
+$$('[data-t]').forEach(b=>b.onclick=()=>bpm=Math.min(200,Math.max(60,bpm+ +b.dataset.t)));
+$$('[data-k-step]').forEach(b=>b.onclick=()=>key=Math.min(12,Math.max(-12,key+ +b.dataset.kStep)));
+if(calm){spectrum(4000)}requestAnimationFrame(loop);
+/* scroll story */
+const steps=$$('.step'),shots=$$('.stick img');steps[0].classList.add('on');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=+e.target.dataset.i;steps.forEach((s,j)=>s.classList.toggle('on',i===j));shots.forEach((s,j)=>s.classList.toggle('on',i===j))}),{rootMargin:'-49% 0px -49% 0px'});steps.forEach(s=>io.observe(s));
+/* stems */
+function lanes(){$$('.lanes canvas').forEach(c=>{const[x,w,h]=fit(c),s=+c.dataset.seed;x.clearRect(0,0,w,h);x.fillStyle=c.dataset.color;for(let i=0;i<w/4;i++){const v=amp(i,s)*h*.9;x.fillRect(i*4,(h-v)/2,2.4,v)}})}
+lanes();addEventListener('resize',lanes);document.addEventListener('click',e=>{if(e.target.closest('[data-set-lang]'))setTimeout(lanes,50)});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('.lanes').classList.add('go');o.disconnect()}}),{threshold:.5}).observe($('.lanes'));
+/* tabs + zoom */
+const view=$('#view');$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(o=>o.setAttribute('aria-selected',o===b));view.style.opacity=.2;const n=new Image();n.onload=()=>{view.src=n.src;view.style.opacity=1};n.src='/evs/'+b.dataset.k+'.webp';view.alt=b.textContent});
+const dlg=$('dialog');const zoom=src=>{dlg.firstElementChild.src=src;dlg.showModal()};
+view.onclick=()=>zoom(view.src);$('.stick .screen').onclick=()=>zoom($('.stick img.on').src);$('.hero .screen').onclick=()=>zoom('/evs/m01.webp');dlg.onclick=()=>dlg.close();
+</script>
+</body>
+</html>
