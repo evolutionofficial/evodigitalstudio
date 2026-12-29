@@ -10,7 +10,7 @@ import {
   initParallax,
   initRevealObserver,
 } from './lib/interactions';
-import { initStageLights } from './lib/stageLights';
+import { initSectionAmbiences } from './lib/sectionAmbiences';
 import { mountIntro } from './sections/intro';
 import { mountHero3D } from './sections/hero3d';
 import { mountLiveConsole } from './sections/liveConsole';
@@ -82,8 +82,8 @@ if (navLinks.length) {
   setActive('about');
 }
 
-// Wire global interactions & subtle stage lighting backdrop
-initStageLights();
+// Wire global interactions & bespoke per-section blurred ambiences
+initSectionAmbiences();
 initRevealObserver();
 initCustomCursor();
 initMagneticButtons();
@@ -91,9 +91,9 @@ initParallax();
 initEasterEgg();
 
 // Scroll-reactive Blue Moonlite audio fade:
-// Silent at top (#intro) and across other chapters; fades in smoothly only when
-// #studio-hero (upper media player) or #live-console ("Blue Moonlite — Rasakan kendalinya")
-// is visible, reaching full volume when it fills the screen, and fades out when scrolled away.
+// Strictly silent at #intro, #studio-hero, and every other section.
+// Plays automatically from the start and fades in smoothly ONLY when #live-console is visible;
+// fades out smoothly when scrolled above or below, and fades right back in when returning.
 const calcZoneVis = (el: HTMLElement | null): number => {
   if (!el) return 0;
   const r = el.getBoundingClientRect();
@@ -101,16 +101,15 @@ const calcZoneVis = (el: HTMLElement | null): number => {
   const overlap = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
   const denom = Math.max(1, Math.min(r.height, vh));
   const ratio = overlap / denom;
-  if (ratio <= 0.12) return 0;
-  return Math.min(1, (ratio - 0.12) / (0.65 - 0.12));
+  if (ratio <= 0.14) return 0;
+  return Math.min(1, (ratio - 0.14) / (0.68 - 0.14));
 };
 
 let zoneRaf = 0;
 const updateSongZone = () => {
   zoneRaf = 0;
-  const heroVis = calcZoneVis(document.getElementById('studio-hero'));
   const consoleVis = calcZoneVis(document.getElementById('live-console'));
-  audioEngine.setSongZoneVisibility(Math.max(heroVis, consoleVis));
+  audioEngine.setSongZoneVisibility(consoleVis);
 };
 const scheduleZoneUpdate = () => {
   if (!zoneRaf) zoneRaf = requestAnimationFrame(updateSongZone);

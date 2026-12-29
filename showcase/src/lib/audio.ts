@@ -40,7 +40,8 @@ class EvoAudioEngine {
   private ctx: AudioContext | null = null;
   private worklet: AudioWorkletNode | null = null;
   private songZoneGain: GainNode | null = null;
-  private zoneLevel = 0; // 0 at top/#intro; ramps smoothly 0..1 in #studio-hero & #live-console
+  private zoneLevel = 0; // 0 everywhere except #live-console; fades 0..1 smoothly
+  private hasAutoStarted = false;
   private masterGain: GainNode | null = null;
   private masterAnalyser: AnalyserNode | null = null;
   private analyserL: AnalyserNode | null = null;
@@ -540,9 +541,11 @@ class EvoAudioEngine {
       // Always unlock AudioContext cleanly on first gesture
       const ctx = this.ensureContext();
       ctx.resume().catch(() => {});
-      if (this.zoneLevel > 0.05) {
+      if (this.zoneLevel > 0.08) {
         cleanup();
-        this.play(this.state.beat > 0 ? this.state.beat : 0, false);
+        const startBeat = this.hasAutoStarted ? this.state.beat : 0;
+        this.hasAutoStarted = true;
+        this.play(startBeat, false);
       }
     };
 
@@ -556,7 +559,7 @@ class EvoAudioEngine {
     document.addEventListener('keydown', handler, true);
   }
 
-  /** Smoothly fade Blue Moonlite in/out based on scroll visibility of #studio-hero & #live-console. */
+  /** Smoothly fade Blue Moonlite in/out strictly inside #live-console. Starts from beat 0 on first entry. */
   setSongZoneVisibility(level: number): void {
     const target = Math.max(0, Math.min(1, level));
     this.zoneLevel = target;
@@ -564,7 +567,9 @@ class EvoAudioEngine {
       this.songZoneGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.16);
     }
     if (target > 0.08 && !this.state.playing && !this.state.stopped && !this.state.loading && this.soundEnabled) {
-      this.play(this.state.beat > 0 ? this.state.beat : 0, true);
+      const startBeat = this.hasAutoStarted ? this.state.beat : 0;
+      this.hasAutoStarted = true;
+      this.play(startBeat, true);
     }
   }
 

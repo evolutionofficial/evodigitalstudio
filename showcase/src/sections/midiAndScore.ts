@@ -19,17 +19,17 @@ const MIDI_STAGES = [
   },
   {
     id: 'zoom-markers',
-    tab: { en: 'Slide & Portamento Zoom', id: 'Zoom Slide & Portamento' },
-    img: '/evostudio-assets/captures/piano-roll-properties.webp',
-    alt: 'Zoomed Piano Roll notes showing slide triangle and portamento arrow markers',
-    zoom: 'scale(2.15) translate(-4%, -22%)',
+    tab: { en: 'Velocity & Slide/Porta View', id: 'Tampilan Velocity & Slide/Porta' },
+    img: '/evostudio-assets/captures/piano-roll-evo-blue.webp',
+    alt: 'Crisp full-resolution Piano Roll showing varied velocity bars, slide triangles, and portamento arrows',
+    zoom: 'scale(1) translate(0%, 0%)',
     caption: {
-      en: 'Double-click any note to open Note Properties (Pan, Velocity, Release, Mod X, Mod Y, Pitch, Slide, Portamento, Color, Start, Duration). Modified notes display crisp visual markers right on the note block.',
-      id: 'Klik ganda nada untuk membuka Note Properties (Pan, Velocity, Release, Mod X, Mod Y, Pitch, Slide, Portamento, Color, Start, Duration). Nada yang diubah menampilkan penanda visual tepat di blok nadanya.',
+      en: 'Switch effortlessly between Pan, Velocity, Release, Mod X/Y, and fine Pitch lanes — every modified note stays crystal clear with visual Slide and Portamento markers.',
+      id: 'Beralih mulus antara lajur Pan, Velocity, Release, Mod X/Y, dan Pitch halus — setiap nada yang diubah tampil tajam dengan penanda visual Slide dan Portamento.',
     },
     callouts: [
-      { x: 48, y: 62, label: { en: 'Portamento arrow (smooth transition)', id: 'Panah Portamento (transisi halus)' } },
-      { x: 64, y: 54, label: { en: 'Slide triangle (pitch glide)', id: 'Segitiga Slide (luncuran nada)' } },
+      { x: 48, y: 63, label: { en: 'Portamento & Slide note markers', id: 'Penanda nada Portamento & Slide' } },
+      { x: 32, y: 82.5, label: { en: 'Per-note Velocity lane', id: 'Lajur Velocity per nada' } },
     ],
   },
   {
