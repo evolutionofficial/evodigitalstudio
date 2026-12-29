@@ -20,14 +20,14 @@ export function mountThemesSection(container: HTMLElement): void {
     <section id="themes" class="section-block themes-section" aria-labelledby="themes-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Visual Identity // Instant Switch', id: 'Identitas Visual // Ganti Instan' })}</span>
+          <span class="eyebrow">${bi({ en: 'Adaptive Workspaces', id: 'Tampilan Adaptif' })}</span>
           <h2 id="themes-title" class="section-title">
-            ${bi({ en: 'Three Themes.', id: 'Tiga Tema.' })} <strong>${bi({ en: 'Same Engine.', id: 'Mesin Sama.' })}</strong>
+            ${bi({ en: 'Three Themes.', id: 'Tiga Tema.' })} <strong>${bi({ en: 'Instant Switch.', id: 'Ganti Instan.' })}</strong>
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Switch Evo Studio live without restarting: Evo Blue, Dark Neon, and Teal Orange. Every image below is the exact same screen captured in all three native themes.',
-              id: 'Ganti tema Evo Studio langsung tanpa restart: Evo Blue, Dark Neon, dan Teal Orange. Setiap gambar di bawah adalah layar yang persis sama dalam ketiga tema asli.',
+              en: 'Match your environment without restarting. Go crisp and balanced with Evo Blue for mixing, ultra-dark OLED with Dark Neon for dim stages, or classic neutral warmth with Teal Orange.',
+              id: 'Sesuaikan suasana kerja tanpa perlu restart. Pilih Evo Blue yang seimbang untuk sesi mixing panjang, Dark Neon hitam pekat untuk panggung gelap, atau Teal Orange yang nyaman di mata.',
             })}
           </p>
         </div>

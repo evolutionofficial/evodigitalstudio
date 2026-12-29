@@ -22,8 +22,8 @@ export function mountIntro(container: HTMLElement): void {
         </h1>
         <p class="intro-sub">
           ${bi({
-            en: 'Professional Digital Audio Workstation & Live Show Engine by Evolution Digital Studio',
-            id: 'Digital Audio Workstation Profesional & Mesin Pertunjukan Live oleh Evolution Digital Studio',
+            en: 'Write. Mix. Perform. One unstoppable workstation by Evolution Digital Studio.',
+            id: 'Cipta. Mixing. Panggung. Satu workstation menyeluruh dari Evolution Digital Studio.',
           })}
         </p>
         <div class="intro-actions">

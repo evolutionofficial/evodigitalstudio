@@ -57,14 +57,14 @@ export function mountPadPlayground(container: HTMLElement): void {
     <section id="pad-playground" class="section-block pg-section" aria-labelledby="pg-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Interactive Lab // 16-Step Sequencer', id: 'Lab Interaktif // Sequencer 16-Step' })}</span>
+          <span class="eyebrow">${bi({ en: 'Interactive Beat Lab', id: 'Lab Beat Interaktif' })}</span>
           <h2 id="pg-title" class="section-title">
             <strong>Pad</strong> Playground
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Play the custom 8-pad Drum & Percussion kit (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) with keys Q W E R / A S D F. Drag vertically on a pad to shift pitch, horizontally to sweep the low-pass filter, build a 16-step beat, or hit Explode.',
-              id: 'Mainkan 8 sampel Drum & Perkusi kustom (Kick, Snare, Clap, Hi-Hat, Perc, Perc 2, Shaker, Crash) dengan tombol Q W E R / A S D F. Seret vertikal di pad untuk ubah pitch, horizontal untuk filter low-pass, susun pola 16-step, atau tekan Explode.',
+              en: 'Tap out grooves with keys Q–F, sculpt tone live by dragging any pad up/down for pitch and left/right for filter, build 16-step patterns on the fly, or explode the deck in 3D.',
+              id: 'Mainkan groove langsung lewat tombol Q–F, ubah pitch dengan seret vertikal dan filter lewat seret horizontal di tiap pad, susun pola 16-step seketika, atau pecah dek dalam 3D.',
             })}
           </p>
         </div>

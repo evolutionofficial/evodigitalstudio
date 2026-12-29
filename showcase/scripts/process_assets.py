@@ -55,7 +55,7 @@ SOURCES = {
     "evonotes":                 ("selftest-notes/chord-angka.png", "Evo Blue", "--ui-selftest o", "EvoNotes Chord Sheet"),
 
     # Dialogs & Windows
-    "dialog-separate-stems":    ("tour-evo-blue/dialog/24-Separate-Stems.png", "Evo Blue", "--shots-ui", "Separate Stems Dialog"),
+    "dialog-separate-stems":    ("bm-shots/dialog-separate-stems.png", "Evo Blue", "live-window", "Separate Stems Dialog (All 7 Stems Selected)"),
     "dialog-extract-notes":     ("tour-evo-blue/dialog/25-Extract-Notes.png", "Evo Blue", "--shots-ui", "Extract Notes (Audio-to-MIDI)"),
     "dialog-extract-drums":     ("tour-evo-blue/dialog/26-Extract-Drums.png", "Evo Blue", "--shots-ui", "Extract Drums (Audio-to-MIDI)"),
     "dialog-export-mixdown":    ("tour-evo-blue/dialog/01-Export-Mixdown.png", "Evo Blue", "--shots-ui", "Multi Export Mixdown Dialog"),

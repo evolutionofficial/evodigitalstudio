@@ -16,14 +16,14 @@ export function mountStemSection(container: HTMLElement): void {
     <section id="stems" class="section-block stem-section grid-bg" aria-labelledby="stem-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Vocal & AI // Source Separation', id: 'Vokal & AI // Pemisah Stem' })}</span>
+          <span class="eyebrow">${bi({ en: 'AI Source Separation', id: 'Pemisahan Stem AI' })}</span>
           <h2 id="stem-title" class="section-title">
-            <strong>7 Stems</strong> + Instrumental — ${bi({ en: 'One click offline', id: 'Satu klik offline' })}
+            <strong>7 Stems</strong> + Instrumental — ${bi({ en: 'One click, ready offline', id: 'Satu klik, siap offline' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Separate any mixed track into Lead Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, Other, and Instrumental. Choose Multitrack tracks or Consolidate into one bounced track directly inside Evo Studio.',
-              id: 'Pisahkan lagu campuran menjadi Lead Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, Other, dan Instrumental. Pilih mode Multitrack atau Consolidate menjadi satu track langsung di Evo Studio.',
+              en: 'Deconstruct any finished mix into isolated Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, Other, and Instrumental. Ideal for live backing tracks, remixing, re-mixing old masters, and focused band rehearsals.',
+              id: 'Urai lagu utuh menjadi Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, Other, dan Instrumental yang terpisah rapi. Sempurna untuk backing track panggung, remix, aransemen ulang, hingga latihan band.',
             })}
           </p>
         </div>
@@ -74,8 +74,8 @@ export function mountStemSection(container: HTMLElement): void {
             </div>
             <p class="stage-caption" id="stem-note">
               ${bi({
-                en: 'Real 7-stem separation of Blue Moonlite (112 BPM, 4/4) loaded directly in Evo Studio. Runs offline on GPU (with CPU fallback) using bundled Demucs & audio-separator models — zero internet required after install.',
-                id: 'Pemisahan 7 stem asli lagu Blue Moonlite (112 BPM, 4/4) yang dimuat langsung di Evo Studio. Berjalan offline di GPU (dengan cadangan CPU) memakai model Demucs & audio-separator bawaan — tanpa internet.',
+                en: 'Process everything privately offline with GPU acceleration — split into dedicated multitrack layers or consolidate selected stems straight into a fresh audio track.',
+                id: 'Bekerja sepenuhnya offline dengan akselerasi GPU — pisahkan menjadi lajur multitrack terpisah atau satukan stem pilihan langsung ke track baru.',
               })}
             </p>
           </div>
