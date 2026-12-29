@@ -39,6 +39,8 @@ type Listener = (st: WorkletState) => void;
 class EvoAudioEngine {
   private ctx: AudioContext | null = null;
   private worklet: AudioWorkletNode | null = null;
+  private songZoneGain: GainNode | null = null;
+  private zoneLevel = 0; // 0 at top/#intro; ramps smoothly 0..1 in #studio-hero & #live-console
   private masterGain: GainNode | null = null;
   private masterAnalyser: AnalyserNode | null = null;
   private analyserL: AnalyserNode | null = null;
@@ -146,6 +148,10 @@ class EvoAudioEngine {
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.soundEnabled && !this.masterMuted ? this.masterLevel : 0;
 
+      this.songZoneGain = this.ctx.createGain();
+      this.songZoneGain.gain.value = this.zoneLevel;
+      this.songZoneGain.connect(this.masterGain);
+
       const limiter = this.ctx.createDynamicsCompressor();
       limiter.threshold.value = -2;
       limiter.knee.value = 0;
@@ -241,7 +247,7 @@ class EvoAudioEngine {
       }
       this.emit();
     };
-    node.connect(this.masterGain!);
+    node.connect(this.songZoneGain!);
     this.worklet = node;
     node.port.postMessage({ tracks }, tracks.flat().map((x) => x.buffer));
     // Preload all 8 beat-synced SFX pads silently in background
@@ -317,6 +323,11 @@ class EvoAudioEngine {
     if (this.state.playing || this.state.loading) {
       this.stop();
     } else {
+      if (this.ctx && this.songZoneGain) {
+        this.songZoneGain.gain.setTargetAtTime(Math.max(this.zoneLevel, 1), this.ctx.currentTime, 0.08);
+      } else {
+        this.zoneLevel = Math.max(this.zoneLevel, 1);
+      }
       this.play(this.state.beat > 0 ? this.state.beat : 0, false);
     }
   }
@@ -526,8 +537,13 @@ class EvoAudioEngine {
       if (e instanceof KeyboardEvent && (e.ctrlKey || e.metaKey || e.altKey || /^[1-8]$/.test(e.key))) {
         return;
       }
-      cleanup();
-      this.play(0, false);
+      // Always unlock AudioContext cleanly on first gesture
+      const ctx = this.ensureContext();
+      ctx.resume().catch(() => {});
+      if (this.zoneLevel > 0.05) {
+        cleanup();
+        this.play(this.state.beat > 0 ? this.state.beat : 0, false);
+      }
     };
 
     const cleanup = () => {
@@ -540,9 +556,21 @@ class EvoAudioEngine {
     document.addEventListener('keydown', handler, true);
   }
 
-  /** Attempt autoplay on page load (continuous loop until user stops/pauses). */
+  /** Smoothly fade Blue Moonlite in/out based on scroll visibility of #studio-hero & #live-console. */
+  setSongZoneVisibility(level: number): void {
+    const target = Math.max(0, Math.min(1, level));
+    this.zoneLevel = target;
+    if (this.ctx && this.songZoneGain) {
+      this.songZoneGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.16);
+    }
+    if (target > 0.08 && !this.state.playing && !this.state.stopped && !this.state.loading && this.soundEnabled) {
+      this.play(this.state.beat > 0 ? this.state.beat : 0, true);
+    }
+  }
+
+  /** Arm first-gesture audio unlock without playing loud music at the top #intro screen. */
   startAutoplay(): void {
-    this.play(0, true);
+    this.attachFirstGestureAutoplay();
   }
 }
 

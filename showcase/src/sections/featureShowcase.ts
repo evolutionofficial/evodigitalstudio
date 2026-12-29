@@ -36,21 +36,21 @@ export const FEATURES: FeatureItem[] = [
   {
     id: 'integrated-tracks',
     cat: 'arrange',
-    title: { en: 'Integrated Track System', id: 'Sistem Track Terpadu' },
-    summary: { en: 'Tempo, Arrangement, Marker, Chord, and Lyrics tracks locked to one timeline.', id: 'Track Tempo, Arrangement, Marker, Chord, dan Lyrics terpadu dalam satu timeline.' },
-    detail: { en: 'Manage gradual tempo ramps, time signature changes, arranger song sections, flag markers, detected chords, and synced lyrics lanes together above your audio and MIDI clips.', id: 'Kelola perubahan tempo bertahap, birama, bagian lagu arranger, marker bendera, chord, dan lajur lirik tersinkron tepat di atas klip audio dan MIDI.' },
+    title: { en: 'Chord Track, Arranger & Tempo System', id: 'Chord Track, Arranger & Sistem Tempo' },
+    summary: { en: 'Chord Track harmony lanes, draggable Arranger blocks, Tempo ramps, Markers, and Signature changes locked together.', id: 'Lajur harmoni Chord Track, blok Arranger yang bisa digeser, perubahan Tempo, Marker, dan Birama menyatu di atas timeline.' },
+    detail: { en: 'Keep your entire song structure clear and adaptable: view chord progressions across the Chord Track, reorder full Intro/Verse/Chorus blocks on the Arranger Track (moving audio, MIDI, markers, and automation together), and shape effortless tempo transitions.', id: 'Jaga struktur lagu tetap rapi dan fleksibel: pantau progresi akor di Chord Track, urutkan ulang blok Intro/Verse/Chorus langsung di Arranger Track (audio, MIDI, marker, dan otomasi ikut berpindah), serta bentuk transisi tempo dengan presisi.' },
     img: '/evostudio-assets/captures/session-tempo-arranger.webp',
     callouts: [
       { x: 38, y: 19.5, label: { en: 'Tempo & Signature Track', id: 'Track Tempo & Birama' } },
-      { x: 56, y: 15.5, label: { en: 'Arranger Sections & Flag Markers', id: 'Section Arranger & Marker Bendera' } },
+      { x: 56, y: 15.5, label: { en: 'Chord & Arranger Sections + Flag Markers', id: 'Section Chord & Arranger + Marker Bendera' } },
     ],
   },
   {
     id: 'section-jumping',
     cat: 'arrange',
     title: { en: 'Section Jumping & Auto Next', id: 'Section Jumping & Auto Next' },
-    summary: { en: 'Switch between Intro, Verse, Chorus, Bridge, and Outro smoothly on the beat, or chain songs by order.', id: 'Berpindah antar Intro, Verse, Chorus, Bridge, dan Outro tepat di ketukan, atau lanjutkan lagu sesuai urutan.' },
-    detail: { en: 'Drag arranger sections to reorder entire song blocks (clips, automation, markers, and tempo move together). On stage, trigger queued section jumps or set At End to Ready, Continue, or Crossfade.', id: 'Seret bagian arranger untuk memindahkan seluruh blok lagu (klip, otomasi, marker, dan tempo ikut). Di panggung, antrekan lompatan bagian atau atur At End ke Ready, Continue, atau Crossfade.' },
+    summary: { en: 'Jump between Intro, Verse, Chorus, Bridge, and Outro cleanly on the beat, or chain songs automatically.', id: 'Berpindah antar Intro, Verse, Chorus, Bridge, dan Outro tepat di ketukan, atau lanjutkan lagu sesuai urutan.' },
+    detail: { en: 'Stay flexible during live worship, concerts, or rehearsals. Queue section jumps quantized to the bar and choose Ready, Continue, or Crossfade when each song finishes.', id: 'Tetap fleksibel di panggung konser, ibadah, maupun latihan. Antrekan lompatan bagian tepat di awal bar dan pilih Ready, Continue, atau Crossfade di akhir lagu.' },
     img: '/evostudio-assets/captures/show-evo-blue.webp',
     callouts: [
       { x: 25, y: 12, label: { en: 'At End: Ready / Continue / Crossfade', id: 'At End: Ready / Continue / Crossfade' } },
@@ -61,8 +61,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'audio-editing',
     cat: 'arrange',
     title: { en: 'Gain Envelope, Bend & Time Stretch', id: 'Gain Envelope, Bend & Time Stretch' },
-    summary: { en: 'Clip gain envelopes, Audio Bend transients, time wrapping, real-time transpose, and R3/R2 time stretch.', id: 'Envelope gain klip, transien Audio Bend, time wrapping, transpose real-time, dan time stretch R3/R2.' },
-    detail: { en: 'Sculpt dynamic clip volume directly on the waveform, snap transients non-destructively with Audio Bend, Alt-drag clip edges to time-stretch, and pick Sound, Drums, Solo, or Tape stretch engines per track.', id: 'Bentuk volume klip langsung di atas gelombang, rapikan transien non-destruktif dengan Audio Bend, Alt+seret tepi klip untuk time-stretch, serta pilih mode Sound, Drums, Solo, atau Tape.' },
+    summary: { en: 'Clip gain envelopes, Audio Bend transients, time wrapping, real-time transpose, and high-fidelity time stretch.', id: 'Envelope gain klip, transien Audio Bend, time wrapping, transpose real-time, dan time stretch berkualitas tinggi.' },
+    detail: { en: 'Sculpt dynamic clip volume directly on the waveform, tighten transients non-destructively with Audio Bend, Alt-drag edges to stretch, and match the ideal stretch mode per track.', id: 'Bentuk volume klip langsung di atas gelombang, rapikan transien non-destruktif dengan Audio Bend, Alt+seret tepi untuk time-stretch, dan pilih mode stretch paling pas untuk tiap track.' },
     img: '/evostudio-assets/captures/session-bend.webp',
     callouts: [
       { x: 42.5, y: 4.5, label: { en: 'Audio Bend & Stretch mode selector', id: 'Pemilih mode Audio Bend & Stretch' } },
@@ -73,8 +73,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'event-fx',
     cat: 'arrange',
     title: { en: 'Event FX & Audio Editor', id: 'Event FX & Audio Editor' },
-    summary: { en: 'Insert dedicated effects per clip with Tail, Render, and Restore — plus docked waveform editing.', id: 'Pasang efek khusus per klip lengkap dengan Tail, Render, dan Restore — plus editor waveform.' },
-    detail: { en: 'Alt+drop any effect onto a clip or press Alt+F to open Event FX. Process a single slice independently without burning extra mixer tracks or duplicating files.', id: 'Alt+lepas efek apa saja ke klip atau tekan Alt+F untuk membuka Event FX. Proses satu potongan audio secara terpisah tanpa menambah track mixer.' },
+    summary: { en: 'Dedicated per-clip effects with Tail, Render, and Restore — plus a full waveform Audio Editor.', id: 'Efek khusus per klip lengkap dengan Tail, Render, dan Restore — ditambah editor waveform presisi.' },
+    detail: { en: 'Process one vocal phrase, snare fill, or guitar swell independently without creating extra mixer tracks or duplicating audio files.', id: 'Proses satu frasa vokal, fill snare, atau swell gitar secara terpisah tanpa memenuhi mixer atau menggandakan file audio.' },
     img: '/evostudio-assets/captures/jendela-event-fx.webp',
     fallback: '/evostudio-assets/captures/session-audio-editor.webp',
     callouts: [
@@ -86,7 +86,7 @@ export const FEATURES: FeatureItem[] = [
     cat: 'arrange',
     title: { en: 'Automation Editor & Lanes', id: 'Editor & Lajur Otomasi' },
     summary: { en: 'Read, Touch, Latch, and Write automation lanes for volume, pan, mute, sends, and plugin parameters.', id: 'Lajur otomasi Read, Touch, Latch, dan Write untuk volume, pan, mute, send, dan parameter plugin.' },
-    detail: { en: 'Sample-accurate automation lanes with curved Bezier ramps, expandable sub-lanes per track, and MIDI Learn mapping so every hardware move writes clean thinned curves.', id: 'Lajur otomasi presisi sampel dengan kurva Bezier, sub-lajur per track, dan MIDI Learn sehingga tiap gerakan controller terekam rapi.' },
+    detail: { en: 'Sculpt evolving mixes with curved Bezier ramps, expandable sub-lanes per track, and effortless MIDI Learn control.', id: 'Bangun dinamika mix yang hidup dengan kurva Bezier halus, sub-lajur terpisah per track, dan kontrol MIDI Learn yang praktis.' },
     img: '/evostudio-assets/captures/session-automation-lanes.webp',
     callouts: [
       { x: 42, y: 21, label: { en: 'Curved Volume automation lane', id: 'Lajur otomasi Volume melengkung' } },
@@ -97,8 +97,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'midi-fades',
     cat: 'arrange',
     title: { en: 'MIDI Track Fade In / Fade Out', id: 'Fade In / Fade Out Klip MIDI' },
-    summary: { en: 'Shape smooth velocity/gain fade-in and fade-out curves right on MIDI clip corners.', id: 'Bentuk kurva fade-in dan fade-out halus langsung dari sudut klip MIDI.' },
-    detail: { en: 'Drag the upper corner handles of any MIDI clip on the timeline and right-click to pick linear, equal-power, fast, slow, or S-curve fade shapes — applied smoothly even to held notes.', id: 'Seret sudut atas klip MIDI di timeline dan klik kanan untuk memilih kurva linear, equal-power, cepat, lambat, atau S-curve — bekerja mulus bahkan pada nada panjang.' },
+    summary: { en: 'Shape smooth velocity and gain fade curves right on any MIDI clip corner.', id: 'Bentuk kurva fade-in dan fade-out halus langsung dari sudut klip MIDI.' },
+    detail: { en: 'Pick linear, equal-power, fast, slow, or S-curve fades right on the timeline — applied smoothly even across long held chords and pads.', id: 'Pilih kurva linear, equal-power, cepat, lambat, atau S-curve langsung di timeline — bekerja mulus bahkan pada akor dan pad panjang.' },
     img: '/evostudio-assets/captures/piano-roll-properties.webp',
     callouts: [
       { x: 32, y: 40.5, label: { en: 'Fade In / Out curve on MIDI clip', id: 'Kurva Fade In / Out di klip MIDI' } },
@@ -110,7 +110,7 @@ export const FEATURES: FeatureItem[] = [
     cat: 'midi',
     title: { en: 'Piano Roll & MIDI Properties', id: 'Piano Roll & Properti MIDI' },
     summary: { en: 'Edit Pan, Velocity, Release, Mod X/Y, Pitch, Slide, Portamento, Color, Start, and Duration per note.', id: 'Atur Pan, Velocity, Release, Mod X/Y, Pitch, Slide, Portamento, Color, Start, dan Duration per nada.' },
-    detail: { en: 'See modified note properties at a glance: dots mark edited properties, triangles mark Slide notes, and arrows mark Portamento transitions, paired with tabbed per-note expression lanes.', id: 'Lihat properti nada secara instan: titik menandai properti yang diubah, segitiga untuk Slide, dan panah untuk Portamento, lengkap dengan lajur ekspresi bertab.' },
+    detail: { en: 'Spot expressive edits instantly with crisp markers — triangles for Slide glides, arrows for Portamento transitions, and tabbed expression lanes right underneath.', id: 'Kenali ekspresi tiap nada seketika: segitiga untuk luncuran Slide, panah untuk transisi Portamento, dan lajur ekspresi bertab tepat di bawahnya.' },
     img: '/evostudio-assets/captures/piano-roll-properties.webp',
     callouts: [
       { x: 48, y: 63, label: { en: 'Slide & Portamento note markers', id: 'Penanda nada Slide & Portamento' } },
@@ -121,8 +121,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'portamento-action',
     cat: 'midi',
     title: { en: 'Slide & Portamento Automation', id: 'Slide & Portamento Otomatis' },
-    summary: { en: 'One-click Slide Notes Automatically and Portamento Automatically in Action & Musical Functions menus.', id: 'Slide Notes Automatically dan Portamento Automatically di menu Action & Musical Functions.' },
-    detail: { en: 'Transform static melodies into gliding lead lines instantly via the Action menu or right-click Musical Functions — alongside Quantize, Humanize, Stretch, Mirror, and Fill tools.', id: 'Ubah melodi statis menjadi lead meluncur instan lewat menu Action atau klik kanan Musical Functions — lengkap dengan Quantize, Humanize, Stretch, Mirror, dan Fill.' },
+    summary: { en: 'One-click Slide Notes Automatically and Portamento Automatically in Action & Musical Functions menus.', id: 'Slide Notes Automatically dan Portamento Automatically langsung di menu Action & Musical Functions.' },
+    detail: { en: 'Turn static melodies into soaring, vocal-like synth leads in one click — paired with Quantize, Humanize, Stretch, Mirror, and Fill.', id: 'Ubah melodi biasa menjadi lead ekspresif dalam satu klik — lengkap dengan Quantize, Humanize, Stretch, Mirror, dan Fill.' },
     img: '/evostudio-assets/captures/menu-action.webp',
     callouts: [
       { x: 24, y: 80, label: { en: 'Auto Slide & Auto Portamento', id: 'Auto Slide & Auto Portamento' } },
@@ -132,8 +132,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'midi-arp',
     cat: 'midi',
     title: { en: 'Built-in MIDI Arpeggiator', id: 'Arpeggiator MIDI Bawaan' },
-    summary: { en: 'Turn chords into rhythmic arpeggios and chopped patterns right inside the Piano Roll.', id: 'Ubah akor menjadi pola arpeggio dan ritme chopper langsung di dalam Piano Roll.' },
-    detail: { en: 'Open Arpeggiator (Alt+A) or Chopper (Alt+U) to preview patterns live before committing them in a single Undo step.', id: 'Buka Arpeggiator (Alt+A) atau Chopper (Alt+U) untuk pratinjau pola langsung sebelum diterapkan dalam satu langkah Undo.' },
+    summary: { en: 'Turn simple chords into rhythmic arpeggios and chopped patterns inside the Piano Roll.', id: 'Ubah akor sederhana menjadi pola arpeggio dan chopper ritmis langsung di dalam Piano Roll.' },
+    detail: { en: 'Preview creative variations live with Arpeggiator and Chopper before committing your favorite groove in a single step.', id: 'Pratinjau variasi ritme secara langsung lewat Arpeggiator dan Chopper sebelum menerapkannya ke aransemen.' },
     img: '/evostudio-assets/captures/menu-action.webp',
     callouts: [
       { x: 74, y: 82, label: { en: 'Arpeggiator (Alt+A)', id: 'Arpeggiator (Alt+A)' } },
@@ -143,8 +143,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'score-view',
     cat: 'midi',
     title: { en: 'Score View Notation', id: 'Notasi Score View' },
-    summary: { en: 'Full staff notation with articulations, slurs, dynamics, pedal marks, Step Record, and PDF export.', id: 'Notasi balok lengkap dengan artikulasi, slur, dinamika, pedal, Step Record, dan ekspor PDF.' },
-    detail: { en: 'View and edit the exact same MIDI clips as grand-staff sheet music. Drag noteheads, insert ornaments from the symbol palette, or export printable Full Score PDFs.', id: 'Lihat dan edit klip MIDI yang sama dalam bentuk partitur. Seret not, tambahkan simbol artikulasi, atau ekspor PDF Full Score siap cetak.' },
+    summary: { en: 'Grand-staff sheet music with articulations, slurs, dynamics, pedal marks, and printable PDF export.', id: 'Partitur notasi balok lengkap dengan artikulasi, slur, dinamika, pedal, dan ekspor PDF siap cetak.' },
+    detail: { en: 'Read, refine, and print the exact same MIDI performance as crisp sheet music without exporting to external notation software.', id: 'Baca, rapikan, dan cetak permainan MIDI yang sama menjadi partitur rapi tanpa berpindah ke aplikasi lain.' },
     img: '/evostudio-assets/captures/score-grand.webp',
     fallback: '/evostudio-assets/captures/piano-roll-evo-blue.webp',
     callouts: [
@@ -155,8 +155,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'channel-rack',
     cat: 'midi',
     title: { en: 'Channel Rack (Pattern)', id: 'Channel Rack (Pattern)' },
-    summary: { en: 'Step-sequenced instrument and sample rows with swing and pattern length linked to the Piano Roll.', id: 'Baris instrumen dan sampel berbasis langkah dengan swing dan panjang pola terhubung ke Piano Roll.' },
-    detail: { en: 'Sketch drum grooves and synth loops fast in the floating Channel Rack panel, then drop straight into the Piano Roll for fine per-note velocity, pitch, and pan editing.', id: 'Susun groove drum dan loop synth cepat di panel Channel Rack, lalu buka langsung di Piano Roll untuk penyuntingan velocity, pitch, dan pan halus.' },
+    summary: { en: 'Fast step-sequenced pattern rows with Swing linked directly to the Piano Roll.', id: 'Baris step sequencer cepat dengan Swing yang terhubung langsung ke Piano Roll.' },
+    detail: { en: 'Sketch tight drum grooves and synth loops effortlessly in the floating Channel Rack, then dive into the Piano Roll for expressive finishing touches.', id: 'Susun groove drum dan loop synth secepat kilat di Channel Rack, lalu lanjutkan sentuhan ekspresi di Piano Roll.' },
     img: '/evostudio-assets/captures/midi-channel-rack.webp',
     fallback: '/evostudio-assets/captures/piano-roll-drum.webp',
     callouts: [
@@ -167,8 +167,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'chord-audio-midi',
     cat: 'midi',
     title: { en: 'Chord Track & Audio-to-MIDI', id: 'Chord Track & Audio-to-MIDI' },
-    summary: { en: 'Extract Notes and Extract Drums straight from audio clips, and follow harmonies on the Chord Track.', id: 'Ekstrak nada & drum langsung dari klip audio, serta ikuti harmoni di Chord Track.' },
-    detail: { en: 'Convert vocal or bass audio into editable MIDI notes using Evo MIDI (Extract Notes), detect percussive kits (Extract Drums), and display harmonic symbols across the timeline.', id: 'Ubah audio vokal atau bass menjadi not MIDI yang bisa diedit lewat Evo MIDI (Extract Notes), deteksi drum (Extract Drums), dan tampilkan simbol akor di timeline.' },
+    summary: { en: 'Extract playable notes and drum patterns straight from audio, and follow harmonies on the Chord Track.', id: 'Ekstrak not dan pola drum langsung dari audio, serta ikuti harmoni di Chord Track.' },
+    detail: { en: 'Turn humming, bass lines, or live drum recordings into editable MIDI parts while keeping harmonic symbols crystal clear along the timeline.', id: 'Ubah vokal, bass, atau rekaman drum menjadi part MIDI yang bisa diedit sambil menjaga simbol akor tetap jelas sepanjang lagu.' },
     img: '/evostudio-assets/captures/dialog-extract-notes.webp',
     callouts: [
       { x: 50, y: 45, label: { en: 'Range & pitch extraction options', id: 'Opsi rentang nada ekstraksi' } },
@@ -199,28 +199,28 @@ export const FEATURES: FeatureItem[] = [
       { x: 46, y: 79, label: { en: 'Consolidate option', id: 'Opsi Consolidate' } },
     ],
   },
-  // Lyrics & Browser
+  // Browser & Notes
   {
-    id: 'lyrics-visualizer',
-    cat: 'browser',
-    title: { en: 'LRCLIB Lyrics & Stage Visualizer', id: 'Lirik LRCLIB & Visualizer Panggung' },
-    summary: { en: 'Fetch synced lyrics straight from LRCLIB and display them alongside live visualizers in Performance Mode.', id: 'Cari lirik tersinkron dari LRCLIB dan tampilkan bersama visualizer live di Performance Mode.' },
-    detail: { en: 'Switch between Lyrics view, Aurora Bars, Quantum Orb, Harmonic Ribbon, and spectrum visuals right inside the lower-left stage panel during live shows.', id: 'Ganti tampilan antara Lirik, Aurora Bars, Quantum Orb, Harmonic Ribbon, dan spektrum tepat di panel panggung kiri bawah saat tampil live.' },
+    id: 'stage-visualizer',
+    cat: 'live',
+    title: { en: 'Integrated Stage Visualizer', id: 'Visualizer Panggung Terpadu' },
+    summary: { en: 'Dynamic Aurora Bars, Quantum Orb, Harmonic Ribbon, and Spectrum visuals built into Performance Mode.', id: 'Visualizer dinamis Aurora Bars, Quantum Orb, Harmonic Ribbon, dan Spektrum langsung di Performance Mode.' },
+    detail: { en: 'Give your live show visual energy that reacts to every beat, paired right alongside our dedicated LRCLIB Lyrics view below.', id: 'Hadirkan energi visual panggung yang bereaksi di setiap ketukan, berdampingan mulus dengan tampilan lirik LRCLIB khusus.' },
     img: '/evostudio-assets/captures/performance-evo-blue.webp',
     callouts: [
-      { x: 14, y: 74, label: { en: 'Synced Lyrics & Visualizer modes', id: 'Mode Lirik Tersinkron & Visualizer' } },
+      { x: 14, y: 74, label: { en: 'Live Stage Visualizer modes', id: 'Mode Visualizer Panggung Live' } },
     ],
   },
   {
     id: 'evonotes-evodownload',
     cat: 'browser',
     title: { en: 'Built-in Browser, EvoNotes & EvoDownload', id: 'Browser Bawaan, EvoNotes & EvoDownload' },
-    summary: { en: 'Integrated file/plugin browser, per-channel chord/lyrics notepad, and WAV audio downloader.', id: 'Browser berkas/plugin terpadu, catatan chord/lirik per channel, dan pengunduh audio WAV.' },
-    detail: { en: 'Keep formatted notes and Nashville-style chord sheets pinned per channel (auto-saved in the project), search YouTube audio inside EvoDownload to import straight as WAV tracks, and drag plugins from the Browser.', id: 'Simpan catatan berformat dan lembar chord angka per channel (otomatis tersimpan), cari audio di EvoDownload untuk diimpor langsung sebagai WAV, dan seret plugin dari Browser.' },
+    summary: { en: 'All-in-one asset browser, per-channel chord/lyrics notes, and integrated WAV audio downloader.', id: 'Browser aset terpadu, catatan chord/lirik per channel, dan pengunduh audio WAV terintegrasi.' },
+    detail: { en: 'Keep Nashville chord charts and performance cues pinned to every song while importing reference tracks and dragging plugins without ever leaving Evo Studio.', id: 'Simpan lembar chord angka dan catatan panggung di setiap lagu sambil mengimpor audio referensi dan menyeret plugin tanpa keluar dari Evo Studio.' },
     img: '/evostudio-assets/captures/evonotes.webp',
     fallback: '/evostudio-assets/captures/browser-evo-blue.webp',
     callouts: [
-      { x: 86, y: 20, label: { en: 'Home, Instruments, Effects, Files, EvoNotes & EvoDownload', id: 'Home, Instruments, Effects, Files, EvoNotes & EvoDownload' } },
+      { x: 86, y: 20, label: { en: 'Instruments, Effects, Files, EvoNotes & EvoDownload', id: 'Instruments, Effects, Files, EvoNotes & EvoDownload' } },
     ],
   },
   // Live & Show
@@ -229,7 +229,7 @@ export const FEATURES: FeatureItem[] = [
     cat: 'live',
     title: { en: 'Clip & Scene Launcher', id: 'Launcher Klip & Scene' },
     summary: { en: 'Matrix-style scene triggering with quantization, Follow Actions, and Capture Scene.', id: 'Pemicu klip & scene gaya matriks dengan kuantisasi, Follow Actions, dan Capture Scene.' },
-    detail: { en: 'Press Tab to toggle between the linear Timeline and the Launcher matrix. Set Trigger, Gate, Toggle, Repeat, Legato, Loop, and Follow Actions per slot.', id: 'Tekan Tab untuk beralih antara Timeline linear dan matriks Launcher. Atur Trigger, Gate, Toggle, Repeat, Legato, Loop, dan Follow Actions per slot.' },
+    detail: { en: 'Flip instantly between linear song arranging and spontaneous live jamming with quantized clips, loops, and automated Follow Actions.', id: 'Berpindah instan antara penyusunan lagu linear dan jamming live dengan klip terkuantisasi, loop, dan Follow Actions otomatis.' },
     img: '/evostudio-assets/captures/launcher.webp',
     fallback: '/evostudio-assets/captures/show-evo-blue.webp',
     callouts: [
@@ -241,7 +241,7 @@ export const FEATURES: FeatureItem[] = [
     cat: 'live',
     title: { en: 'Live Mode, Show Page & Setlist Browser', id: 'Live Mode, Show Page & Setlist Browser' },
     summary: { en: 'Import Setlist by Folder, custom song ordering, Auto Next by Order, live tempo glide, and transpose.', id: 'Import Setlist by Folder, urutan lagu kustom, Auto Next by Order, glide tempo, dan transpose.' },
-    detail: { en: 'Designed for zero-panic live playback: big Tap Tempo, smooth S-curve Tempo Glide (Off to 2 Bars), per-song transpose, panic button, cue mix, MIDI/keyboard learn, and live mini-mixer.', id: 'Dirancang aman untuk panggung: Tap Tempo besar, Tempo Glide kurva S halus, transpose per lagu, tombol Panic, cue mix, MIDI/keyboard learn, dan mini-mixer live.' },
+    detail: { en: 'Built for stress-free stage execution: oversized Tap Tempo, smooth S-curve Tempo Glide, instant song transpose, Panic button, cue mix, and live mini-mixer.', id: 'Dirancang tenang dan aman di atas panggung: Tap Tempo besar, Tempo Glide kurva S halus, transpose instan, tombol Panic, cue mix, dan mini-mixer live.' },
     img: '/evostudio-assets/captures/show-controls.webp',
     callouts: [
       { x: 14, y: 20, label: { en: 'Setlist Browser & Folder Import', id: 'Setlist Browser & Impor Folder' } },
@@ -270,7 +270,7 @@ export const FEATURES: FeatureItem[] = [
     img: '/evostudio-assets/captures/mixer-routing-bass.webp',
     fallback: '/evostudio-assets/captures/mixer-sends-evo-blue.webp',
     callouts: [
-      { x: 38, y: 89, label: { en: 'Live OUT → IN routing cables (Bass multi-path)', id: 'Kabel routing OUT → IN aktif (Bass multi-jalur)' } },
+      { x: 38, y: 89, label: { en: 'Visual OUT → IN routing cables', id: 'Kabel routing visual OUT → IN' } },
     ],
   },
   {
@@ -289,7 +289,7 @@ export const FEATURES: FeatureItem[] = [
     cat: 'mixer',
     title: { en: 'EvoPad & EvoSample', id: 'EvoPad & EvoSample' },
     summary: { en: 'Integrated 16-pad drum/sample machine and chromatic multi-mode sampler instrument.', id: 'Mesin drum/sampel 16-pad terintegrasi dan instrumen sampler kromatik multi-mode.' },
-    detail: { en: 'Drag audio straight from the Browser onto any EvoPad cell or across the EvoSample waveform. Shape Amp/Pitch/Filter/LFO envelopes, velocity curves, choke groups, and built-in EvoFX sends.', id: 'Seret audio langsung dari Browser ke pad EvoPad atau ke gelombang EvoSample. Bentuk envelope Amp/Pitch/Filter/LFO, kurva velocity, choke group, dan send EvoFX bawaan.' },
+    detail: { en: 'Build custom kits in seconds with multi-layer velocity pads, ladder filters, envelopes, choke groups, and built-in FX sends.', id: 'Bangun kit drum dan instrumen sampler kustom dalam hitungan detik lengkap dengan filter ladder, envelope, choke group, dan send FX bawaan.' },
     img: '/evostudio-assets/captures/evopad-1.webp',
     callouts: [
       { x: 28, y: 66, label: { en: '8 Banks × 16 velocity pads', id: '8 Bank × 16 pad velocity' } },
@@ -311,12 +311,12 @@ export const FEATURES: FeatureItem[] = [
 ];
 
 const FILTER_CATS: { id: FeatureCat; label: { en: string; id: string } }[] = [
-  { id: 'all', label: { en: 'All Features', id: 'Semua Fitur' } },
+  { id: 'all', label: { en: 'All Modules', id: 'Semua Modul' } },
   { id: 'arrange', label: { en: 'Arrangement & Edit', id: 'Aransemen & Edit' } },
   { id: 'midi', label: { en: 'MIDI & Score', id: 'MIDI & Partitur' } },
   { id: 'vocal', label: { en: 'Vocal & AI', id: 'Vokal & AI' } },
-  { id: 'browser', label: { en: 'Lyrics & Browser', id: 'Lirik & Browser' } },
-  { id: 'live', label: { en: 'Live & Show', id: 'Live & Panggung' } },
+  { id: 'browser', label: { en: 'Browser & Notes', id: 'Browser & Catatan' } },
+  { id: 'live', label: { en: 'Live & Visuals', id: 'Live & Visual' } },
   { id: 'mixer', label: { en: 'Mixer & Plugins', id: 'Mixer & Plugin' } },
 ];
 
@@ -331,8 +331,8 @@ export function mountFeatureShowcase(container: HTMLElement): void {
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'From arranging ideas and sculpting vocals to commanding live stages, every module is built to work together effortlessly. Click any card to explore it in detail.',
-              id: 'Dari merangkai ide dan menyempurnakan vokal hingga mengendalikan panggung live, setiap modul dirancang saling terhubung tanpa hambatan. Klik kartu mana saja untuk melihat lebih dekat.',
+              en: 'From arranging ideas and sculpting vocals to commanding live stages, every module moves together seamlessly. Explore the interactive deck below.',
+              id: 'Dari merangkai ide dan menyempurnakan vokal hingga mengendalikan panggung live, setiap modul bergerak selaras tanpa hambatan. Jelajahi dek interaktif di bawah ini.',
             })}
           </p>
         </div>
@@ -347,44 +347,80 @@ export function mountFeatureShowcase(container: HTMLElement): void {
           ).join('')}
         </div>
 
-        <div class="feature-grid reveal" id="feature-grid">
-          ${FEATURES.map(
-            (f, i) => `
-            <button type="button" class="module-card" data-feat-idx="${i}" data-cat="${f.cat}" aria-label="${escapeHtml(f.title.en)}">
-              <div class="module-thumb">
-                <img
-                  src="${f.img}"
-                  alt="${escapeHtml(f.title.en)} capture"
-                  loading="lazy"
-                  decoding="async"
-                  ${f.fallback ? `onerror="this.src='${f.fallback}'"` : ''}
-                />
-                <span class="module-cat">${f.cat.toUpperCase()}</span>
-              </div>
-              <div class="module-body">
-                <h3>${bi(f.title)}</h3>
-                <p>${bi(f.summary)}</p>
-                <span class="module-cta">${bi({ en: 'Inspect module →', id: 'Lihat modul →' })}</span>
-              </div>
+        <!-- Animated Interactive Spotlight Stage -->
+        <div class="feat-spotlight reveal" id="feat-spotlight">
+          <div class="feat-spot-visual capture-frame" id="feat-spot-visual">
+            <img id="feat-spot-img" src="${FEATURES[0].img}" alt="${escapeHtml(FEATURES[0].title.en)}" />
+            <div class="callout-layer" id="feat-spot-pins"></div>
+            <button type="button" class="feat-spot-expand" id="feat-spot-expand" aria-label="Expand fullscreen">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              <span>${bi({ en: 'Fullscreen', id: 'Layar Penuh' })}</span>
             </button>
-          `,
-          ).join('')}
+          </div>
+          <div class="feat-spot-copy">
+            <div class="feat-spot-meta">
+              <span class="eyebrow" id="feat-spot-cat">ARRANGE</span>
+              <span class="feat-spot-count" id="feat-spot-count">01 / ${String(FEATURES.length).padStart(2, '0')}</span>
+            </div>
+            <h3 id="feat-spot-title">${bi(FEATURES[0].title)}</h3>
+            <p id="feat-spot-desc">${bi(FEATURES[0].detail)}</p>
+            <ul class="feat-callout-legend" id="feat-spot-legend"></ul>
+            <div class="feat-spot-actions">
+              <button type="button" class="btn-ghost" id="feat-spot-prev">← ${bi({ en: 'Prev', id: 'Sebelumnya' })}</button>
+              <button type="button" class="btn-primary" id="feat-spot-next">${bi({ en: 'Next Module', id: 'Modul Berikutnya' })} →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Animated Carousel Rail -->
+        <div class="feat-rail-wrap reveal">
+          <button type="button" class="rail-arrow left" id="rail-prev" aria-label="Scroll modules left">‹</button>
+          <div class="feat-rail" id="feature-rail" role="listbox" aria-label="Studio modules">
+            ${FEATURES.map(
+              (f, i) => `
+              <button
+                type="button"
+                role="option"
+                class="rail-card ${i === 0 ? 'is-active' : ''}"
+                aria-selected="${i === 0}"
+                data-feat-idx="${i}"
+                data-cat="${f.cat}"
+              >
+                <div class="rail-thumb">
+                  <img
+                    src="${f.img}"
+                    alt="${escapeHtml(f.title.en)}"
+                    loading="lazy"
+                    decoding="async"
+                    ${f.fallback ? `onerror="this.src='${f.fallback}'"` : ''}
+                  />
+                  <span class="module-cat">${f.cat.toUpperCase()}</span>
+                </div>
+                <div class="rail-body">
+                  <strong>${bi(f.title)}</strong>
+                  <span>${bi(f.summary)}</span>
+                </div>
+              </button>
+            `,
+            ).join('')}
+          </div>
+          <button type="button" class="rail-arrow right" id="rail-next" aria-label="Scroll modules right">›</button>
         </div>
       </div>
 
-      <!-- Accessible Expanded Feature Modal with Animated Callouts -->
+      <!-- Accessible Fullscreen Lightbox Modal -->
       <dialog id="feature-dialog" class="evo-dialog feat-dialog" aria-labelledby="feat-dlg-title">
         <div class="dialog-panel">
           <div class="dialog-head">
             <div>
-              <span class="eyebrow" id="feat-dlg-cat">FEATURE</span>
+              <span class="eyebrow" id="feat-dlg-cat">MODULE</span>
               <h3 id="feat-dlg-title"></h3>
             </div>
             <div class="dialog-head-actions">
               <button type="button" class="btn-ghost" id="feat-toggle-pins" aria-pressed="true">
                 ${bi({ en: 'Callouts: ON', id: 'Callout: ON' })}
               </button>
-              <button type="button" class="dialog-close" id="feat-dlg-close" aria-label="Close feature dialog">✕</button>
+              <button type="button" class="dialog-close" id="feat-dlg-close" aria-label="Close">✕</button>
             </div>
           </div>
 
@@ -406,8 +442,19 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     </section>
   `;
 
-  const cards = Array.from(container.querySelectorAll<HTMLButtonElement>('.module-card'));
+  const rail = container.querySelector<HTMLElement>('#feature-rail');
+  const railCards = Array.from(container.querySelectorAll<HTMLButtonElement>('.rail-card'));
   const filters = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-feat-cat]'));
+
+  const spotlight = container.querySelector<HTMLElement>('#feat-spotlight');
+  const sImg = container.querySelector<HTMLImageElement>('#feat-spot-img');
+  const sPins = container.querySelector<HTMLElement>('#feat-spot-pins');
+  const sCat = container.querySelector<HTMLElement>('#feat-spot-cat');
+  const sCount = container.querySelector<HTMLElement>('#feat-spot-count');
+  const sTitle = container.querySelector<HTMLElement>('#feat-spot-title');
+  const sDesc = container.querySelector<HTMLElement>('#feat-spot-desc');
+  const sLegend = container.querySelector<HTMLElement>('#feat-spot-legend');
+
   const dialog = container.querySelector<HTMLDialogElement>('#feature-dialog');
   const dImg = container.querySelector<HTMLImageElement>('#feat-dlg-img');
   const dTitle = container.querySelector<HTMLElement>('#feat-dlg-title');
@@ -418,55 +465,120 @@ export function mountFeatureShowcase(container: HTMLElement): void {
   const dCounter = container.querySelector<HTMLElement>('#feat-counter');
   const togglePinsBtn = container.querySelector<HTMLButtonElement>('#feat-toggle-pins');
 
-  let activeIdx = 0;
+  let activeCat: FeatureCat = 'all';
+  let visibleIndices: number[] = FEATURES.map((_, i) => i);
+  let activePos = 0; // index inside visibleIndices
   let pinsOn = true;
 
-  filters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.featCat || 'all';
-      filters.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      cards.forEach((card) => {
-        card.hidden = cat !== 'all' && card.dataset.cat !== cat;
-      });
-    });
-  });
+  const renderPins = (el: HTMLElement | null, callouts: Callout[]) => {
+    if (!el) return;
+    el.innerHTML = callouts
+      .map(
+        (c, i) => `
+        <div class="co-pin" style="left:${c.x}%; top:${c.y}%; animation-delay:${i * 110}ms">
+          <span class="co-num">${i + 1}</span>
+          <span class="co-tag">${bi(c.label)}</span>
+        </div>
+      `,
+      )
+      .join('');
+    el.hidden = !pinsOn;
+  };
 
-  const openAt = (idx: number) => {
-    activeIdx = (idx + FEATURES.length) % FEATURES.length;
-    const f = FEATURES[activeIdx];
+  const showSpotlight = (pos: number, scrollRail = true) => {
+    if (!visibleIndices.length) return;
+    activePos = (pos + visibleIndices.length) % visibleIndices.length;
+    const featIdx = visibleIndices[activePos];
+    const f = FEATURES[featIdx];
+
+    if (spotlight) {
+      spotlight.classList.remove('is-switching');
+      void spotlight.offsetWidth;
+      spotlight.classList.add('is-switching');
+    }
+
+    if (sImg) {
+      sImg.onerror = f.fallback ? () => { sImg.src = f.fallback!; } : null;
+      sImg.src = f.img;
+      sImg.alt = f.title.en;
+    }
+    if (sCat) sCat.textContent = f.cat.toUpperCase();
+    if (sCount) sCount.textContent = `${String(activePos + 1).padStart(2, '0')} / ${String(visibleIndices.length).padStart(2, '0')}`;
+    if (sTitle) sTitle.innerHTML = bi(f.title);
+    if (sDesc) sDesc.innerHTML = bi(f.detail);
+    renderPins(sPins, f.callouts);
+    if (sLegend) {
+      sLegend.innerHTML = f.callouts
+        .map((c, i) => `<li><span class="leg-num">${i + 1}</span>${bi(c.label)}</li>`)
+        .join('');
+    }
+
+    railCards.forEach((rc, i) => {
+      const on = i === featIdx;
+      rc.classList.toggle('is-active', on);
+      rc.setAttribute('aria-selected', String(on));
+      if (on && scrollRail) {
+        rc.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+  };
+
+  const syncModal = () => {
+    const featIdx = visibleIndices[activePos];
+    const f = FEATURES[featIdx];
     if (dImg) {
       dImg.onerror = f.fallback ? () => { dImg.src = f.fallback!; } : null;
       dImg.src = f.img;
-      dImg.alt = `${f.title.en} in Evo Studio`;
+      dImg.alt = f.title.en;
     }
     if (dTitle) dTitle.innerHTML = bi(f.title);
     if (dCat) dCat.textContent = `MODULE // ${f.cat.toUpperCase()}`;
     if (dDesc) dDesc.innerHTML = bi(f.detail);
-    if (dCounter) dCounter.textContent = `${activeIdx + 1} / ${FEATURES.length}`;
-    if (dPins) {
-      dPins.innerHTML = f.callouts
-        .map(
-          (c, i) => `
-          <div class="co-pin" style="left:${c.x}%; top:${c.y}%; animation-delay:${i * 120}ms">
-            <span class="co-num">${i + 1}</span>
-            <span class="co-tag">${bi(c.label)}</span>
-          </div>
-        `,
-        )
-        .join('');
-      dPins.hidden = !pinsOn;
-    }
+    if (dCounter) dCounter.textContent = `${activePos + 1} / ${visibleIndices.length}`;
+    renderPins(dPins, f.callouts);
     if (dLegend) {
       dLegend.innerHTML = f.callouts
         .map((c, i) => `<li><span class="leg-num">${i + 1}</span>${bi(c.label)}</li>`)
         .join('');
     }
+  };
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = (btn.dataset.featCat as FeatureCat) || 'all';
+      filters.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      visibleIndices = [];
+      railCards.forEach((rc, i) => {
+        const show = activeCat === 'all' || rc.dataset.cat === activeCat;
+        rc.hidden = !show;
+        if (show) visibleIndices.push(i);
+      });
+      showSpotlight(0, true);
+    });
+  });
+
+  railCards.forEach((rc, featIdx) => {
+    rc.addEventListener('click', () => {
+      const pos = visibleIndices.indexOf(featIdx);
+      if (pos >= 0) showSpotlight(pos, true);
+    });
+  });
+
+  container.querySelector('#feat-spot-prev')?.addEventListener('click', () => showSpotlight(activePos - 1, true));
+  container.querySelector('#feat-spot-next')?.addEventListener('click', () => showSpotlight(activePos + 1, true));
+  container.querySelector('#rail-prev')?.addEventListener('click', () => rail?.scrollBy({ left: -340, behavior: 'smooth' }));
+  container.querySelector('#rail-next')?.addEventListener('click', () => rail?.scrollBy({ left: 340, behavior: 'smooth' }));
+
+  const openModal = () => {
+    syncModal();
     if (dialog && !dialog.open) dialog.showModal();
   };
+  container.querySelector('#feat-spot-expand')?.addEventListener('click', openModal);
+  sImg?.addEventListener('click', openModal);
 
   togglePinsBtn?.addEventListener('click', () => {
     pinsOn = !pinsOn;
@@ -475,17 +587,31 @@ export function mountFeatureShowcase(container: HTMLElement): void {
       ? bi({ en: 'Callouts: ON', id: 'Callout: ON' })
       : bi({ en: 'Callouts: OFF', id: 'Callout: OFF' });
     if (dPins) dPins.hidden = !pinsOn;
+    if (sPins) sPins.hidden = !pinsOn;
   });
 
-  cards.forEach((c, i) => c.addEventListener('click', () => openAt(i)));
   container.querySelector('#feat-dlg-close')?.addEventListener('click', () => dialog?.close());
-  container.querySelector('#feat-prev')?.addEventListener('click', () => openAt(activeIdx - 1));
-  container.querySelector('#feat-next')?.addEventListener('click', () => openAt(activeIdx + 1));
+  container.querySelector('#feat-prev')?.addEventListener('click', () => {
+    showSpotlight(activePos - 1, false);
+    syncModal();
+  });
+  container.querySelector('#feat-next')?.addEventListener('click', () => {
+    showSpotlight(activePos + 1, false);
+    syncModal();
+  });
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
   dialog?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') openAt(activeIdx + 1);
-    else if (e.key === 'ArrowLeft') openAt(activeIdx - 1);
+    if (e.key === 'ArrowRight') {
+      showSpotlight(activePos + 1, false);
+      syncModal();
+    } else if (e.key === 'ArrowLeft') {
+      showSpotlight(activePos - 1, false);
+      syncModal();
+    }
   });
+
+  // Initial spotlight render
+  showSpotlight(0, false);
 }

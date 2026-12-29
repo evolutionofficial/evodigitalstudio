@@ -14,13 +14,13 @@ export function mountBottomBar(container: HTMLElement): void {
       </div>
       <div class="mb-progress" aria-hidden="true"><i id="mb-prog"></i></div>
       <nav class="mb-nav" aria-label="Quick section jump">
-        <a href="#live-console">${bi({ en: 'Console', id: 'Konsol' })}</a>
-        <a href="#features">${bi({ en: 'Features', id: 'Fitur' })}</a>
-        <a href="#midi-deep">MIDI</a>
-        <a href="#evocorrector">Corrector</a>
-        <a href="#mixer-routing">Routing</a>
-        <a href="#plugins">EvoFX</a>
-        <a href="#themes">${bi({ en: 'Themes', id: 'Tema' })}</a>
+        <a href="#about">About</a>
+        <a href="#editing">Editing</a>
+        <a href="#records">Records</a>
+        <a href="#live-performance">Live</a>
+        <a href="#appearance">Appearance</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#download">Download</a>
       </nav>
       <span class="mb-status" id="mb-status">${bi({ en: 'Looping', id: 'Loop' })}</span>
     </aside>
