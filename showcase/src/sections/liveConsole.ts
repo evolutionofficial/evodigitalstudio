@@ -38,14 +38,14 @@ export function mountLiveConsole(container: HTMLElement): void {
     <section id="live-console" class="section-block lc-section grid-bg" aria-labelledby="lc-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Interactive Sample Console', id: 'Konsol Sampel Interaktif' })}</span>
+          <span class="eyebrow">${bi({ en: 'Interactive Stage Demo', id: 'Demo Panggung Interaktif' })}</span>
           <h2 id="lc-title" class="section-title">
-            <strong>Blue Moonlite</strong> — ${bi({ en: 'Live in your browser', id: 'Hidup langsung di browser' })}
+            <strong>Blue Moonlite</strong> — ${bi({ en: 'Feel the control', id: 'Rasakan kendalinya' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: '7 real stems, bar-synced section jumping, live tempo & transpose, and the 8 SFX pads from the Show Page & Performance View — powered by an AudioWorklet engine. Loops continuously until you press Stop.',
-              id: '7 stem asli, lompat section selaras bar, tempo & transpose real-time, serta 8 SFX pad dari Show Page & Performance View — ditenagai mesin AudioWorklet. Berputar terus sampai kamu tekan Stop.',
+              en: 'Solo any instrument, jump cleanly between Intro, Verse, Chorus, Bridge, and Outro on the beat, shift tempo or key on the fly, and fire 8 tempo-synced stage pads right here.',
+              id: 'Solo instrumen mana saja, lompat antar Intro, Verse, Chorus, Bridge, dan Outro tepat di ketukan, ubah tempo atau kunci nada seketika, dan picu 8 pad panggung langsung di sini.',
             })}
           </p>
         </div>
@@ -314,19 +314,19 @@ export function mountLiveConsole(container: HTMLElement): void {
       if (st.error) {
         statusEl.textContent = st.error;
       } else if (st.loading) {
-        statusEl.innerHTML = bi({ en: 'Loading 7 stems & AudioWorklet…', id: 'Memuat 7 stem & AudioWorklet…' });
+        statusEl.innerHTML = bi({ en: 'Preparing multitrack stage session…', id: 'Menyiapkan sesi multitrack…' });
       } else if (st.playing) {
         statusEl.innerHTML = bi({
-          en: 'Playing & looping continuously — press Stop anytime to pause',
-          id: 'Sedang diputar & looping terus — tekan Stop kapan saja untuk berhenti',
+          en: 'Now playing — try muting stems, jumping sections, or triggering pads 1–8',
+          id: 'Sedang diputar — coba mute stem, lompat section, atau tekan pad 1–8',
         });
       } else if (st.autoplayBlocked) {
         statusEl.innerHTML = bi({
-          en: 'Browser paused autoplay — click anywhere or press Play to start Blue Moonlite',
-          id: 'Browser menahan autoplay — klik di mana saja atau tekan Play untuk memutar Blue Moonlite',
+          en: 'Tap Play or click anywhere to hear Blue Moonlite',
+          id: 'Tekan Play atau klik di mana saja untuk memutar Blue Moonlite',
         });
       } else {
-        statusEl.innerHTML = bi({ en: 'Stopped — press Play to resume Blue Moonlite', id: 'Berhenti — tekan Play untuk melanjutkan Blue Moonlite' });
+        statusEl.innerHTML = bi({ en: 'Paused — press Play to continue', id: 'Dijeda — tekan Play untuk melanjutkan' });
       }
     }
   });

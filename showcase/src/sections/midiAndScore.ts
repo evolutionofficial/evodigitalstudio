@@ -21,7 +21,7 @@ const MIDI_STAGES = [
     id: 'zoom-markers',
     tab: { en: 'Slide & Portamento Zoom', id: 'Zoom Slide & Portamento' },
     img: '/evostudio-assets/captures/piano-roll-properties.webp',
-    alt: 'Zoomed real capture of Piano Roll notes showing slide triangle and portamento arrow markers',
+    alt: 'Zoomed Piano Roll notes showing slide triangle and portamento arrow markers',
     zoom: 'scale(2.15) translate(-4%, -22%)',
     caption: {
       en: 'Double-click any note to open Note Properties (Pan, Velocity, Release, Mod X, Mod Y, Pitch, Slide, Portamento, Color, Start, Duration). Modified notes display crisp visual markers right on the note block.',
@@ -68,14 +68,14 @@ export function mountMidiSection(container: HTMLElement): void {
     <section id="midi-deep" class="section-block midi-section" aria-labelledby="midi-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Deep-Dive // MIDI Expression', id: 'Mendalam // Ekspresi MIDI' })}</span>
+          <span class="eyebrow">${bi({ en: 'Expressive MIDI Editing', id: 'Editing MIDI Ekspresif' })}</span>
           <h2 id="midi-title" class="section-title">
             <strong>Piano Roll</strong>, ${bi({ en: 'Portamento & Note Properties', id: 'Portamento & Properti Nada' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Shape every note with per-note Pan, Velocity, Release, Mod X/Y, fine Pitch, Slide, and Portamento — with real-time visual markers, automatic slide/portamento musical functions, and built-in Arpeggiator.',
-              id: 'Bentuk tiap nada dengan Pan, Velocity, Release, Mod X/Y, Pitch halus, Slide, dan Portamento — lengkap dengan penanda visual, fungsi otomatis Slide/Portamento, dan Arpeggiator bawaan.',
+              en: 'Turn programmed notes into living performances. Sculpt velocity, pan, release, fine pitch, slide, and portamento note by note — complete with one-click musical functions and built-in Arpeggiator.',
+              id: 'Ubah susunan not menjadi permainan yang hidup. Bentuk velocity, pan, release, pitch halus, slide, dan portamento per nada — lengkap dengan fungsi musikal satu klik dan Arpeggiator bawaan.',
             })}
           </p>
         </div>
@@ -99,16 +99,16 @@ export function mountMidiSection(container: HTMLElement): void {
         </div>
         <p class="stage-caption" id="midi-caption">${bi(MIDI_STAGES[0].caption)}</p>
 
-        <!-- Note Properties & Arpeggiator / Channel Rack extras -->
+        <!-- Note Properties, Musical Functions & Channel Rack -->
         <div class="midi-subgrid reveal" id="midi-subgrid">
-          <article class="mini-feature-card is-missing">
+          <article class="mini-feature-card">
             <div class="mini-cap">
-              <span class="missing-badge">MISSING — NOTE PROPERTIES DIALOG</span>
+              <img src="/evostudio-assets/captures/piano-roll-properties.webp" alt="Evo Studio per-note MIDI properties and Pan lane" loading="lazy" />
             </div>
             <h3>${bi({ en: 'Note Properties Panel', id: 'Panel Note Properties' })}</h3>
             <p>${bi({
-              en: 'Per-note Pan, Velocity, Release, Mod X, Mod Y, Pitch (cents), Slide, Portamento, Color group, Start, and Duration (double-click any note in Piano Roll).',
-              id: 'Pan, Velocity, Release, Mod X, Mod Y, Pitch (sen), Slide, Portamento, grup Color, Start, dan Duration per nada (klik ganda nada di Piano Roll).',
+              en: 'Dial in Pan, Velocity, Release, Mod X/Y, Pitch, Slide, Portamento, Color, Start, and Duration for every individual note.',
+              id: 'Atur Pan, Velocity, Release, Mod X/Y, Pitch, Slide, Portamento, Color, Start, dan Duration secara presisi pada setiap nada.',
             })}</p>
           </article>
           <article class="mini-feature-card">
@@ -180,14 +180,14 @@ export function mountScoreSection(container: HTMLElement): void {
     <section id="score-view" class="section-block score-section grid-bg" aria-labelledby="score-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Notation // Crossfade', id: 'Notasi // Crossfade' })}</span>
+          <span class="eyebrow">${bi({ en: 'Notation // Sheet Music', id: 'Notasi // Partitur' })}</span>
           <h2 id="score-title" class="section-title">
             Piano Roll → <strong>Score View</strong>
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Switch seamlessly from Piano Roll editing to full engraving Score View with articulations, slurs, dynamics, pedal marks, Step Record, and PDF export — all reading the exact same MIDI part.',
-              id: 'Beralih mulus dari Piano Roll ke notasi Score View lengkap dengan artikulasi, slur, dinamika, pedal, Step Record, dan ekspor PDF — semuanya dari part MIDI yang sama.',
+              en: 'Move straight from beat-grid editing to printable grand-staff notation with articulations, slurs, dynamics, and pedal marks — always synchronized with your MIDI tracks.',
+              id: 'Pindah langsung dari grid Piano Roll ke partitur siap cetak lengkap dengan artikulasi, slur, dinamika, dan pedal — selalu sinkron dengan track MIDI yang sama.',
             })}
           </p>
         </div>

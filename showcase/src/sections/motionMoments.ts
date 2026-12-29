@@ -5,14 +5,14 @@ export function mountMotionMoments(container: HTMLElement): void {
     <section id="moments" class="section-block moments-section grid-bg" aria-labelledby="moments-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Motion Showcase // 3 Moments', id: 'Momen Gerak // 3 Adegan' })}</span>
+          <span class="eyebrow">${bi({ en: 'Fluid Workflow', id: 'Alur Kerja Responsif' })}</span>
           <h2 id="moments-title" class="section-title">
-            ${bi({ en: 'Precision in', id: 'Presisi dalam' })} <strong>${bi({ en: 'Motion', id: 'Gerak' })}</strong>
+            ${bi({ en: 'Built for', id: 'Dirancang untuk' })} <strong>${bi({ en: 'Momentum', id: 'Kecepatan' })}</strong>
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Three curated cinematic interactions built strictly with CSS/SVG transforms over real Evo Studio captures — zero re-rendered UI.',
-              id: 'Tiga interaksi sinematik pilihan yang dibuat murni dengan transformasi CSS/SVG di atas tangkapan asli Evo Studio — nol UI palsu.',
+              en: 'From sweeping across dense multitrack arrangements to diving into an insert processor or leaping onto the live stage deck — every transition stays fast and focused.',
+              id: 'Mulai dari menyusuri aransemen multitrack padat, membuka prosesor insert dalam sekejap, hingga melompat ke dek panggung live — setiap transisi tetap cepat dan fokus.',
             })}
           </p>
         </div>
@@ -27,33 +27,33 @@ export function mountMotionMoments(container: HTMLElement): void {
               <div class="sweep-clip c2" aria-hidden="true"></div>
               <div class="sweep-clip c3" aria-hidden="true"></div>
             </div>
-            <h3>01 // ${bi({ en: 'Playhead Sweep', id: 'Sapuan Playhead' })}</h3>
-            <p>${bi({ en: 'Watch the timeline playhead glide smoothly across real clips as each lane illuminates in sequence.', id: 'Lihat playhead menyapu mulus melintasi klip asli sementara tiap lajur menyala berurutan.' })}</p>
+            <h3>01 // ${bi({ en: 'Timeline Clarity', id: 'Kejelasan Timeline' })}</h3>
+            <p>${bi({ en: 'Track every arrangement block effortlessly as your mix flows smoothly across intro, chorus, and drop.', id: 'Pantau setiap bagian aransemen dengan mudah saat lagu mengalir mulus dari intro hingga drop.' })}</p>
           </article>
 
           <!-- Moment 2: Knob-to-Plugin Zoom Reveal -->
           <article class="moment-card">
             <div class="moment-stage capture-frame moment-zoom" id="moment-zoom">
-              <img class="mz-base" src="/evostudio-assets/captures/mixer-sends-evo-blue.webp" alt="Mixer console zoom into plugin" loading="lazy" />
-              <img class="mz-plugin" src="/evostudio-assets/captures/evofx-eq.webp" alt="Evo-EQ full plugin reveal" loading="lazy" />
+              <img class="mz-base" src="/evostudio-assets/captures/mixer-sends-evo-blue.webp" alt="Mixer console insert rack" loading="lazy" />
+              <img class="mz-plugin" src="/evostudio-assets/captures/evofx-eq.webp" alt="Evo-EQ processor panel" loading="lazy" />
               <button type="button" class="mz-trigger" id="mz-trigger">
-                ${bi({ en: 'Zoom to Plugin', id: 'Zoom ke Plugin' })}
+                ${bi({ en: 'Open Plugin', id: 'Buka Plugin' })}
               </button>
             </div>
-            <h3>02 // ${bi({ en: 'Insert → Plugin Reveal', id: 'Insert → Panel Plugin' })}</h3>
-            <p>${bi({ en: 'Click to dolly straight into the mixer insert rack and reveal the full-size Evo-EQ processor panel.', id: 'Klik untuk zoom masuk ke rak insert mixer dan menampilkan panel penuh Evo-EQ.' })}</p>
+            <h3>02 // ${bi({ en: 'Instant Insert Access', id: 'Akses Insert Instan' })}</h3>
+            <p>${bi({ en: 'Jump straight from any mixer insert slot into the full Evo-EQ panel without breaking creative flow.', id: 'Lompat langsung dari slot insert mixer ke panel penuh Evo-EQ tanpa memutus alur kreatif.' })}</p>
           </article>
 
-          <!-- Moment 3: Live Stage Glitch Transition -->
+          <!-- Moment 3: Live Stage Transition -->
           <article class="moment-card">
             <div class="moment-stage capture-frame moment-glitch" id="moment-glitch">
-              <img src="/evostudio-assets/captures/performance-evo-blue.webp" alt="Evo Studio Performance View glitch transition" loading="lazy" />
+              <img src="/evostudio-assets/captures/performance-evo-blue.webp" alt="Evo Studio Performance View" loading="lazy" />
               <button type="button" class="mz-trigger" id="mg-trigger">
                 ${bi({ en: 'Enter Stage Mode', id: 'Masuk Mode Panggung' })}
               </button>
             </div>
-            <h3>03 // ${bi({ en: 'Stage Cue Glitch', id: 'Transisi Glitch Panggung' })}</h3>
-            <p>${bi({ en: 'Crisp chromatic-shift cue transition when leaping from studio arrangement into Performance View.', id: 'Transisi kilat kromatik saat berpindah dari aransemen studio ke Performance View.' })}</p>
+            <h3>03 // ${bi({ en: 'Studio to Stage', id: 'Studio ke Panggung' })}</h3>
+            <p>${bi({ en: 'One click takes your entire studio session into a bold, distraction-free Performance View.', id: 'Satu klik membawa seluruh sesi studio ke Performance View yang tegas dan siap panggung.' })}</p>
           </article>
         </div>
       </div>
@@ -66,7 +66,7 @@ export function mountMotionMoments(container: HTMLElement): void {
     const on = mz?.classList.toggle('is-zoomed');
     mzBtn.innerHTML = on
       ? bi({ en: 'Back to Mixer', id: 'Kembali ke Mixer' })
-      : bi({ en: 'Zoom to Plugin', id: 'Zoom ke Plugin' });
+      : bi({ en: 'Open Plugin', id: 'Buka Plugin' });
   });
 
   const mg = container.querySelector<HTMLElement>('#moment-glitch');

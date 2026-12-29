@@ -14,8 +14,8 @@ const ROUTING_STATES: RoutingState[] = [
     label: { en: 'Default Console', id: 'Konsol Default' },
     img: '/evostudio-assets/captures/mixer-routing-default.webp',
     desc: {
-      en: 'Clean channel strip console with input gain, low cut, 48V indicator, expandable Inserts & Sends racks, dual pan, and OUT/IN jacks at the base of every strip.',
-      id: 'Konsol strip channel bersih dengan input gain, low cut, indikator 48V, rak Inserts & Sends yang bisa diperluas, dual pan, serta jack OUT/IN di dasar tiap strip.',
+      en: 'A clean, ergonomic channel console built for clarity under pressure — input gain, high-pass filter, 48V, expandable Inserts & Sends, dual pan, and instant routing jacks on every strip.',
+      id: 'Konsol mixer yang bersih dan ergonomis untuk bekerja cepat — input gain, high-pass filter, 48V, rak Inserts & Sends fleksibel, dual pan, dan jack routing instan di setiap strip.',
     },
     badges: ['Inserts Rack', 'Sends (Pre/Post)', 'OUT / IN Jacks'],
   },
@@ -24,8 +24,8 @@ const ROUTING_STATES: RoutingState[] = [
     label: { en: 'Bass Multi-Path', id: 'Bass Multi-Jalur' },
     img: '/evostudio-assets/captures/mixer-routing-bass.webp',
     desc: {
-      en: 'Blue Moonlite Bass channel (Track 4) selected: follow 3 simultaneous real routing cables — main output routed to Rhythm Bus (8), FX Send to FX Bus (9, -7.5 dB), and Sidechain feed to Guitar (5, -9.5 dB).',
-      id: 'Channel Bass Blue Moonlite (Track 4) dipilih: ikuti 3 kabel routing asli sekaligus — output utama ke Rhythm Bus (8), FX Send ke FX Bus (9, -7.5 dB), dan Sidechain ke Guitar (5, -9.5 dB).',
+      en: 'Select the Bass channel to illuminate its full signal chain instantly — main output to Rhythm Bus (8), parallel send to FX Bus (9, -7.5 dB), and dynamic sidechain into Guitar (5, -9.5 dB).',
+      id: 'Pilih channel Bass untuk melihat seluruh rantai sinyalnya seketika — output utama ke Rhythm Bus (8), send paralel ke FX Bus (9, -7.5 dB), dan jalur sidechain dinamis ke Guitar (5, -9.5 dB).',
     },
     badges: ['Bass → Rhythm Bus', 'Bass → FX Bus (-7.5 dB)', 'SC → Guitar (-9.5 dB)'],
   },
@@ -56,14 +56,14 @@ export function mountMixerRoutingSection(container: HTMLElement): void {
     <section id="mixer-routing" class="section-block routing-section" aria-labelledby="routing-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Mixer // Visual Signal Flow', id: 'Mixer // Alur Sinyal Visual' })}</span>
+          <span class="eyebrow">${bi({ en: 'Visual Console Routing', id: 'Routing Konsol Visual' })}</span>
           <h2 id="routing-title" class="section-title">
-            <strong>Interactive Routing</strong> — ${bi({ en: 'Real cables, zero mockups', id: 'Kabel asli, tanpa rekayasa' })}
+            <strong>Visual Routing</strong> — ${bi({ en: 'Every signal path at a glance', id: 'Setiap jalur sinyal dalam satu pandangan' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Click channels below to crossfade directly between real captured cable states of Evo Studio’s mixer — including the Bass channel feeding multiple paths (Bus output, FX send, and sidechain).',
-              id: 'Klik channel di bawah untuk beralih langsung antar tangkapan asli kondisi kabel routing mixer Evo Studio — termasuk channel Bass yang mengirim ke banyak jalur sekaligus (Bus, FX send, dan sidechain).',
+              en: 'Follow complex buses, parallel FX sends, and sidechain connections effortlessly. Click any routing state below to see how Evo Studio keeps even the densest mixes crystal clear.',
+              id: 'Pantau bus kompleks, send FX paralel, hingga koneksi sidechain dengan mudah. Klik mode di bawah untuk melihat bagaimana Evo Studio membuat mix paling padat tetap jernih dan terkendali.',
             })}
           </p>
         </div>

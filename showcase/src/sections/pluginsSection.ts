@@ -58,8 +58,8 @@ export function mountPluginsSection(container: HTMLElement): void {
           </h2>
           <p class="section-lead">
             ${bi({
-              en: '22 native processors built directly into Evo Studio’s mixer and Event FX racks — every single card below is an unaltered capture of the real plugin panel. Click any plugin to inspect at full resolution.',
-              id: '22 prosesor native yang terpasang langsung di rak mixer dan Event FX Evo Studio — setiap kartu di bawah adalah tangkapan asli tanpa edit. Klik plugin mana saja untuk melihat ukuran penuh.',
+              en: 'Everything you need from surgical EQ and analog-modeled compression to harmonic saturation and lush space — 22 cohesive, low-latency processors built straight into your mixer. Click any module to explore it up close.',
+              id: 'Semua yang kamu butuhkan dari EQ presisi dan kompresor bergaya analog hingga saturasi hangat dan ruang reverb yang luas — 22 prosesor latensi rendah siap pakai langsung di mixer. Klik modul mana saja untuk melihat lebih dekat.',
             })}
           </p>
         </div>

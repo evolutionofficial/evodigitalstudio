@@ -20,14 +20,14 @@ export function mountHero3D(container: HTMLElement): void {
           <div class="hero3d-popout-inner capture-frame">
             <img
               src="${HERO_CAPTURE}"
-              alt="Evo Studio Arrangement view — fresh unaltered capture in Evo Blue theme"
+              alt="Evo Studio Arrangement workspace in Evo Blue"
               width="1920"
               height="1080"
               decoding="async"
             />
             <div class="hero3d-screen-badge" aria-hidden="true">
               <span class="dot"></span>
-              <span>LIVE CAPTURE // 1920×1080 // EVO BLUE</span>
+              <span>EVO STUDIO // ARRANGEMENT</span>
             </div>
           </div>
         </div>
@@ -43,8 +43,8 @@ export function mountHero3D(container: HTMLElement): void {
             </h2>
             <p class="hero3d-desc">
               ${bi({
-                en: 'Native JUCE/C++ audio engine with real-time time-stretch, 22 EvoFX processors, AI stem separation, EvoCorrector pitch editing, and a stage-ready Performance View.',
-                id: 'Mesin audio JUCE/C++ native dengan time-stretch real-time, 22 prosesor EvoFX, pemisah stem AI, koreksi nada EvoCorrector, dan Performance View siap panggung.',
+                en: 'Craft mixes with surgical speed, split full songs into 7 stems offline, tune vocals effortlessly, and command the stage — all inside one unified workstation.',
+                id: 'Rancang aransemen dan mixing secepat ide mengalir — pisahkan lagu menjadi 7 stem offline, rapikan nada vokal dengan mulus, dan kendalikan panggung dari satu workstation.',
               })}
             </p>
           </div>

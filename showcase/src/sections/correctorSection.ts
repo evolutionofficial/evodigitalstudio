@@ -5,14 +5,14 @@ export function mountCorrectorSection(container: HTMLElement): void {
     <section id="evocorrector" class="section-block corrector-section" aria-labelledby="corr-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Vocal & AI // Pitch Correction', id: 'Vokal & AI // Koreksi Nada' })}</span>
+          <span class="eyebrow">${bi({ en: 'Vocal Tuning // Studio Precision', id: 'Koreksi Vokal // Presisi Studio' })}</span>
           <h2 id="corr-title" class="section-title">
-            <strong>EvoCorrector</strong> — ${bi({ en: 'Integrated vocal tuning', id: 'Koreksi vokal terintegrasi' })}
+            <strong>EvoCorrector</strong> — ${bi({ en: 'Every note, effortlessly in tune', id: 'Setiap nada, tepat pada tempatnya' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Open any vocal clip right in the docked lower editor (Ctrl+M). EvoCorrector detects pitch contours as editable blobs on a musical note grid — drag to snap pitches, tighten drift, and keep original audio intact with full Undo.',
-              id: 'Buka klip vokal langsung di editor bawah (Ctrl+M). EvoCorrector mendeteksi kontur nada sebagai blok not di grid nada — geser untuk merapikan pitch, kendalikan drift, dan audio asli tetap aman dengan Undo penuh.',
+              en: 'Shape pitch, vibrato, drift, and timing with natural warmth right inside your timeline. Keep the emotion of every vocal take while polishing every phrase to release-ready perfection.',
+              id: 'Bentuk pitch, vibrato, drift, dan timing dengan karakter suara yang tetap alami langsung di dalam timeline. Pertahankan emosi setiap take vokal sambil menyempurnakan tiap frasa hingga siap rilis.',
             })}
           </p>
         </div>
@@ -52,22 +52,22 @@ export function mountCorrectorSection(container: HTMLElement): void {
                 <span aria-hidden="true">⇄</span>
               </button>
             </div>
-            <span class="corner-pill left">${bi({ en: 'BEFORE // ORIGINAL', id: 'SEBELUM // ASLI' })}</span>
-            <span class="corner-pill right">${bi({ en: 'AFTER // CORRECTED', id: 'SESUDAH // DIKOREKSI' })}</span>
+            <span class="corner-pill left">${bi({ en: 'NOTE MODE', id: 'MODE NOTE' })}</span>
+            <span class="corner-pill right">${bi({ en: 'AUTO MODE', id: 'MODE AUTO' })}</span>
           </div>
 
           <div class="ba-legend">
             <div class="ba-point">
               <strong>01</strong>
-              <span>${bi({ en: 'Non-destructive detection directly from the audio clip (Ctrl+M).', id: 'Deteksi non-destruktif langsung dari klip audio (Ctrl+M).' })}</span>
+              <span>${bi({ en: 'Instant pitch detection built right into your editing workflow.', id: 'Deteksi kontur vokal instan langsung di alur kerja editing.' })}</span>
             </div>
             <div class="ba-point">
               <strong>02</strong>
-              <span>${bi({ en: 'Drag pitch blobs across semitones with Shift fine-drag precision.', id: 'Seret blok nada antar-semiton dengan presisi Shift fine-drag.' })}</span>
+              <span>${bi({ en: 'Sculpt pitch, formant, sibilance, and drift note by note.', id: 'Atur pitch, formant, sibilansi, dan drift secara halus per nada.' })}</span>
             </div>
             <div class="ba-point">
               <strong>03</strong>
-              <span>${bi({ en: 'Full Undo/Redo and project save persistence.', id: 'Undo/Redo penuh dan tersimpan otomatis di proyek.' })}</span>
+              <span>${bi({ en: 'Automatic tuning tools when you need fast, musical results.', id: 'Mode Auto cepat dan musikal saat kamu mengejar hasil instan.' })}</span>
             </div>
           </div>
         </div>

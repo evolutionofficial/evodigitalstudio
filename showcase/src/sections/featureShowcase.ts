@@ -25,8 +25,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'drag-drop',
     cat: 'arrange',
     title: { en: 'Drag & Drop Workflow', id: 'Alur Kerja Drag & Drop' },
-    summary: { en: 'Drop audio files, folders, instruments, and EvoFX/VST3 plugins straight into tracks or mixer strips.', id: 'Seret file audio, folder, instrumen, dan plugin EvoFX/VST3 langsung ke track atau strip mixer.' },
-    detail: { en: 'Drop multiple audio files or an entire folder onto the timeline to create aligned tracks in one undo step. Drag effects from the Browser onto mixer strips, insert racks, or directly onto clips as Event FX.', id: 'Lepas banyak berkas audio atau satu folder ke timeline untuk membuat track sejajar dalam satu langkah Undo. Seret efek dari Browser ke strip mixer, rak insert, atau langsung ke klip sebagai Event FX.' },
+    summary: { en: 'Move from inspiration to sound in seconds — drag audio, folders, and plugins straight onto any track.', id: 'Ubah ide menjadi suara dalam hitungan detik — seret audio, folder, dan plugin langsung ke track mana pun.' },
+    detail: { en: 'Bring entire multitrack stems onto the timeline in one drop, place instruments where you need them, or drop effects straight onto a single clip as Event FX.', id: 'Bawa seluruh stem multitrack ke timeline sekaligus, susun instrumen tanpa ribet, atau jatuhkan efek tepat ke satu klip sebagai Event FX.' },
     img: '/evostudio-assets/captures/browser-evo-blue.webp',
     callouts: [
       { x: 89, y: 18, label: { en: 'Instruments, Effects, Files & Pool tabs', id: 'Tab Instruments, Effects, Files & Pool' } },
@@ -179,8 +179,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'evocorrector',
     cat: 'vocal',
     title: { en: 'EvoCorrector Pitch Editor', id: 'Editor Pitch EvoCorrector' },
-    summary: { en: 'Integrated vocal pitch correction docked in the lower editor (Ctrl+M).', id: 'Koreksi nada vokal terintegrasi di panel editor bawah (Ctrl+M).' },
-    detail: { en: 'Inspect detected pitch blobs on a musical grid, pull off-key notes smoothly to target pitch with Shift fine-drag, and persist every edit non-destructively with Undo/Redo.', id: 'Lihat kontur pitch sebagai blok nada di grid musikal, tarik nada meleset secara presisi dengan Shift fine-drag, dan simpan tiap perubahan non-destruktif.' },
+    summary: { en: 'Studio-grade vocal pitch editing built straight into your timeline.', id: 'Koreksi nada vokal kelas studio langsung di dalam timeline.' },
+    detail: { en: 'Shape pitch, drift, vibrato, and formant note by note or dial in musical Auto tuning in seconds — keeping every vocal performance natural and expressive.', id: 'Bentuk pitch, drift, vibrato, dan formant nada demi nada atau gunakan mode Auto cepat dalam hitungan detik — menjaga karakter vokal tetap alami dan penuh emosi.' },
     img: '/evostudio-assets/captures/corrector-after.webp',
     fallback: '/evostudio-assets/captures/session-audio-editor.webp',
     callouts: [
@@ -191,8 +191,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'stem-separation',
     cat: 'vocal',
     title: { en: 'AI Stem Separation (7+1 Stems)', id: 'AI Stem Separation (7+1 Stem)' },
-    summary: { en: 'Offline separation into Vocals, Backing Vocals, Bass, Drums, Guitar, Piano, Other, and Instrumental.', id: 'Pemisahan offline menjadi Vocals, Backing Vocals, Bass, Drums, Guitar, Piano, Other, dan Instrumental.' },
-    detail: { en: 'Runs completely offline using bundled Demucs & audio-separator models with GPU acceleration (CPU fallback). Choose separate Multitrack layers or Consolidate into one track.', id: 'Berjalan sepenuhnya offline memakai model Demucs & audio-separator bawaan dengan akselerasi GPU (cadangan CPU). Pilih Multitrack atau Consolidate jadi satu track.' },
+    summary: { en: 'Split any full mix offline into Vocals, Backing Vocals, Bass, Drums, Guitar, Piano, Other, and Instrumental.', id: 'Pisahkan lagu utuh secara offline menjadi Vocals, Backing Vocals, Bass, Drums, Guitar, Piano, Other, dan Instrumental.' },
+    detail: { en: 'Turn any finished song into isolated stems for live backing tracks, remixes, or focused rehearsals — GPU-accelerated offline with Multitrack or single-track Consolidate options.', id: 'Ubah lagu jadi menjadi lajur stem terpisah untuk backing track panggung, remix, maupun latihan band — cepat dan offline dengan akselerasi GPU, lengkap dengan mode Multitrack atau Consolidate.' },
     img: '/evostudio-assets/captures/dialog-separate-stems.webp',
     callouts: [
       { x: 50, y: 38, label: { en: '7 Stems + Instrumental picker', id: 'Pemilih 7 Stem + Instrumental' } },
@@ -252,8 +252,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'sfx-pad',
     cat: 'live',
     title: { en: 'Tempo-Synced SFX Pad', id: 'SFX Pad Selaras Tempo' },
-    summary: { en: '4 banks × 8 pads right inside Show Page & Performance View for instant stage drops, risers, and loops.', id: '4 bank × 8 pad langsung di Show Page & Performance View untuk drop, riser, dan loop panggung.' },
-    detail: { en: 'Load your own stage hits (like Ambient, Clap, Crowd, Drop, Impact, Riser, Shaker, Vocal Chop) and trigger them on the beat with dedicated per-pad insert racks and live BPM syncing.', id: 'Muat sampel panggungmu sendiri (Ambient, Clap, Crowd, Drop, Impact, Riser, Shaker, Vocal Chop) dan picu tepat di ketukan dengan rak insert per pad serta sinkronisasi BPM.' },
+    summary: { en: '4 banks × 8 pads inside Show Page & Performance View for instant drops, risers, and crowd hits.', id: '4 bank × 8 pad di Show Page & Performance View untuk drop, riser, dan efek panggung instan.' },
+    detail: { en: 'Keep your signature stage cues locked to the beat across every song, complete with dedicated per-pad FX slots and live BPM sync.', id: 'Jaga seluruh efek panggung andalanmu selalu tepat di ketukan di setiap lagu, lengkap dengan slot efek per pad dan sinkronisasi BPM otomatis.' },
     img: '/evostudio-assets/captures/performance-evo-blue.webp',
     callouts: [
       { x: 50, y: 76, label: { en: '4-Bank SFX Pad (Banks A–D)', id: 'SFX Pad 4 Bank (Bank A–D)' } },
@@ -265,8 +265,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'mixer-routing-card',
     cat: 'mixer',
     title: { en: 'Advanced Mixer Routing', id: 'Routing Mixer Lanjutan' },
-    summary: { en: 'Visual patch cables, Bus/FX/Aux/VCA channels, pre/post sends, dual pan, and sidechain rings.', id: 'Kabel patch visual, channel Bus/FX/Aux/VCA, send pre/post, dual pan, dan cincin sidechain.' },
-    detail: { en: 'Click any strip (or Ctrl+click multiple) to illuminate live routing cables connecting track outputs, buses, FX sends, and sidechains — with zero-loop protection and smooth ducked live rewiring.', id: 'Klik strip (atau Ctrl+klik beberapa) untuk melihat kabel routing aktif yang menghubungkan output track, bus, FX send, dan sidechain dengan proteksi anti-loop.' },
+    summary: { en: 'Visual patch cables, Bus/FX/Aux/VCA routing, pre/post sends, dual pan, and clear sidechain paths.', id: 'Kabel patch visual, routing Bus/FX/Aux/VCA, send pre/post, dual pan, dan jalur sidechain yang jernih.' },
+    detail: { en: 'Instantly see how every track feeds buses, parallel FX chains, and dynamic sidechains — keeping even massive mixes organized and effortless to adjust.', id: 'Lihat seketika bagaimana setiap track mengalir ke bus, rantai FX paralel, dan sidechain dinamis — membuat mix besar tetap rapi dan mudah dikendalikan.' },
     img: '/evostudio-assets/captures/mixer-routing-bass.webp',
     fallback: '/evostudio-assets/captures/mixer-sends-evo-blue.webp',
     callouts: [
@@ -277,8 +277,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'evofx-card',
     cat: 'mixer',
     title: { en: '22 EvoFX Built-in Plugins', id: '22 Plugin Bawaan EvoFX' },
-    summary: { en: 'Complete native mixing & mastering suite covering EQ, 8 compressors/dynamics, saturation, delay, reverb & imaging.', id: 'Suite mixing & mastering native lengkap: EQ, 8 kompresor/dinamika, saturasi, delay, reverb & imaging.' },
-    detail: { en: 'Every EvoFX processor runs natively in Evo Studio’s low-latency audio graph with custom metallic hardware UI, preset bank, A/B comparison, and right-click Automation / MIDI Learn.', id: 'Setiap prosesor EvoFX berjalan native di graph audio latensi rendah dengan antarmuka logam kustom, bank preset, perbandingan A/B, serta klik kanan Automation / MIDI Learn.' },
+    summary: { en: 'A complete mixing & mastering suite covering EQ, 8 compressors/dynamics, saturation, delay, reverb, and imaging.', id: 'Suite mixing & mastering lengkap: EQ, 8 kompresor/dinamika, saturasi, delay, reverb, dan imaging.' },
+    detail: { en: 'Sculpt polished, release-ready mixes out of the box with cohesive low-latency processors, preset banks, A/B comparison, and instant automation control.', id: 'Hasilkan mix siap rilis langsung dari dalam Evo Studio dengan prosesor latensi rendah, bank preset, perbandingan A/B, dan kontrol otomasi instan.' },
     img: '/evostudio-assets/captures/evofx-eq.webp',
     callouts: [
       { x: 50, y: 40, label: { en: 'Real-time curve & analyzer display', id: 'Kurva & analyzer real-time' } },
@@ -300,8 +300,8 @@ export const FEATURES: FeatureItem[] = [
     id: 'multi-export',
     cat: 'mixer',
     title: { en: 'Multi Export (Mixdown & Stems)', id: 'Multi Export (Mixdown & Stem)' },
-    summary: { en: 'Simultaneous WAV, M4A, and MP3 export with loudness target, marker/loop ranges, and tail control.', id: 'Ekspor WAV, M4A, dan MP3 sekaligus dengan target loudness, rentang marker/loop, dan kontrol tail.' },
-    detail: { en: 'Render offline using the exact same audio graph, routing, automation, and stretch engines as real-time playback — with TPDF dither for 16-bit, 24-bit, or 32-bit float masters.', id: 'Render offline memakai graph audio, routing, otomasi, dan mesin stretch yang sama persis dengan pemutaran langsung — dengan dither TPDF untuk 16-bit, 24-bit, atau 32-bit float.' },
+    summary: { en: 'Deliver WAV, M4A, and MP3 simultaneously with loudness targeting, loop ranges, and clean reverb tails.', id: 'Ekspor WAV, M4A, dan MP3 sekaligus lengkap dengan target loudness, rentang loop, dan ekor reverb yang utuh.' },
+    detail: { en: 'Render streaming-ready masters and complete stem packages in a single pass, matching your live mix with precision dithering and consistent headroom.', id: 'Render master siap rilis dan paket stem lengkap hanya dalam sekali klik, selaras persis dengan mix langsung lengkap dengan presisi dither dan headroom konsisten.' },
     img: '/evostudio-assets/captures/dialog-export-mixdown.webp',
     callouts: [
       { x: 24, y: 42, label: { en: 'Simultaneous WAV / M4A / MP3', id: 'WAV / M4A / MP3 sekaligus' } },
@@ -325,14 +325,14 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     <section id="features" class="section-block features-section" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Complete Feature Architecture', id: 'Arsitektur Fitur Lengkap' })}</span>
+          <span class="eyebrow">${bi({ en: 'Complete Studio Architecture', id: 'Arsitektur Studio Lengkap' })}</span>
           <h2 id="features-title" class="section-title">
-            ${bi({ en: 'Every Module.', id: 'Setiap Modul.' })} <strong>${bi({ en: 'Real Captures.', id: 'Tangkapan Asli.' })}</strong>
+            ${bi({ en: 'Every Tool.', id: 'Semua Alat.' })} <strong>${bi({ en: 'One Unified Studio.', id: 'Satu Studio Utuh.' })}</strong>
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Click any floating module card to expand its full explanation, unaltered running-app capture, and interactive callout pins pointing at the real UI controls.',
-              id: 'Klik kartu modul mana saja untuk membuka penjelasan lengkap, tangkapan asli aplikasi yang berjalan, dan pin callout interaktif ke kontrol UI sesungguhnya.',
+              en: 'From arranging ideas and sculpting vocals to commanding live stages, every module is built to work together effortlessly. Click any card to explore it in detail.',
+              id: 'Dari merangkai ide dan menyempurnakan vokal hingga mengendalikan panggung live, setiap modul dirancang saling terhubung tanpa hambatan. Klik kartu mana saja untuk melihat lebih dekat.',
             })}
           </p>
         </div>
@@ -441,7 +441,7 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     if (dImg) {
       dImg.onerror = f.fallback ? () => { dImg.src = f.fallback!; } : null;
       dImg.src = f.img;
-      dImg.alt = `${f.title.en} real capture`;
+      dImg.alt = `${f.title.en} in Evo Studio`;
     }
     if (dTitle) dTitle.innerHTML = bi(f.title);
     if (dCat) dCat.textContent = `MODULE // ${f.cat.toUpperCase()}`;
