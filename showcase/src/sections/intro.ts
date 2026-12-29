@@ -36,22 +36,55 @@ export function mountIntro(container: HTMLElement): void {
           </a>
         </div>
         <div class="cta-platforms is-intro">
-          <a href="/dl/windows" class="platform-card is-live" data-magnetic data-magnetic-strength="8" aria-label="Download Evo Studio for Windows">
-            <span class="platform-os">
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.4v8.4H3V3zm9.6 0H21v8.4h-8.4V3zM3 12.6h8.4V21H3v-8.4zm9.6 0H21V21h-8.4v-8.4z"/></svg>
-              <span>Windows</span>
-            </span>
-            <span class="platform-meta">${bi({ en: 'Windows 10/11 (64-bit)', id: 'Windows 10/11 (64-bit)' })}</span>
-            <span class="platform-status is-ready">${bi({ en: 'Download →', id: 'Unduh →' })}</span>
-          </a>
-          <a href="/dl/mac" class="platform-card is-live" data-magnetic data-magnetic-strength="8" aria-label="Download Evo Studio for macOS">
-            <span class="platform-os">
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-              <span>macOS</span>
-            </span>
-            <span class="platform-meta">${bi({ en: 'Apple Silicon (M-series)', id: 'Apple Silicon (seri M)' })}</span>
-            <span class="platform-status is-ready">${bi({ en: 'Download →', id: 'Unduh →' })}</span>
-          </a>
+          <div class="dl-holo-wrap is-win">
+            <a href="/dl/windows" class="platform-card is-live" data-dl-os="windows" data-magnetic data-magnetic-strength="8" aria-label="Download Evo Studio for Windows">
+              <span class="platform-os">
+                <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.4v8.4H3V3zm9.6 0H21v8.4h-8.4V3zM3 12.6h8.4V21H3v-8.4zm9.6 0H21V21h-8.4v-8.4z"/></svg>
+                <span>Windows</span>
+              </span>
+              <span class="platform-meta">${bi({ en: 'Windows 10/11 (64-bit)', id: 'Windows 10/11 (64-bit)' })}</span>
+              <span class="platform-status is-ready">${bi({ en: 'Download →', id: 'Unduh →' })}</span>
+            </a>
+            <div class="dl-hologram is-left" aria-hidden="true">
+              <div class="holo-head">
+                <span class="holo-dot"></span>
+                <span>MIN. REQUIREMENTS // WINDOWS</span>
+              </div>
+              <dl class="holo-grid">
+                <dt>OS</dt><dd>Windows 10 (version 1809) or Windows 11, 64-bit</dd>
+                <dt>CPU</dt><dd>Intel Core Gen 4 or AMD Ryzen, with AVX2</dd>
+                <dt>RAM</dt><dd>8 GB</dd>
+                <dt>SSD</dt><dd>20 GB free space</dd>
+                <dt>GPU</dt><dd>NVIDIA GeForce GTX 10 series</dd>
+                <dt>VRAM</dt><dd>4 GB</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="dl-holo-wrap is-mac">
+            <a href="/dl/mac" class="platform-card is-live" data-dl-os="mac" data-magnetic data-magnetic-strength="8" aria-label="Download Evo Studio for macOS">
+              <span class="platform-os">
+                <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                <span>macOS</span>
+              </span>
+              <span class="platform-meta">${bi({ en: 'Apple Silicon (M-series)', id: 'Apple Silicon (seri M)' })}</span>
+              <span class="platform-status is-ready">${bi({ en: 'Download →', id: 'Unduh →' })}</span>
+            </a>
+            <div class="dl-hologram is-right" aria-hidden="true">
+              <div class="holo-head">
+                <span class="holo-dot"></span>
+                <span>MIN. REQUIREMENTS // macOS</span>
+              </div>
+              <dl class="holo-grid">
+                <dt>OS</dt><dd>macOS 11 Big Sur<br>(macOS 26 for stem separation)</dd>
+                <dt>CPU</dt><dd>Apple Silicon, M1 (Intel Macs are not supported)</dd>
+                <dt>RAM</dt><dd>8 GB</dd>
+                <dt>SSD</dt><dd>15 GB free space</dd>
+                <dt>GPU</dt><dd>Built into the Apple chip</dd>
+                <dt>VRAM</dt><dd>Shared with RAM</dd>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
       <div class="intro-scroll-hint" aria-hidden="true">
