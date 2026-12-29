@@ -2,13 +2,13 @@ import { bi } from '../lib/i18n';
 
 export function mountCtaSection(container: HTMLElement): void {
   container.innerHTML = `
-    <section id="cta" class="section-block cta-section" aria-labelledby="cta-title">
+    <section id="download" class="section-block cta-section" aria-labelledby="cta-title">
       <div class="cta-glow" aria-hidden="true"></div>
       <div class="container cta-inner reveal">
         <div class="cta-logo-wrap" data-evo-logo>
           <img src="/evostudio-assets/brand/app-icon.png" alt="Evo Studio logo" width="84" height="84" loading="lazy" />
         </div>
-        <span class="eyebrow">${bi({ en: 'Get Evo Studio', id: 'Dapatkan Evo Studio' })}</span>
+        <span class="eyebrow">${bi({ en: 'Download Evo Studio', id: 'Unduh Evo Studio' })}</span>
         <h2 id="cta-title" class="section-title">
           ${bi({
             en: 'Ready to create in Evo Studio?',
@@ -34,15 +34,6 @@ export function mountCtaSection(container: HTMLElement): void {
             <span class="platform-status is-ready">${bi({ en: 'Download →', id: 'Unduh →' })}</span>
           </a>
         </div>
-
-        <div class="cta-download-row">
-          <a href="/dl/windows" class="btn-primary cta-magnetic" data-magnetic data-magnetic-strength="12">
-            ${bi({ en: 'Download for Windows', id: 'Unduh untuk Windows' })}
-          </a>
-          <a href="/dl/mac" class="btn-ghost cta-magnetic" data-magnetic data-magnetic-strength="12">
-            ${bi({ en: 'Download for macOS', id: 'Unduh untuk macOS' })}
-          </a>
-        </div>
       </div>
 
       <footer class="site-footer container">
@@ -54,9 +45,10 @@ export function mountCtaSection(container: HTMLElement): void {
         </div>
         <div class="footer-links">
           <a href="/">${bi({ en: 'All Evo Apps', id: 'Semua Aplikasi Evo' })}</a>
-          <a href="#features">${bi({ en: 'Features', id: 'Fitur' })}</a>
-          <a href="#plugins">${bi({ en: 'EvoFX Suite', id: 'Suite EvoFX' })}</a>
-          <a href="#intro">${bi({ en: 'Back to top', id: 'Kembali ke atas' })}</a>
+          <a href="#editing">${bi({ en: 'Editing', id: 'Editing' })}</a>
+          <a href="#live-performance">${bi({ en: 'Live Performance', id: 'Live Performance' })}</a>
+          <a href="#plugins">${bi({ en: 'Plugins', id: 'Plugins' })}</a>
+          <a href="#about">${bi({ en: 'Back to top', id: 'Kembali ke atas' })}</a>
         </div>
       </footer>
     </section>

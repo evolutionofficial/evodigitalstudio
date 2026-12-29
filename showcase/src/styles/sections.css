@@ -6,7 +6,7 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  background: #000;
+  background: transparent;
   overflow: hidden;
   padding: calc(var(--nav-h) + 28px) 20px 64px;
 }
@@ -125,7 +125,7 @@
 --------------------------------------------------------------- */
 .hero3d-section {
   position: relative;
-  background: #02050c;
+  background: rgba(2, 5, 12, 0.58);
   border-top: 1px solid var(--line);
 }
 .hero3d-section.is-3d {
@@ -610,6 +610,320 @@
   border-color: var(--accent-hi);
   color: #fff;
   box-shadow: 0 6px 20px rgba(45, 123, 255, 0.35);
+}
+
+/* Animated Interactive Feature Spotlight Stage + Horizontal Card Deck */
+.feat-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.9fr);
+  gap: clamp(18px, 2.8vw, 34px);
+  align-items: center;
+  padding: clamp(16px, 2.2vw, 26px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, rgba(16, 26, 44, 0.88), rgba(8, 12, 22, 0.92));
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.55), 0 0 42px rgba(45, 123, 255, 0.12);
+  margin-bottom: 24px;
+}
+.feat-spotlight.is-switching .feat-spot-visual img,
+.feat-spotlight.is-switching .feat-spot-copy {
+  animation: spotEnter 0.42s var(--ease-out) both;
+}
+@keyframes spotEnter {
+  from { opacity: 0.25; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.feat-spot-visual {
+  position: relative;
+  aspect-ratio: 1904 / 1041;
+  cursor: pointer;
+}
+.feat-spot-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.feat-spot-expand {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(5, 8, 15, 0.86);
+  border: 1px solid rgba(106, 174, 255, 0.45);
+  color: #fff;
+  transition: background 0.18s, border-color 0.18s;
+}
+.feat-spot-expand:hover { background: var(--accent); border-color: var(--accent-cyan); }
+.feat-spot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.feat-spot-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.feat-spot-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.feat-spot-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.feat-spot-copy p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.feat-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Horizontal Carousel Rail */
+.feat-rail-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.feat-rail {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 8px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(63, 200, 255, 0.35) transparent;
+}
+.rail-card {
+  flex: 0 0 264px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(13, 20, 33, 0.88);
+  border: 1px solid var(--line);
+  transition: transform 0.25s var(--ease-out), border-color 0.22s, box-shadow 0.25s;
+}
+.rail-card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: rgba(106, 174, 255, 0.55);
+}
+.rail-card.is-active {
+  border-color: var(--accent-cyan);
+  background: linear-gradient(180deg, rgba(22, 42, 74, 0.94), rgba(10, 17, 30, 0.96));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(63, 200, 255, 0.26);
+  transform: translateY(-4px);
+}
+.rail-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #000;
+  overflow: hidden;
+}
+.rail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.rail-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rail-body strong { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.rail-body span {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rail-arrow {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(12, 18, 30, 0.92);
+  border: 1px solid var(--line-strong);
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  transition: background 0.16s, border-color 0.16s;
+}
+.rail-arrow:hover { background: var(--accent); border-color: var(--accent-cyan); }
+
+/* Dedicated LRCLIB Lyrics & Stage Visualizer View */
+.lyrics-deck {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(170deg, rgba(14, 22, 38, 0.9), rgba(6, 10, 18, 0.95));
+  border: 1px solid var(--line-strong);
+  padding: clamp(16px, 2.6vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.6), 0 0 48px rgba(45, 123, 255, 0.14);
+}
+.lyrics-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.lyrics-track-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.lyrics-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+.lyrics-meta-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.lyrics-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lyrics-mode-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  transition: all 0.18s;
+}
+.lyrics-mode-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent-cyan);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(63, 200, 255, 0.35);
+}
+.lyrics-stage {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lyrics-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lyric-cue {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 22, 36, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 3px solid color-mix(in srgb, var(--lc) 45%, transparent);
+  transition: all 0.25s var(--ease-out);
+}
+.lyric-cue:hover { background: rgba(25, 38, 62, 0.72); border-color: rgba(106, 174, 255, 0.35); }
+.lyric-cue.is-past { opacity: 0.55; }
+.lyric-cue.is-now {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--lc) 22%, rgba(16, 26, 44, 0.9)), rgba(10, 16, 28, 0.9));
+  border-color: color-mix(in srgb, var(--lc) 65%, transparent);
+  border-left-color: var(--lc);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px color-mix(in srgb, var(--lc) 25%, transparent);
+  transform: translateX(6px);
+}
+.lyric-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--lc);
+  padding-top: 3px;
+}
+.lyric-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lyric-line.is-dir {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.lyric-line.is-vox {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 500;
+  color: #f4f8ff;
+}
+.lyrics-viz-canvas {
+  width: 100%;
+  height: 340px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at center, rgba(18, 42, 84, 0.35), #04070f 75%);
+  border: 1px solid var(--line);
+}
+.lyrics-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.lyrics-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(63, 200, 255, 0.45);
+  color: var(--accent-cyan);
+}
+
+@media (max-width: 960px) {
+  .feat-spotlight { grid-template-columns: 1fr; }
+  .rail-arrow { display: none; }
+  .lyric-cue { grid-template-columns: 1fr; gap: 6px; }
 }
 
 .feature-grid {
