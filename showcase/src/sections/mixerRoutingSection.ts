@@ -55,58 +55,65 @@ export function mountMixerRoutingSection(container: HTMLElement): void {
   container.innerHTML = `
     <section id="mixer-routing" class="section-block routing-section" aria-labelledby="routing-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Visual Console Routing', id: 'Routing Konsol Visual' })}</span>
-          <h2 id="routing-title" class="section-title">
-            <strong>Visual Routing</strong> — ${bi({ en: 'Every signal path at a glance', id: 'Setiap jalur sinyal dalam satu pandangan' })}
-          </h2>
-          <p class="section-lead">
-            ${bi({
-              en: 'Follow complex buses, parallel FX sends, and sidechain connections effortlessly. Click any routing state below to see how Evo Studio keeps even the densest mixes crystal clear.',
-              id: 'Pantau bus kompleks, send FX paralel, hingga koneksi sidechain dengan mudah. Klik mode di bawah untuk melihat bagaimana Evo Studio membuat mix paling padat tetap jernih dan terkendali.',
-            })}
-          </p>
-        </div>
+        <div class="split-layout split-left">
+          <div class="split-copy" data-slide="left">
+            <div class="section-head">
+              <span class="eyebrow">${bi({ en: 'Visual Console Routing', id: 'Routing Konsol Visual' })}</span>
+              <h2 id="routing-title" class="section-title">
+                <strong>Visual Routing</strong> — ${bi({ en: 'Every signal path at a glance', id: 'Setiap jalur sinyal dalam satu pandangan' })}
+              </h2>
+              <p class="section-lead">
+                ${bi({
+                  en: 'Follow complex buses, parallel FX sends, and sidechain connections effortlessly. Click any routing state below to see how Evo Studio keeps even the densest mixes crystal clear.',
+                  id: 'Pantau bus kompleks, send FX paralel, hingga koneksi sidechain dengan mudah. Klik mode di bawah untuk melihat bagaimana Evo Studio membuat mix paling padat tetap jernih dan terkendali.',
+                })}
+              </p>
+            </div>
 
-        <div class="routing-toolbar reveal" role="tablist" aria-label="Mixer routing selection states">
-          ${ROUTING_STATES.map(
-            (st, i) => `
-            <button
-              type="button"
-              role="tab"
-              class="routing-btn ${i === 1 ? 'is-active' : ''}"
-              aria-selected="${i === 1}"
-              data-route-idx="${i}"
-            >
-              <span class="r-dot" aria-hidden="true"></span>
-              ${bi(st.label)}
-            </button>
-          `,
-          ).join('')}
-        </div>
+            <div class="routing-toolbar is-vertical" role="tablist" aria-label="Mixer routing selection states">
+              ${ROUTING_STATES.map(
+                (st, i) => `
+                <button
+                  type="button"
+                  role="tab"
+                  class="routing-btn ${i === 1 ? 'is-active' : ''}"
+                  aria-selected="${i === 1}"
+                  data-route-idx="${i}"
+                >
+                  <span class="r-dot" aria-hidden="true"></span>
+                  <span>${bi(st.label)}</span>
+                </button>
+              `,
+              ).join('')}
+            </div>
 
-        <div class="routing-stage capture-frame reveal">
-          ${ROUTING_STATES.map(
-            (st, i) => `
-            <img
-              src="${st.img}"
-              alt="Evo Studio mixer routing capture — ${st.label.en}"
-              class="routing-img ${i === 1 ? 'is-active' : ''}"
-              data-route-img="${i}"
-              loading="lazy"
-              decoding="async"
-              onerror="this.dataset.fallback='1'; this.src='/evostudio-assets/captures/mixer-cables-base.webp';"
-            />
-          `,
-          ).join('')}
-          <div class="routing-badges" id="routing-badges"></div>
-        </div>
-        <p class="stage-caption" id="routing-desc">${bi(ROUTING_STATES[1].desc)}</p>
+            <p class="stage-caption split-caption" id="routing-desc">${bi(ROUTING_STATES[1].desc)}</p>
 
-        <div class="routing-note reveal">
-          <span class="legend-chip pre"><i></i>${bi({ en: 'Yellow: Pre-fader send', id: 'Kuning: Send pre-fader' })}</span>
-          <span class="legend-chip post"><i></i>${bi({ en: 'Blue: Post-fader / Output cable', id: 'Biru: Kabel post-fader / Output' })}</span>
-          <span class="legend-chip sc"><i></i>${bi({ en: 'Green ring: Sidechain input', id: 'Cincin hijau: Input sidechain' })}</span>
+            <div class="routing-note">
+              <span class="legend-chip pre"><i></i>${bi({ en: 'Yellow: Pre-fader send', id: 'Kuning: Send pre-fader' })}</span>
+              <span class="legend-chip post"><i></i>${bi({ en: 'Blue: Post-fader / Output cable', id: 'Biru: Kabel post-fader / Output' })}</span>
+              <span class="legend-chip sc"><i></i>${bi({ en: 'Green ring: Sidechain input', id: 'Cincin hijau: Input sidechain' })}</span>
+            </div>
+          </div>
+
+          <div class="split-visual" data-slide="right">
+            <div class="routing-stage capture-frame tilt-3d">
+              ${ROUTING_STATES.map(
+                (st, i) => `
+                <img
+                  src="${st.img}"
+                  alt="Evo Studio mixer routing capture — ${st.label.en}"
+                  class="routing-img ${i === 1 ? 'is-active' : ''}"
+                  data-route-img="${i}"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.dataset.fallback='1'; this.src='/evostudio-assets/captures/mixer-cables-base.webp';"
+                />
+              `,
+              ).join('')}
+              <div class="routing-badges" id="routing-badges"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -321,43 +321,47 @@ const FILTER_CATS: { id: FeatureCat; label: { en: string; id: string } }[] = [
 ];
 
 export function mountFeatureShowcase(container: HTMLElement): void {
+  const catCount = (id: FeatureCat) =>
+    id === 'all' ? FEATURES.length : FEATURES.filter((f) => f.cat === id).length;
+
   container.innerHTML = `
     <section id="features" class="section-block features-section" aria-labelledby="features-title">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head is-centered" data-slide="center">
           <span class="eyebrow">${bi({ en: 'Complete Studio Architecture', id: 'Arsitektur Studio Lengkap' })}</span>
           <h2 id="features-title" class="section-title">
             ${bi({ en: 'Every Tool.', id: 'Semua Alat.' })} <strong>${bi({ en: 'One Unified Studio.', id: 'Satu Studio Utuh.' })}</strong>
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'From arranging ideas and sculpting vocals to commanding live stages, every module moves together seamlessly. Explore the interactive deck below.',
-              id: 'Dari merangkai ide dan menyempurnakan vokal hingga mengendalikan panggung live, setiap modul bergerak selaras tanpa hambatan. Jelajahi dek interaktif di bawah ini.',
+              en: 'Slide left or right through the 3D studio deck — from arranging ideas and sculpting vocals to commanding live stages, every module moves together seamlessly.',
+              id: 'Geser kiri atau kanan dek 3D di bawah ini — dari merangkai ide dan menyempurnakan vokal hingga mengendalikan panggung live, setiap modul bergerak selaras.',
             })}
           </p>
         </div>
 
-        <div class="feature-filters reveal" role="tablist" aria-label="Filter features by category">
+        <div class="feature-filters is-centered" role="tablist" aria-label="Filter features by category">
           ${FILTER_CATS.map(
             (c, i) => `
             <button type="button" role="tab" class="filter-pill ${i === 0 ? 'is-active' : ''}" aria-selected="${i === 0}" data-feat-cat="${c.id}">
-              ${bi(c.label)}
+              ${bi(c.label)} <span class="pill-count">(${catCount(c.id)})</span>
             </button>
           `,
           ).join('')}
         </div>
 
-        <!-- Animated Interactive Spotlight Stage -->
-        <div class="feat-spotlight reveal" id="feat-spotlight">
-          <div class="feat-spot-visual capture-frame" id="feat-spot-visual">
-            <img id="feat-spot-img" src="${FEATURES[0].img}" alt="${escapeHtml(FEATURES[0].title.en)}" />
-            <div class="callout-layer" id="feat-spot-pins"></div>
-            <button type="button" class="feat-spot-expand" id="feat-spot-expand" aria-label="Expand fullscreen">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              <span>${bi({ en: 'Fullscreen', id: 'Layar Penuh' })}</span>
-            </button>
+        <!-- True 3D Perspective Coverflow Stage -->
+        <div class="cf-stage-wrap" data-slide="center">
+          <button type="button" class="cf-nav prev" id="cf-prev" aria-label="Previous module">‹</button>
+          <div class="cf-viewport" id="cf-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Evo Studio modules 3D coverflow">
+            <div class="cf-track" id="cf-track"></div>
           </div>
-          <div class="feat-spot-copy">
+          <button type="button" class="cf-nav next" id="cf-next" aria-label="Next module">›</button>
+        </div>
+
+        <!-- Active Module Info Bar underneath Coverflow -->
+        <div class="cf-info-bar feat-spotlight" id="feat-spotlight" data-slide="center">
+          <div class="cf-info-main">
             <div class="feat-spot-meta">
               <span class="eyebrow" id="feat-spot-cat">ARRANGE</span>
               <span class="feat-spot-count" id="feat-spot-count">01 / ${String(FEATURES.length).padStart(2, '0')}</span>
@@ -365,48 +369,16 @@ export function mountFeatureShowcase(container: HTMLElement): void {
             <h3 id="feat-spot-title">${bi(FEATURES[0].title)}</h3>
             <p id="feat-spot-desc">${bi(FEATURES[0].detail)}</p>
             <ul class="feat-callout-legend" id="feat-spot-legend"></ul>
-            <div class="feat-spot-actions">
-              <button type="button" class="btn-ghost" id="feat-spot-prev">← ${bi({ en: 'Prev', id: 'Sebelumnya' })}</button>
-              <button type="button" class="btn-ghost" id="feat-spot-pins-btn" aria-pressed="false">${bi({ en: 'Callouts', id: 'Pin Info' })}</button>
-              <button type="button" class="btn-primary" id="feat-spot-next">${bi({ en: 'Next Module', id: 'Modul Berikutnya' })} →</button>
-            </div>
+          </div>
+          <div class="cf-info-actions">
+            <button type="button" class="btn-ghost" id="feat-spot-pins-btn" aria-pressed="false">${bi({ en: 'Callouts', id: 'Pin Info' })}</button>
+            <button type="button" class="btn-primary" id="feat-spot-expand">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              <span>${bi({ en: 'Fullscreen', id: 'Layar Penuh' })}</span>
+            </button>
           </div>
         </div>
-
-        <!-- Horizontal Animated Carousel Rail -->
-        <div class="feat-rail-wrap reveal">
-          <button type="button" class="rail-arrow left" id="rail-prev" aria-label="Scroll modules left">‹</button>
-          <div class="feat-rail" id="feature-rail" role="listbox" aria-label="Studio modules">
-            ${FEATURES.map(
-              (f, i) => `
-              <button
-                type="button"
-                role="option"
-                class="rail-card ${i === 0 ? 'is-active' : ''}"
-                aria-selected="${i === 0}"
-                data-feat-idx="${i}"
-                data-cat="${f.cat}"
-              >
-                <div class="rail-thumb">
-                  <img
-                    src="${f.img}"
-                    alt="${escapeHtml(f.title.en)}"
-                    loading="lazy"
-                    decoding="async"
-                    ${f.fallback ? `onerror="this.src='${f.fallback}'"` : ''}
-                  />
-                  <span class="module-cat">${f.cat.toUpperCase()}</span>
-                </div>
-                <div class="rail-body">
-                  <strong>${bi(f.title)}</strong>
-                  <span>${bi(f.summary)}</span>
-                </div>
-              </button>
-            `,
-            ).join('')}
-          </div>
-          <button type="button" class="rail-arrow right" id="rail-next" aria-label="Scroll modules right">›</button>
-        </div>
+        <p class="cf-hint">${bi({ en: 'Drag or swipe left/right · Click side panels · Use arrow keys', id: 'Seret atau geser kiri/kanan · Klik panel samping · Gunakan tombol panah' })}</p>
       </div>
 
       <!-- Accessible Fullscreen Lightbox Modal -->
@@ -418,8 +390,8 @@ export function mountFeatureShowcase(container: HTMLElement): void {
               <h3 id="feat-dlg-title"></h3>
             </div>
             <div class="dialog-head-actions">
-              <button type="button" class="btn-ghost" id="feat-toggle-pins" aria-pressed="true">
-                ${bi({ en: 'Callouts: ON', id: 'Callout: ON' })}
+              <button type="button" class="btn-ghost" id="feat-toggle-pins" aria-pressed="false">
+                ${bi({ en: 'Callouts: OFF', id: 'Callout: OFF' })}
               </button>
               <button type="button" class="dialog-close" id="feat-dlg-close" aria-label="Close">✕</button>
             </div>
@@ -443,13 +415,10 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     </section>
   `;
 
-  const rail = container.querySelector<HTMLElement>('#feature-rail');
-  const railCards = Array.from(container.querySelectorAll<HTMLButtonElement>('.rail-card'));
+  const cfTrack = container.querySelector<HTMLElement>('#cf-track');
+  const cfViewport = container.querySelector<HTMLElement>('#cf-viewport');
   const filters = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-feat-cat]'));
 
-  const spotlight = container.querySelector<HTMLElement>('#feat-spotlight');
-  const sImg = container.querySelector<HTMLImageElement>('#feat-spot-img');
-  const sPins = container.querySelector<HTMLElement>('#feat-spot-pins');
   const sCat = container.querySelector<HTMLElement>('#feat-spot-cat');
   const sCount = container.querySelector<HTMLElement>('#feat-spot-count');
   const sTitle = container.querySelector<HTMLElement>('#feat-spot-title');
@@ -465,18 +434,20 @@ export function mountFeatureShowcase(container: HTMLElement): void {
   const dLegend = container.querySelector<HTMLElement>('#feat-dlg-legend');
   const dCounter = container.querySelector<HTMLElement>('#feat-counter');
   const togglePinsBtn = container.querySelector<HTMLButtonElement>('#feat-toggle-pins');
+  const spotPinsBtn = container.querySelector<HTMLButtonElement>('#feat-spot-pins-btn');
 
   let activeCat: FeatureCat = 'all';
-  let visibleIndices: number[] = FEATURES.map((_, i) => i);
-  let activePos = 0; // index inside visibleIndices
-  let pinsOn = false; // clean museum-grade view by default; user can toggle anytime
+  let visibleList: FeatureItem[] = FEATURES.slice();
+  let activePos = 0;
+  let pinsOn = false;
+  let cardEls: HTMLElement[] = [];
 
   const renderPins = (el: HTMLElement | null, callouts: Callout[]) => {
     if (!el) return;
     el.innerHTML = callouts
       .map(
         (c, i) => `
-        <div class="co-pin" style="left:${c.x}%; top:${c.y}%; animation-delay:${i * 110}ms">
+        <div class="co-pin" style="left:${c.x}%; top:${c.y}%; animation-delay:${i * 100}ms">
           <span class="co-num">${i + 1}</span>
           <span class="co-tag">${bi(c.label)}</span>
         </div>
@@ -486,47 +457,122 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     el.hidden = !pinsOn;
   };
 
-  const showSpotlight = (pos: number, scrollRail = true) => {
-    if (!visibleIndices.length) return;
-    activePos = (pos + visibleIndices.length) % visibleIndices.length;
-    const featIdx = visibleIndices[activePos];
-    const f = FEATURES[featIdx];
+  const applyPositions = (dragDeltaPx = 0) => {
+    const n = cardEls.length;
+    if (!n) return;
+    const vw = cfViewport?.clientWidth || 1000;
+    const stepX = vw < 680 ? 52 : 56; // % of card width
+    cardEls.forEach((el, i) => {
+      let off = i - activePos;
+      if (n > 2) {
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+      }
+      const abs = Math.abs(off);
+      const isCenter = off === 0;
+      const pinsLayer = el.querySelector<HTMLElement>('.callout-layer');
+      if (pinsLayer) pinsLayer.hidden = !(isCenter && pinsOn);
 
-    if (spotlight) {
-      spotlight.classList.remove('is-switching');
-      void spotlight.offsetWidth;
-      spotlight.classList.add('is-switching');
-    }
+      if (abs > 2) {
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+        el.style.zIndex = '0';
+        el.style.transform = `translate3d(${off > 0 ? 110 : -110}%, -50%, -320px) rotateY(${off > 0 ? -42 : 42}deg) scale(0.58)`;
+        el.classList.remove('is-active');
+        return;
+      }
+      const dragShift = dragDeltaPx * 0.22;
+      const tx = off * stepX + dragShift * 0.14;
+      const tz = isCenter ? 0 : abs === 1 ? -130 : -250;
+      const ry = Math.max(-42, Math.min(42, -off * 25 + dragDeltaPx * 0.04));
+      const sc = isCenter ? 1 : abs === 1 ? 0.82 : 0.66;
+      const op = isCenter ? 1 : abs === 1 ? 0.66 : 0.34;
+      el.style.opacity = String(op);
+      el.style.pointerEvents = 'auto';
+      el.style.zIndex = String(10 - abs);
+      el.style.transform = `translate3d(calc(-50% + ${tx}%), -50%, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
+      el.classList.toggle('is-active', isCenter);
+      el.setAttribute('aria-hidden', String(abs > 2));
+    });
+  };
 
-    if (sImg) {
-      sImg.onerror = f.fallback ? () => { sImg.src = f.fallback!; } : null;
-      sImg.src = f.img;
-      sImg.alt = f.title.en;
-    }
+  const updateInfo = () => {
+    const f = visibleList[activePos];
+    if (!f) return;
     if (sCat) sCat.textContent = f.cat.toUpperCase();
-    if (sCount) sCount.textContent = `${String(activePos + 1).padStart(2, '0')} / ${String(visibleIndices.length).padStart(2, '0')}`;
+    if (sCount) sCount.textContent = `${String(activePos + 1).padStart(2, '0')} / ${String(visibleList.length).padStart(2, '0')}`;
     if (sTitle) sTitle.innerHTML = bi(f.title);
     if (sDesc) sDesc.innerHTML = bi(f.detail);
-    renderPins(sPins, f.callouts);
     if (sLegend) {
       sLegend.innerHTML = f.callouts
         .map((c, i) => `<li><span class="leg-num">${i + 1}</span>${bi(c.label)}</li>`)
         .join('');
     }
+  };
 
-    railCards.forEach((rc, i) => {
-      const on = i === featIdx;
-      rc.classList.toggle('is-active', on);
-      rc.setAttribute('aria-selected', String(on));
-      if (on && scrollRail) {
-        rc.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+  const goTo = (nextPos: number) => {
+    if (!visibleList.length) return;
+    activePos = (nextPos + visibleList.length) % visibleList.length;
+    applyPositions(0);
+    updateInfo();
+  };
+
+  const rebuildDeck = () => {
+    if (!cfTrack) return;
+    visibleList = activeCat === 'all' ? FEATURES.slice() : FEATURES.filter((f) => f.cat === activeCat);
+    activePos = 0;
+    cfTrack.innerHTML = visibleList
+      .map(
+        (f, i) => `
+        <article class="cf-card" data-cf-idx="${i}" role="group" aria-label="${escapeHtml(f.title.en)}">
+          <div class="cf-card-media capture-frame">
+            <img
+              src="${f.img}"
+              alt="${escapeHtml(f.title.en)}"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              ${f.fallback ? `onerror="this.src='${f.fallback}'"` : ''}
+            />
+            <span class="module-cat">${f.cat.toUpperCase()}</span>
+            <div class="callout-layer" ${!pinsOn ? 'hidden' : ''}>
+              ${f.callouts
+                .map(
+                  (c, ci) => `
+                  <div class="co-pin" style="left:${c.x}%; top:${c.y}%">
+                    <span class="co-num">${ci + 1}</span>
+                    <span class="co-tag">${bi(c.label)}</span>
+                  </div>
+                `,
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="cf-card-caption">
+            <strong>${bi(f.title)}</strong>
+          </div>
+        </article>
+      `,
+      )
+      .join('');
+    cardEls = Array.from(cfTrack.querySelectorAll<HTMLElement>('.cf-card'));
+    cardEls.forEach((el, idx) => {
+      el.addEventListener('click', () => {
+        if (wasDragged) return;
+        if (idx === activePos) {
+          openModal();
+        } else {
+          goTo(idx);
+        }
+      });
     });
+    applyPositions(0);
+    updateInfo();
   };
 
   const syncModal = () => {
-    const featIdx = visibleIndices[activePos];
-    const f = FEATURES[featIdx];
+    const f = visibleList[activePos];
+    if (!f) return;
     if (dImg) {
       dImg.onerror = f.fallback ? () => { dImg.src = f.fallback!; } : null;
       dImg.src = f.img;
@@ -535,7 +581,7 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     if (dTitle) dTitle.innerHTML = bi(f.title);
     if (dCat) dCat.textContent = `MODULE // ${f.cat.toUpperCase()}`;
     if (dDesc) dDesc.innerHTML = bi(f.detail);
-    if (dCounter) dCounter.textContent = `${activePos + 1} / ${visibleIndices.length}`;
+    if (dCounter) dCounter.textContent = `${activePos + 1} / ${visibleList.length}`;
     renderPins(dPins, f.callouts);
     if (dLegend) {
       dLegend.innerHTML = f.callouts
@@ -543,6 +589,48 @@ export function mountFeatureShowcase(container: HTMLElement): void {
         .join('');
     }
   };
+
+  const openModal = () => {
+    syncModal();
+    if (dialog && !dialog.open) dialog.showModal();
+  };
+
+  // Drag / Swipe pointer support
+  let dragging = false;
+  let wasDragged = false;
+  let startX = 0;
+  let deltaX = 0;
+
+  cfViewport?.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    wasDragged = false;
+    startX = e.clientX;
+    deltaX = 0;
+    cfTrack?.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    deltaX = e.clientX - startX;
+    if (Math.abs(deltaX) > 10) wasDragged = true;
+    applyPositions(deltaX);
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    cfTrack?.classList.remove('is-dragging');
+    if (deltaX < -55) goTo(activePos + 1);
+    else if (deltaX > 55) goTo(activePos - 1);
+    else applyPositions(0);
+    setTimeout(() => { wasDragged = false; }, 60);
+  });
+
+  cfViewport?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activePos + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activePos - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+  });
+
+  window.addEventListener('resize', () => applyPositions(0), { passive: true });
 
   filters.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -552,36 +640,14 @@ export function mountFeatureShowcase(container: HTMLElement): void {
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-selected', String(on));
       });
-      visibleIndices = [];
-      railCards.forEach((rc, i) => {
-        const show = activeCat === 'all' || rc.dataset.cat === activeCat;
-        rc.hidden = !show;
-        if (show) visibleIndices.push(i);
-      });
-      showSpotlight(0, true);
+      rebuildDeck();
     });
   });
 
-  railCards.forEach((rc, featIdx) => {
-    rc.addEventListener('click', () => {
-      const pos = visibleIndices.indexOf(featIdx);
-      if (pos >= 0) showSpotlight(pos, true);
-    });
-  });
-
-  container.querySelector('#feat-spot-prev')?.addEventListener('click', () => showSpotlight(activePos - 1, true));
-  container.querySelector('#feat-spot-next')?.addEventListener('click', () => showSpotlight(activePos + 1, true));
-  container.querySelector('#rail-prev')?.addEventListener('click', () => rail?.scrollBy({ left: -340, behavior: 'smooth' }));
-  container.querySelector('#rail-next')?.addEventListener('click', () => rail?.scrollBy({ left: 340, behavior: 'smooth' }));
-
-  const openModal = () => {
-    syncModal();
-    if (dialog && !dialog.open) dialog.showModal();
-  };
+  container.querySelector('#cf-prev')?.addEventListener('click', () => goTo(activePos - 1));
+  container.querySelector('#cf-next')?.addEventListener('click', () => goTo(activePos + 1));
   container.querySelector('#feat-spot-expand')?.addEventListener('click', openModal);
-  sImg?.addEventListener('click', openModal);
 
-  const spotPinsBtn = container.querySelector<HTMLButtonElement>('#feat-spot-pins-btn');
   const syncPinsUI = () => {
     togglePinsBtn?.setAttribute('aria-pressed', String(pinsOn));
     if (togglePinsBtn) {
@@ -592,40 +658,20 @@ export function mountFeatureShowcase(container: HTMLElement): void {
     spotPinsBtn?.setAttribute('aria-pressed', String(pinsOn));
     if (spotPinsBtn) spotPinsBtn.classList.toggle('is-active', pinsOn);
     if (dPins) dPins.hidden = !pinsOn;
-    if (sPins) sPins.hidden = !pinsOn;
+    applyPositions(0);
   };
-  togglePinsBtn?.addEventListener('click', () => {
-    pinsOn = !pinsOn;
-    syncPinsUI();
-  });
-  spotPinsBtn?.addEventListener('click', () => {
-    pinsOn = !pinsOn;
-    syncPinsUI();
-  });
-  syncPinsUI();
+  togglePinsBtn?.addEventListener('click', () => { pinsOn = !pinsOn; syncPinsUI(); });
+  spotPinsBtn?.addEventListener('click', () => { pinsOn = !pinsOn; syncPinsUI(); });
 
   container.querySelector('#feat-dlg-close')?.addEventListener('click', () => dialog?.close());
-  container.querySelector('#feat-prev')?.addEventListener('click', () => {
-    showSpotlight(activePos - 1, false);
-    syncModal();
-  });
-  container.querySelector('#feat-next')?.addEventListener('click', () => {
-    showSpotlight(activePos + 1, false);
-    syncModal();
-  });
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
+  container.querySelector('#feat-prev')?.addEventListener('click', () => { goTo(activePos - 1); syncModal(); });
+  container.querySelector('#feat-next')?.addEventListener('click', () => { goTo(activePos + 1); syncModal(); });
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') {
-      showSpotlight(activePos + 1, false);
-      syncModal();
-    } else if (e.key === 'ArrowLeft') {
-      showSpotlight(activePos - 1, false);
-      syncModal();
-    }
+    if (e.key === 'ArrowRight') { goTo(activePos + 1); syncModal(); }
+    else if (e.key === 'ArrowLeft') { goTo(activePos - 1); syncModal(); }
   });
 
-  // Initial spotlight render
-  showSpotlight(0, false);
+  rebuildDeck();
+  syncPinsUI();
 }

@@ -166,6 +166,43 @@ export function mountHero3D(container: HTMLElement): void {
     ring2.rotation.set(Math.PI * 0.56, -0.32, 0.4);
     rig.add(ring2);
 
+    // Reflective holographic horizon ring beneath display
+    const horizonGroup = new THREE.Group();
+    horizonGroup.position.y = -2.15;
+    const hzRing = new THREE.Mesh(
+      new THREE.TorusGeometry(3.6, 0.018, 16, 128),
+      new THREE.MeshBasicMaterial({ color: 0x2d7bff, transparent: true, opacity: 0.4 }),
+    );
+    hzRing.rotation.x = Math.PI / 2;
+    horizonGroup.add(hzRing);
+    const hzDisc = new THREE.Mesh(
+      new THREE.RingGeometry(1.7, 3.6, 96),
+      new THREE.MeshBasicMaterial({ color: 0x1b52b8, transparent: true, opacity: 0.09, side: THREE.DoubleSide }),
+    );
+    hzDisc.rotation.x = Math.PI / 2;
+    horizonGroup.add(hzDisc);
+    scene.add(horizonGroup);
+
+    // Orbiting illuminated 3D audio spectrum spheres
+    const orbGroup = new THREE.Group();
+    const orbGeo = new THREE.SphereGeometry(0.068, 14, 14);
+    const orbNodes: InstanceType<typeof THREE.Mesh>[] = [];
+    const orbCount = 16;
+    for (let i = 0; i < orbCount; i++) {
+      const ang = (i / orbCount) * Math.PI * 2;
+      const rad = 3.5 + (i % 2) * 0.55;
+      const mat = new THREE.MeshBasicMaterial({
+        color: i % 3 === 0 ? 0x3fc8ff : i % 3 === 1 ? 0x6aaeff : 0xb4dcff,
+        transparent: true,
+        opacity: 0.85,
+      });
+      const m = new THREE.Mesh(orbGeo, mat);
+      m.position.set(Math.cos(ang) * rad, Math.sin(ang * 2) * 0.65, Math.sin(ang) * 1.45);
+      orbGroup.add(m);
+      orbNodes.push(m);
+    }
+    rig.add(orbGroup);
+
     // Fine floating depth dust
     const ptCount = 140;
     const ptPos = new Float32Array(ptCount * 3);
@@ -231,6 +268,12 @@ export function mountHero3D(container: HTMLElement): void {
 
       ring1.rotation.z = t * 0.12;
       ring2.rotation.z = -t * 0.08;
+      horizonGroup.rotation.y = t * 0.09;
+      orbGroup.rotation.y = t * 0.18;
+      orbNodes.forEach((m, i) => {
+        const pulse = 0.72 + 0.58 * Math.abs(Math.sin(t * 2.1 + i * 0.55));
+        m.scale.setScalar(pulse);
+      });
       pts.rotation.y = t * 0.015;
 
       camera.position.z += (8.6 - eased * 5.0 - camera.position.z) * 0.1;
