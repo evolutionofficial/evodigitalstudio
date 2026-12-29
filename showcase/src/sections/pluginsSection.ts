@@ -48,33 +48,65 @@ const CATS = [
 ] as const;
 
 export function mountPluginsSection(container: HTMLElement): void {
+  const defaultSlideMode = window.innerWidth >= 720;
+
   container.innerHTML = `
-    <section id="plugins" class="section-block plugins-section grid-bg" aria-labelledby="plugins-title">
+    <section id="plugins" class="section-block plugins-section" aria-labelledby="plugins-title">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head is-centered" data-slide="center">
           <span class="eyebrow">${bi({ en: 'Built-in DSP Suite // 22 Processors', id: 'Suite DSP Bawaan // 22 Prosesor' })}</span>
           <h2 id="plugins-title" class="section-title">
             <strong>EvoFX</strong> ${bi({ en: 'Plugin Suite', id: 'Plugin Suite' })}
           </h2>
           <p class="section-lead">
             ${bi({
-              en: 'Everything you need from surgical EQ and analog-modeled compression to harmonic saturation and lush space — 22 cohesive, low-latency processors built straight into your mixer. Click any module to explore it up close.',
-              id: 'Semua yang kamu butuhkan dari EQ presisi dan kompresor bergaya analog hingga saturasi hangat dan ruang reverb yang luas — 22 prosesor latensi rendah siap pakai langsung di mixer. Klik modul mana saja untuk melihat lebih dekat.',
+              en: 'Everything you need from surgical EQ and analog-modeled compression to harmonic saturation and lush space — 22 cohesive, low-latency processors. Slide in 3D or browse the full rack grid.',
+              id: 'Semua yang kamu butuhkan dari EQ presisi dan kompresor bergaya analog hingga saturasi hangat dan ruang reverb yang luas — 22 prosesor latensi rendah. Geser dalam 3D atau buka tampilan grid.',
             })}
           </p>
         </div>
 
-        <div class="fx-filters reveal" role="tablist" aria-label="Filter EvoFX plugins">
-          ${CATS.map(
-            (c, i) => `
-            <button type="button" role="tab" class="filter-pill ${i === 0 ? 'is-active' : ''}" aria-selected="${i === 0}" data-fx-cat="${c.id}">
-              ${bi(c.label)}
-            </button>
-          `,
-          ).join('')}
+        <div class="fx-toolbar" data-slide="center">
+          <div class="fx-filters" role="tablist" aria-label="Filter EvoFX plugins">
+            ${CATS.map(
+              (c, i) => `
+              <button type="button" role="tab" class="filter-pill ${i === 0 ? 'is-active' : ''}" aria-selected="${i === 0}" data-fx-cat="${c.id}">
+                ${bi(c.label)}
+              </button>
+            `,
+            ).join('')}
+          </div>
+          <div class="fx-view-switch" role="group" aria-label="Plugin view mode">
+            <button type="button" class="view-mode-btn ${defaultSlideMode ? 'is-active' : ''}" data-fx-view="slide">3D Slide</button>
+            <button type="button" class="view-mode-btn ${!defaultSlideMode ? 'is-active' : ''}" data-fx-view="grid">Grid</button>
+          </div>
         </div>
 
-        <div class="fx-grid reveal" id="fx-grid">
+        <!-- 3D Perspective Coverflow Slider for 22 EvoFX Hardware Panels -->
+        <div class="fx-coverflow-wrap" id="fx-cf-wrap" ${!defaultSlideMode ? 'hidden' : ''} data-slide="center">
+          <div class="cf-stage-wrap is-plugins">
+            <button type="button" class="cf-nav prev" id="fx-cf-prev" aria-label="Previous plugin">‹</button>
+            <div class="cf-viewport is-plugins" id="fx-cf-viewport" tabindex="0" aria-roledescription="carousel" aria-label="EvoFX plugins 3D coverflow">
+              <div class="cf-track" id="fx-cf-track"></div>
+            </div>
+            <button type="button" class="cf-nav next" id="fx-cf-next" aria-label="Next plugin">›</button>
+          </div>
+          <div class="cf-info-bar is-compact" id="fx-cf-info">
+            <div class="cf-info-main">
+              <div class="feat-spot-meta">
+                <span class="eyebrow" id="fx-cf-cat">EQ &amp; Tone</span>
+                <span class="feat-spot-count" id="fx-cf-count">01 / ${EVOFX_PLUGINS.length}</span>
+              </div>
+              <h3 id="fx-cf-name">${EVOFX_PLUGINS[0].name}</h3>
+              <p id="fx-cf-desc">${bi(EVOFX_PLUGINS[0].desc)}</p>
+            </div>
+            <div class="cf-info-actions">
+              <button type="button" class="btn-primary" id="fx-cf-inspect">${bi({ en: 'Inspect Full Panel', id: 'Lihat Panel Penuh' })}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fx-grid" id="fx-grid" ${defaultSlideMode ? 'hidden' : ''}>
           ${EVOFX_PLUGINS.map(
             (p) => `
             <button type="button" class="fx-card" data-fx-id="${p.id}" data-cat="${p.cat}" aria-label="Inspect ${p.name}">
@@ -98,8 +130,8 @@ export function mountPluginsSection(container: HTMLElement): void {
         </div>
 
         <!-- Secondary Hardware & Export Row -->
-        <div class="extras-grid reveal">
-          <article class="extra-card capture-frame">
+        <div class="extras-grid" data-slide="center">
+          <article class="extra-card capture-frame tilt-3d">
             <img src="/evostudio-assets/captures/mixer-evofx-inserts.webp" alt="Mixer with EvoFX plugins inserted" loading="lazy" onerror="this.src='/evostudio-assets/captures/mixer-sends-evo-blue.webp'" />
             <div class="extra-copy">
               <span class="extra-tag">MIXER INSERTS</span>
@@ -107,7 +139,7 @@ export function mountPluginsSection(container: HTMLElement): void {
               <p>${bi({ en: 'Drag any EvoFX or VST3 plugin straight into mixer insert slots or Event FX racks.', id: 'Seret plugin EvoFX atau VST3 langsung ke slot insert mixer atau rak Event FX.' })}</p>
             </div>
           </article>
-          <article class="extra-card capture-frame">
+          <article class="extra-card capture-frame tilt-3d">
             <img src="/evostudio-assets/captures/evopad-1.webp" alt="EvoPad Drum and Sample Pad Instrument" loading="lazy" />
             <div class="extra-copy">
               <span class="extra-tag">INSTRUMENT</span>
@@ -115,7 +147,7 @@ export function mountPluginsSection(container: HTMLElement): void {
               <p>${bi({ en: '16-pad multi-layer sampler with filter, ADSR, pitch & FX, plus full chromatic EvoSample keyboard mapping.', id: 'Sampler multi-layer 16 pad dengan filter, ADSR, pitch & FX, serta pemetaan tuts kromatik EvoSample.' })}</p>
             </div>
           </article>
-          <article class="extra-card capture-frame">
+          <article class="extra-card capture-frame tilt-3d">
             <img src="/evostudio-assets/captures/dialog-export-mixdown.webp" alt="Export Mixdown dialog with multi-format WAV, M4A, MP3" loading="lazy" />
             <div class="extra-copy">
               <span class="extra-tag">MULTI EXPORT</span>
@@ -152,6 +184,16 @@ export function mountPluginsSection(container: HTMLElement): void {
 
   const cards = Array.from(container.querySelectorAll<HTMLButtonElement>('.fx-card'));
   const filters = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-fx-cat]'));
+  const viewBtns = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-fx-view]'));
+  const cfWrap = container.querySelector<HTMLElement>('#fx-cf-wrap');
+  const fxGrid = container.querySelector<HTMLElement>('#fx-grid');
+  const cfTrack = container.querySelector<HTMLElement>('#fx-cf-track');
+  const cfViewport = container.querySelector<HTMLElement>('#fx-cf-viewport');
+  const cfCat = container.querySelector<HTMLElement>('#fx-cf-cat');
+  const cfCount = container.querySelector<HTMLElement>('#fx-cf-count');
+  const cfName = container.querySelector<HTMLElement>('#fx-cf-name');
+  const cfDesc = container.querySelector<HTMLElement>('#fx-cf-desc');
+
   const dialog = container.querySelector<HTMLDialogElement>('#fx-dialog');
   const dImg = container.querySelector<HTMLImageElement>('#fx-dialog-img');
   const dTitle = container.querySelector<HTMLElement>('#fx-dialog-title');
@@ -162,24 +204,60 @@ export function mountPluginsSection(container: HTMLElement): void {
   let activeCat: string = 'all';
   let activeList: EvoFxItem[] = EVOFX_PLUGINS.slice();
   let activeIdx = 0;
+  let cfCards: HTMLElement[] = [];
 
   const getFiltered = (cat: string) =>
     cat === 'all' ? EVOFX_PLUGINS.slice() : EVOFX_PLUGINS.filter((p) => p.cat === cat);
 
-  filters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCat = btn.dataset.fxCat || 'all';
-      activeList = getFiltered(activeCat);
-      filters.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
-      cards.forEach((card) => {
-        card.hidden = activeCat !== 'all' && card.dataset.cat !== activeCat;
-      });
+  const applyCfPositions = (dragDelta = 0) => {
+    const n = cfCards.length;
+    if (!n) return;
+    const vw = cfViewport?.clientWidth || 1000;
+    const stepX = vw < 680 ? 54 : 62;
+    cfCards.forEach((el, i) => {
+      let off = i - activeIdx;
+      if (n > 2) {
+        if (off > n / 2) off -= n;
+        if (off < -n / 2) off += n;
+      }
+      const abs = Math.abs(off);
+      const isCenter = off === 0;
+      if (abs > 2) {
+        el.style.opacity = '0';
+        el.style.pointerEvents = 'none';
+        el.style.zIndex = '0';
+        el.style.transform = `translate3d(${off > 0 ? 120 : -120}%, -50%, -320px) rotateY(${off > 0 ? -42 : 42}deg) scale(0.55)`;
+        el.classList.remove('is-active');
+        return;
+      }
+      const tx = off * stepX + dragDelta * 0.032;
+      const tz = isCenter ? 0 : abs === 1 ? -140 : -260;
+      const ry = Math.max(-42, Math.min(42, -off * 28 + dragDelta * 0.04));
+      const sc = isCenter ? 1 : abs === 1 ? 0.8 : 0.64;
+      const op = isCenter ? 1 : abs === 1 ? 0.66 : 0.34;
+      el.style.opacity = String(op);
+      el.style.pointerEvents = 'auto';
+      el.style.zIndex = String(10 - abs);
+      el.style.transform = `translate3d(calc(-50% + ${tx}%), -50%, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
+      el.classList.toggle('is-active', isCenter);
     });
-  });
+  };
+
+  const updateCfInfo = () => {
+    const p = activeList[activeIdx];
+    if (!p) return;
+    if (cfCat) cfCat.innerHTML = bi(CAT_LABELS[p.cat]);
+    if (cfCount) cfCount.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(activeList.length).padStart(2, '0')}`;
+    if (cfName) cfName.textContent = p.name;
+    if (cfDesc) cfDesc.innerHTML = bi(p.desc);
+  };
+
+  const goCf = (next: number) => {
+    if (!activeList.length) return;
+    activeIdx = (next + activeList.length) % activeList.length;
+    applyCfPositions(0);
+    updateCfInfo();
+  };
 
   const openAt = (idx: number) => {
     if (!activeList.length) return;
@@ -194,7 +272,106 @@ export function mountPluginsSection(container: HTMLElement): void {
     if (dDesc) dDesc.innerHTML = bi(p.desc);
     if (dCounter) dCounter.textContent = `${activeIdx + 1} / ${activeList.length}`;
     if (dialog && !dialog.open) dialog.showModal();
+    applyCfPositions(0);
+    updateCfInfo();
   };
+
+  let dragging = false;
+  let wasDragged = false;
+  let startX = 0;
+  let deltaX = 0;
+
+  const rebuildCf = () => {
+    if (!cfTrack) return;
+    activeIdx = 0;
+    cfTrack.innerHTML = activeList
+      .map(
+        (p, i) => `
+        <article class="fx-cf-card" data-fxcf-idx="${i}" role="group" aria-label="${p.name}">
+          <div class="fx-cf-media capture-frame">
+            <img
+              src="/evostudio-assets/captures/evofx-${p.id}.webp"
+              alt="${p.name} native plugin panel capture"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="fx-cf-pill"><strong>${p.name}</strong><span>${bi(CAT_LABELS[p.cat])}</span></div>
+        </article>
+      `,
+      )
+      .join('');
+    cfCards = Array.from(cfTrack.querySelectorAll<HTMLElement>('.fx-cf-card'));
+    cfCards.forEach((el, idx) => {
+      el.addEventListener('click', () => {
+        if (wasDragged) return;
+        if (idx === activeIdx) openAt(idx);
+        else goCf(idx);
+      });
+    });
+    applyCfPositions(0);
+    updateCfInfo();
+  };
+
+  cfViewport?.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    wasDragged = false;
+    startX = e.clientX;
+    deltaX = 0;
+    cfTrack?.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    deltaX = e.clientX - startX;
+    if (Math.abs(deltaX) > 10) wasDragged = true;
+    applyCfPositions(deltaX);
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    cfTrack?.classList.remove('is-dragging');
+    if (deltaX < -50) goCf(activeIdx + 1);
+    else if (deltaX > 50) goCf(activeIdx - 1);
+    else applyCfPositions(0);
+    setTimeout(() => { wasDragged = false; }, 60);
+  });
+  cfViewport?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goCf(activeIdx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goCf(activeIdx - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAt(activeIdx); }
+  });
+  window.addEventListener('resize', () => applyCfPositions(0), { passive: true });
+
+  viewBtns.forEach((vb) => {
+    vb.addEventListener('click', () => {
+      const mode = vb.dataset.fxView;
+      viewBtns.forEach((b) => b.classList.toggle('is-active', b === vb));
+      if (cfWrap) cfWrap.hidden = mode !== 'slide';
+      if (fxGrid) fxGrid.hidden = mode !== 'grid';
+      if (mode === 'slide') applyCfPositions(0);
+    });
+  });
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.fxCat || 'all';
+      activeList = getFiltered(activeCat);
+      filters.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      cards.forEach((card) => {
+        card.hidden = activeCat !== 'all' && card.dataset.cat !== activeCat;
+      });
+      rebuildCf();
+    });
+  });
+
+  container.querySelector('#fx-cf-prev')?.addEventListener('click', () => goCf(activeIdx - 1));
+  container.querySelector('#fx-cf-next')?.addEventListener('click', () => goCf(activeIdx + 1));
+  container.querySelector('#fx-cf-inspect')?.addEventListener('click', () => openAt(activeIdx));
 
   cards.forEach((card) => {
     card.addEventListener('click', () => {
@@ -214,4 +391,6 @@ export function mountPluginsSection(container: HTMLElement): void {
     if (e.key === 'ArrowRight') openAt(activeIdx + 1);
     else if (e.key === 'ArrowLeft') openAt(activeIdx - 1);
   });
+
+  rebuildCf();
 }

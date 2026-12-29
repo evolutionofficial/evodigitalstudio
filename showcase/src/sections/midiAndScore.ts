@@ -67,40 +67,47 @@ export function mountMidiSection(container: HTMLElement): void {
   container.innerHTML = `
     <section id="midi-deep" class="section-block midi-section" aria-labelledby="midi-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Expressive MIDI Editing', id: 'Editing MIDI Ekspresif' })}</span>
-          <h2 id="midi-title" class="section-title">
-            <strong>Piano Roll</strong>, ${bi({ en: 'Portamento & Note Properties', id: 'Portamento & Properti Nada' })}
-          </h2>
-          <p class="section-lead">
-            ${bi({
-              en: 'Turn programmed notes into living performances. Sculpt velocity, pan, release, fine pitch, slide, and portamento note by note — complete with one-click musical functions and built-in Arpeggiator.',
-              id: 'Ubah susunan not menjadi permainan yang hidup. Bentuk velocity, pan, release, pitch halus, slide, dan portamento per nada — lengkap dengan fungsi musikal satu klik dan Arpeggiator bawaan.',
-            })}
-          </p>
-        </div>
+        <div class="split-layout split-left">
+          <div class="split-copy" data-slide="left">
+            <div class="section-head">
+              <span class="eyebrow">${bi({ en: 'Expressive MIDI Editing', id: 'Editing MIDI Ekspresif' })}</span>
+              <h2 id="midi-title" class="section-title">
+                <strong>Piano Roll</strong>,${' '}${bi({ en: 'Portamento & Note Properties', id: 'Portamento & Properti Nada' })}
+              </h2>
+              <p class="section-lead">
+                ${bi({
+                  en: 'Turn programmed notes into living performances. Sculpt velocity, pan, release, fine pitch, slide, and portamento note by note — complete with one-click musical functions and built-in Arpeggiator.',
+                  id: 'Ubah susunan not menjadi permainan yang hidup. Bentuk velocity, pan, release, pitch halus, slide, dan portamento per nada — lengkap dengan fungsi musikal satu klik dan Arpeggiator bawaan.',
+                })}
+              </p>
+            </div>
 
-        <div class="midi-tabs reveal" role="tablist" aria-label="Piano Roll views">
-          ${MIDI_STAGES.map(
-            (st, i) => `
-            <button type="button" role="tab" class="midi-tab ${i === 0 ? 'is-active' : ''}" aria-selected="${i === 0}" data-midi-tab="${i}">
-              <span class="tab-num">0${i + 1}</span>
-              ${bi(st.tab)}
-            </button>
-          `,
-          ).join('')}
-        </div>
+            <div class="midi-tabs is-vertical" role="tablist" aria-label="Piano Roll views">
+              ${MIDI_STAGES.map(
+                (st, i) => `
+                <button type="button" role="tab" class="midi-tab ${i === 0 ? 'is-active' : ''}" aria-selected="${i === 0}" data-midi-tab="${i}">
+                  <span class="tab-num">0${i + 1}</span>
+                  <span>${bi(st.tab)}</span>
+                </button>
+              `,
+              ).join('')}
+            </div>
 
-        <div class="midi-stage capture-frame reveal">
-          <div class="midi-viewport" id="midi-viewport">
-            <img id="midi-img" src="${MIDI_STAGES[0].img}" alt="${MIDI_STAGES[0].alt}" loading="lazy" decoding="async" />
-            <div class="callout-layer" id="midi-callouts"></div>
+            <p class="stage-caption split-caption" id="midi-caption">${bi(MIDI_STAGES[0].caption)}</p>
+          </div>
+
+          <div class="split-visual" data-slide="right">
+            <div class="midi-stage capture-frame tilt-3d">
+              <div class="midi-viewport" id="midi-viewport">
+                <img id="midi-img" src="${MIDI_STAGES[0].img}" alt="${MIDI_STAGES[0].alt}" loading="lazy" decoding="async" />
+                <div class="callout-layer" id="midi-callouts"></div>
+              </div>
+            </div>
           </div>
         </div>
-        <p class="stage-caption" id="midi-caption">${bi(MIDI_STAGES[0].caption)}</p>
 
         <!-- Note Properties, Musical Functions & Channel Rack -->
-        <div class="midi-subgrid reveal" id="midi-subgrid">
+        <div class="midi-subgrid" data-slide="center" id="midi-subgrid">
           <article class="mini-feature-card">
             <div class="mini-cap">
               <img src="/evostudio-assets/captures/piano-roll-properties.webp" alt="Evo Studio per-note MIDI properties and Pan lane" loading="lazy" />
@@ -177,46 +184,52 @@ export function mountMidiSection(container: HTMLElement): void {
 
 export function mountScoreSection(container: HTMLElement): void {
   container.innerHTML = `
-    <section id="score-view" class="section-block score-section grid-bg" aria-labelledby="score-title">
+    <section id="score-view" class="section-block score-section" aria-labelledby="score-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Notation // Sheet Music', id: 'Notasi // Partitur' })}</span>
-          <h2 id="score-title" class="section-title">
-            Piano Roll → <strong>Score View</strong>
-          </h2>
-          <p class="section-lead">
-            ${bi({
-              en: 'Move straight from beat-grid editing to printable grand-staff notation with articulations, slurs, dynamics, and pedal marks — always synchronized with your MIDI tracks.',
-              id: 'Pindah langsung dari grid Piano Roll ke partitur siap cetak lengkap dengan artikulasi, slur, dinamika, dan pedal — selalu sinkron dengan track MIDI yang sama.',
-            })}
-          </p>
-        </div>
+        <div class="split-layout split-right">
+          <div class="split-visual" data-slide="left">
+            <div class="score-stage capture-frame tilt-3d">
+              <img
+                src="/evostudio-assets/captures/piano-roll-evo-blue.webp"
+                alt="Evo Studio Piano Roll view"
+                class="score-layer-base"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="score-overlay"
+                src="/evostudio-assets/captures/score-grand.webp"
+                alt="Evo Studio Score View grand staff notation"
+                class="score-layer-top"
+                style="opacity:0.5"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="corner-pill left">PIANO ROLL</span>
+              <span class="corner-pill right">SCORE VIEW</span>
+            </div>
+          </div>
 
-        <div class="crossfade-controls reveal">
-          <button type="button" class="btn-ghost is-active" id="score-show-pr">Piano Roll</button>
-          <input type="range" id="score-slider" class="evo-range" min="0" max="100" value="50" data-cursor="slider" aria-label="Crossfade between Piano Roll and Score View" />
-          <button type="button" class="btn-ghost" id="score-show-sc">Score View</button>
-        </div>
+          <div class="split-copy" data-slide="right">
+            <div class="section-head">
+              <span class="eyebrow">${bi({ en: 'Notation // Sheet Music', id: 'Notasi // Partitur' })}</span>
+              <h2 id="score-title" class="section-title">
+                Piano Roll → <strong>Score View</strong>
+              </h2>
+              <p class="section-lead">
+                ${bi({
+                  en: 'Move straight from beat-grid editing to printable grand-staff notation with articulations, slurs, dynamics, and pedal marks — always synchronized with your MIDI tracks.',
+                  id: 'Pindah langsung dari grid Piano Roll ke partitur siap cetak lengkap dengan artikulasi, slur, dinamika, dan pedal — selalu sinkron dengan track MIDI yang sama.',
+                })}
+              </p>
+            </div>
 
-        <div class="score-stage capture-frame reveal">
-          <img
-            src="/evostudio-assets/captures/piano-roll-evo-blue.webp"
-            alt="Evo Studio Piano Roll view"
-            class="score-layer-base"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            id="score-overlay"
-            src="/evostudio-assets/captures/score-grand.webp"
-            alt="Evo Studio Score View grand staff notation"
-            class="score-layer-top"
-            style="opacity:0.5"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="corner-pill left">PIANO ROLL</span>
-          <span class="corner-pill right">SCORE VIEW</span>
+            <div class="crossfade-controls">
+              <button type="button" class="btn-ghost is-active" id="score-show-pr">Piano Roll</button>
+              <input type="range" id="score-slider" class="evo-range" min="0" max="100" value="50" data-cursor="slider" aria-label="Crossfade between Piano Roll and Score View" />
+              <button type="button" class="btn-ghost" id="score-show-sc">Score View</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

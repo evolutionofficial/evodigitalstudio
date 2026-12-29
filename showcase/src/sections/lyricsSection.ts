@@ -18,73 +18,79 @@ export function mountLyricsSection(container: HTMLElement): void {
   container.innerHTML = `
     <section id="lyrics" class="section-block lyrics-section" aria-labelledby="lyrics-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Stage Lyrics & Live Visuals', id: 'Lirik Panggung & Visual Live' })}</span>
-          <h2 id="lyrics-title" class="section-title">
-            <strong>Lyrics</strong> &amp; ${bi({ en: 'Stage Visualizer', id: 'Visualizer Panggung' })}
-          </h2>
-          <p class="section-lead">
-            ${bi({
-              en: 'Built directly into Performance View: fetch time-synced lyrics from LRCLIB and energize any stage with reactive Aurora Bars, Quantum Orb, and Harmonic Ribbon visuals.',
-              id: 'Menyatu langsung di Performance View: tampilkan lirik tersinkron LRCLIB dan hidupkan suasana panggung dengan visual reaktif Aurora Bars, Quantum Orb, serta Harmonic Ribbon.',
-            })}
-          </p>
-        </div>
-
-        <div class="lyrics-deck reveal">
-          <div class="lyrics-topbar">
-            <div class="lyrics-track-meta">
-              <span class="lyrics-pill-dot" aria-hidden="true"></span>
-              <strong>Blue Moonlite</strong>
-              <span class="lyrics-meta-sub">112 BPM · 4/4 · Am</span>
-            </div>
-            <div class="lyrics-modes" role="tablist" aria-label="Performance view footage">
-              <button type="button" role="tab" class="lyrics-mode-btn is-active" aria-selected="true" data-vid-tab="lyrics">
-                ${bi({ en: 'LRCLIB Synced Lyrics', id: 'Lirik Tersinkron LRCLIB' })}
-              </button>
-              <button type="button" role="tab" class="lyrics-mode-btn" aria-selected="false" data-vid-tab="viz">
-                ${bi({ en: 'Stage Visualizers', id: 'Visualizer Panggung' })}
+        <div class="split-layout split-right">
+          <div class="split-visual" data-slide="left">
+            <div class="lyrics-cinema capture-frame tilt-3d">
+              <video
+                id="perf-video-lyrics"
+                class="perf-video is-active"
+                src="/evostudio-assets/video/perf-lyrics.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Evo Studio Performance View playing Blue Moonlite with synced LRCLIB lyrics"
+              ></video>
+              <video
+                id="perf-video-viz"
+                class="perf-video"
+                src="/evostudio-assets/video/perf-visualizer.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="Evo Studio Performance View cycling Aurora Bars, Quantum Orb, and Harmonic Ribbon visualizers"
+              ></video>
+              <button type="button" class="cinema-toggle" id="cinema-toggle" aria-pressed="true">
+                ${bi({ en: 'Pause', id: 'Jeda' })}
               </button>
             </div>
           </div>
 
-          <div class="lyrics-cinema capture-frame">
-            <video
-              id="perf-video-lyrics"
-              class="perf-video is-active"
-              src="/evostudio-assets/video/perf-lyrics.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="Evo Studio Performance View playing Blue Moonlite with synced LRCLIB lyrics"
-            ></video>
-            <video
-              id="perf-video-viz"
-              class="perf-video"
-              src="/evostudio-assets/video/perf-visualizer.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="Evo Studio Performance View cycling Aurora Bars, Quantum Orb, and Harmonic Ribbon visualizers"
-            ></video>
-            <button type="button" class="cinema-toggle" id="cinema-toggle" aria-pressed="true">
-              ${bi({ en: 'Pause', id: 'Jeda' })}
-            </button>
-          </div>
+          <div class="split-copy" data-slide="right">
+            <div class="section-head">
+              <span class="eyebrow">${bi({ en: 'Stage Lyrics & Live Visuals', id: 'Lirik Panggung & Visual Live' })}</span>
+              <h2 id="lyrics-title" class="section-title">
+                <strong>Lyrics</strong> &amp; ${bi({ en: 'Stage Visualizer', id: 'Visualizer Panggung' })}
+              </h2>
+              <p class="section-lead">
+                ${bi({
+                  en: 'Built directly into Performance View: fetch time-synced lyrics from LRCLIB and energize any stage with reactive Aurora Bars, Quantum Orb, and Harmonic Ribbon visuals.',
+                  id: 'Menyatu langsung di Performance View: tampilkan lirik tersinkron LRCLIB dan hidupkan suasana panggung dengan visual reaktif Aurora Bars, Quantum Orb, serta Harmonic Ribbon.',
+                })}
+              </p>
+            </div>
 
-          <div class="lyric-strip" id="lyric-strip" aria-label="Blue Moonlite lyric cues">
-            ${LYRIC_BLOCKS.map(
-              (b) => `
-              <div class="lyric-card" style="--lc:${b.color}">
-                <span class="lyric-tag">${b.tag}</span>
-                <span>${b.line}</span>
+            <div class="lyrics-deck is-compact">
+              <div class="lyrics-topbar">
+                <div class="lyrics-track-meta">
+                  <span class="lyrics-pill-dot" aria-hidden="true"></span>
+                  <strong>Blue Moonlite</strong>
+                  <span class="lyrics-meta-sub">112 BPM · 4/4 · Am</span>
+                </div>
+                <div class="lyrics-modes" role="tablist" aria-label="Performance view footage">
+                  <button type="button" role="tab" class="lyrics-mode-btn is-active" aria-selected="true" data-vid-tab="lyrics">
+                    ${bi({ en: 'LRCLIB Synced Lyrics', id: 'Lirik Tersinkron LRCLIB' })}
+                  </button>
+                  <button type="button" role="tab" class="lyrics-mode-btn" aria-selected="false" data-vid-tab="viz">
+                    ${bi({ en: 'Stage Visualizers', id: 'Visualizer Panggung' })}
+                  </button>
+                </div>
               </div>
-            `,
-            ).join('')}
+
+              <div class="lyric-strip is-compact" id="lyric-strip" aria-label="Blue Moonlite lyric cues">
+                ${LYRIC_BLOCKS.map(
+                  (b) => `
+                  <div class="lyric-card" style="--lc:${b.color}">
+                    <span class="lyric-tag">${b.tag}</span>
+                    <span>${b.line}</span>
+                  </div>
+                `,
+                ).join('')}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -28,10 +28,10 @@ export function mountStemSection(container: HTMLElement): void {
           </p>
         </div>
 
-        <div class="stem-layout reveal">
+        <div class="stem-layout">
           <!-- Left: Real Separate Stems Dialog capture with dolly hover -->
-          <div class="stem-dialog-col">
-            <div class="stem-dialog-card capture-frame" data-parallax="8">
+          <div class="stem-dialog-col" data-slide="left">
+            <div class="stem-dialog-card capture-frame tilt-3d" data-parallax="8">
               <img
                 src="/evostudio-assets/captures/dialog-separate-stems.webp"
                 alt="Evo Studio Separate Stems dialog showing Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, Other, Instrumental and Consolidate option"
@@ -42,7 +42,7 @@ export function mountStemSection(container: HTMLElement): void {
           </div>
 
           <!-- Right: Interactive stem pills + separated tracks view -->
-          <div class="stem-tracks-col">
+          <div class="stem-tracks-col" data-slide="right">
             <div class="stem-pills" role="group" aria-label="Stem highlight selector">
               ${STEMS.map(
                 (s, i) => `
@@ -54,7 +54,7 @@ export function mountStemSection(container: HTMLElement): void {
               ).join('')}
             </div>
 
-            <div class="stem-tracks-frame capture-frame" id="stem-tracks-frame">
+            <div class="stem-tracks-frame capture-frame tilt-3d" id="stem-tracks-frame">
               <img
                 src="/evostudio-assets/captures/stems-tracks.webp"
                 alt="Real 7-stem Blue Moonlite multitrack project inside Evo Studio showing Vocals, Backing Vocals, Drums, Bass, Guitar, Piano, and Other"

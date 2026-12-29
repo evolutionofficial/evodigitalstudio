@@ -19,69 +19,76 @@ export function mountThemesSection(container: HTMLElement): void {
   container.innerHTML = `
     <section id="themes" class="section-block themes-section" aria-labelledby="themes-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">${bi({ en: 'Adaptive Workspaces', id: 'Tampilan Adaptif' })}</span>
-          <h2 id="themes-title" class="section-title">
-            ${bi({ en: 'Three Themes.', id: 'Tiga Tema.' })} <strong>${bi({ en: 'Instant Switch.', id: 'Ganti Instan.' })}</strong>
-          </h2>
-          <p class="section-lead">
-            ${bi({
-              en: 'Match your environment without restarting. Go crisp and balanced with Evo Blue for mixing, ultra-dark OLED with Dark Neon for dim stages, or classic neutral warmth with Teal Orange.',
-              id: 'Sesuaikan suasana kerja tanpa perlu restart. Pilih Evo Blue yang seimbang untuk sesi mixing panjang, Dark Neon hitam pekat untuk panggung gelap, atau Teal Orange yang nyaman di mata.',
-            })}
-          </p>
-        </div>
+        <div class="split-layout split-left">
+          <div class="split-copy" data-slide="left">
+            <div class="section-head">
+              <span class="eyebrow">${bi({ en: 'Adaptive Workspaces', id: 'Tampilan Adaptif' })}</span>
+              <h2 id="themes-title" class="section-title">
+                ${bi({ en: 'Three Themes.', id: 'Tiga Tema.' })} <strong>${bi({ en: 'Instant Switch.', id: 'Ganti Instan.' })}</strong>
+              </h2>
+              <p class="section-lead">
+                ${bi({
+                  en: 'Match your environment without restarting. Go crisp and balanced with Evo Blue for mixing, ultra-dark OLED with Dark Neon for dim stages, or classic neutral warmth with Teal Orange.',
+                  id: 'Sesuaikan suasana kerja tanpa perlu restart. Pilih Evo Blue yang seimbang untuk sesi mixing panjang, Dark Neon hitam pekat untuk panggung gelap, atau Teal Orange yang nyaman di mata.',
+                })}
+              </p>
+            </div>
 
-        <div class="theme-controls reveal">
-          <div class="theme-toggles" role="tablist" aria-label="Interface theme">
-            ${THEMES.map(
-              (t, i) => `
-              <button
-                type="button"
-                role="tab"
-                class="theme-btn ${i === 0 ? 'is-active' : ''}"
-                aria-selected="${i === 0}"
-                data-theme-id="${t.id}"
-                style="--tc:${t.swatch}; --tb:${t.bg}"
-              >
-                <span class="t-swatch" aria-hidden="true"></span>
-                <span>${t.label}</span>
-              </button>
-            `,
-            ).join('')}
+            <div class="theme-controls is-vertical">
+              <div class="theme-toggles" role="tablist" aria-label="Interface theme">
+                ${THEMES.map(
+                  (t, i) => `
+                  <button
+                    type="button"
+                    role="tab"
+                    class="theme-btn ${i === 0 ? 'is-active' : ''}"
+                    aria-selected="${i === 0}"
+                    data-theme-id="${t.id}"
+                    style="--tc:${t.swatch}; --tb:${t.bg}"
+                  >
+                    <span class="t-swatch" aria-hidden="true"></span>
+                    <span>${t.label}</span>
+                  </button>
+                `,
+                ).join('')}
+              </div>
+
+              <div class="view-toggles" role="group" aria-label="Screen view">
+                ${VIEWS.map(
+                  (v, i) => `
+                  <button type="button" class="view-btn ${i === 0 ? 'is-active' : ''}" data-view-id="${v.id}">
+                    ${bi(v.label)}
+                  </button>
+                `,
+                ).join('')}
+              </div>
+            </div>
+
+            <p class="stage-caption split-caption" id="theme-desc">${bi(THEMES[0].desc)}</p>
           </div>
 
-          <div class="view-toggles" role="group" aria-label="Screen view">
-            ${VIEWS.map(
-              (v, i) => `
-              <button type="button" class="view-btn ${i === 0 ? 'is-active' : ''}" data-view-id="${v.id}">
-                ${bi(v.label)}
-              </button>
-            `,
-            ).join('')}
+          <div class="split-visual" data-slide="right">
+            <div class="theme-stage capture-frame tilt-3d" id="theme-stage">
+              <img
+                id="theme-img-a"
+                src="/evostudio-assets/captures/session-evo-blue.webp"
+                alt="Evo Studio Session View in Evo Blue theme"
+                class="theme-img is-visible"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                id="theme-img-b"
+                src="/evostudio-assets/captures/session-dark-neon.webp"
+                alt=""
+                class="theme-img"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="theme-badge" id="theme-badge">EVO BLUE // SESSION</span>
+            </div>
           </div>
         </div>
-
-        <div class="theme-stage capture-frame reveal" id="theme-stage">
-          <img
-            id="theme-img-a"
-            src="/evostudio-assets/captures/session-evo-blue.webp"
-            alt="Evo Studio Session View in Evo Blue theme"
-            class="theme-img is-visible"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
-            id="theme-img-b"
-            src="/evostudio-assets/captures/session-dark-neon.webp"
-            alt=""
-            class="theme-img"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="theme-badge" id="theme-badge">EVO BLUE // SESSION</span>
-        </div>
-        <p class="stage-caption" id="theme-desc">${bi(THEMES[0].desc)}</p>
       </div>
     </section>
   `;
