@@ -197,7 +197,7 @@
   place-items: center;
   background: transparent;
   overflow: hidden;
-  padding: calc(var(--nav-h) + 28px) 20px 64px;
+  padding: calc(var(--nav-h) + 28px) 20px 88px;
 }
 .intro-canvas {
   position: absolute;
@@ -2278,7 +2278,35 @@
   background: rgba(20, 32, 52, 0.94);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), 0 0 28px rgba(63, 200, 255, 0.22);
 }
-.platform-os { font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+.platform-os {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+}
+.os-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: currentColor;
+}
+.cta-platforms.is-intro {
+  margin: 10px 0 0;
+  width: 100%;
+  max-width: 560px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cta-platforms.is-intro .platform-card {
+  padding: 14px 18px;
+}
+@media (max-width: 520px) {
+  .cta-platforms.is-intro {
+    grid-template-columns: 1fr;
+  }
+}
 .platform-meta { font-size: 13px; color: var(--text-dim); }
 .platform-status {
   margin-top: 6px;
