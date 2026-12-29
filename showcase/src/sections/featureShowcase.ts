@@ -367,6 +367,7 @@ export function mountFeatureShowcase(container: HTMLElement): void {
             <ul class="feat-callout-legend" id="feat-spot-legend"></ul>
             <div class="feat-spot-actions">
               <button type="button" class="btn-ghost" id="feat-spot-prev">← ${bi({ en: 'Prev', id: 'Sebelumnya' })}</button>
+              <button type="button" class="btn-ghost" id="feat-spot-pins-btn" aria-pressed="false">${bi({ en: 'Callouts', id: 'Pin Info' })}</button>
               <button type="button" class="btn-primary" id="feat-spot-next">${bi({ en: 'Next Module', id: 'Modul Berikutnya' })} →</button>
             </div>
           </div>
@@ -468,7 +469,7 @@ export function mountFeatureShowcase(container: HTMLElement): void {
   let activeCat: FeatureCat = 'all';
   let visibleIndices: number[] = FEATURES.map((_, i) => i);
   let activePos = 0; // index inside visibleIndices
-  let pinsOn = true;
+  let pinsOn = false; // clean museum-grade view by default; user can toggle anytime
 
   const renderPins = (el: HTMLElement | null, callouts: Callout[]) => {
     if (!el) return;
@@ -580,15 +581,28 @@ export function mountFeatureShowcase(container: HTMLElement): void {
   container.querySelector('#feat-spot-expand')?.addEventListener('click', openModal);
   sImg?.addEventListener('click', openModal);
 
-  togglePinsBtn?.addEventListener('click', () => {
-    pinsOn = !pinsOn;
-    togglePinsBtn.setAttribute('aria-pressed', String(pinsOn));
-    togglePinsBtn.innerHTML = pinsOn
-      ? bi({ en: 'Callouts: ON', id: 'Callout: ON' })
-      : bi({ en: 'Callouts: OFF', id: 'Callout: OFF' });
+  const spotPinsBtn = container.querySelector<HTMLButtonElement>('#feat-spot-pins-btn');
+  const syncPinsUI = () => {
+    togglePinsBtn?.setAttribute('aria-pressed', String(pinsOn));
+    if (togglePinsBtn) {
+      togglePinsBtn.innerHTML = pinsOn
+        ? bi({ en: 'Callouts: ON', id: 'Callout: ON' })
+        : bi({ en: 'Callouts: OFF', id: 'Callout: OFF' });
+    }
+    spotPinsBtn?.setAttribute('aria-pressed', String(pinsOn));
+    if (spotPinsBtn) spotPinsBtn.classList.toggle('is-active', pinsOn);
     if (dPins) dPins.hidden = !pinsOn;
     if (sPins) sPins.hidden = !pinsOn;
+  };
+  togglePinsBtn?.addEventListener('click', () => {
+    pinsOn = !pinsOn;
+    syncPinsUI();
   });
+  spotPinsBtn?.addEventListener('click', () => {
+    pinsOn = !pinsOn;
+    syncPinsUI();
+  });
+  syncPinsUI();
 
   container.querySelector('#feat-dlg-close')?.addEventListener('click', () => dialog?.close());
   container.querySelector('#feat-prev')?.addEventListener('click', () => {

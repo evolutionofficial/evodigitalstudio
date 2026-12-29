@@ -357,3 +357,24 @@ corr_tracks[0]["clips"] = [
     clip(STEMS / "Blue Moonlite - Vocals.wav", start=0, source_offset=567000, length=756000)
 ]
 build_project(BASE / "BM_Corrector.evoset", custom_tracks=corr_tracks, page=1, console=False, editor=True, bottom_h=520, track_h=58, tempo=False, arranger=True, inspector=True)
+
+# Variant I: Performance View with synced Blue Moonlite LRC Lyrics
+BM_LYRICS_LRC = "\n".join([
+    "[00:00.00] [Intro: pads, plucks, light percussion]",
+    "[00:08.57] [Verse: drums and bass enter, muted guitar]",
+    "[00:10.50] (mm, mm)",
+    "[00:12.86] [Chorus: full band, catchy synth hook, vocal chops]",
+    "[00:15.00] (ooh, ooh-ooh)",
+    "[00:19.29] (oh-oh, ooh)",
+    "[00:25.71] [Bridge: breakdown, piano and airy pads]",
+    "[00:27.50] (aah)",
+    "[00:30.00] [Chorus: full band]",
+    "[00:32.00] (ooh, ooh-ooh)",
+    "[00:36.43] [Outro: same chords as intro, ends on the downbeat, no fade]",
+])
+build_project(BASE / "BM_Perform_Lyrics.evoset", page=1, console=False, track_h=92, tempo=True, arranger=True, inspector=True)
+pl_path = BASE / "BM_Perform_Lyrics.evoset"
+pl_data = json.loads(pl_path.read_text(encoding="utf-8"))
+pl_data["songs"][0]["lyrics"] = BM_LYRICS_LRC
+pl_path.write_text(json.dumps(pl_data, indent=2), encoding="utf-8")
+print("ADDED LRC LYRICS to BM_Perform_Lyrics.evoset")

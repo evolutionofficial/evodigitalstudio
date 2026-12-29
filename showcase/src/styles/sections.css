@@ -1,3 +1,192 @@
+/* Top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 120;
+  background: linear-gradient(90deg, #2d7bff, #3fc8ff, #ffffff);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(63, 200, 255, 0.8);
+}
+
+/* Bespoke softly-blurred per-section ambient layers */
+.amb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.amb-stage-beams {
+  filter: blur(44px);
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+.amb-soft {
+  filter: blur(36px);
+  opacity: 0.75;
+  mix-blend-mode: screen;
+}
+.amb-neural {
+  filter: blur(2px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+/* Glowing concert fixture lamp bases anchored along top truss */
+.stage-truss-lamps {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 2;
+}
+.truss-lamp {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 10px;
+  border-radius: 999px;
+  animation: lampPulse 3.6s ease-in-out infinite alternate;
+}
+.truss-lamp.is-blue {
+  background: radial-gradient(ellipse, #e8f6ff 0%, #3fc8ff 40%, rgba(45, 123, 255, 0.2) 85%, transparent 100%);
+  box-shadow:
+    0 0 18px rgba(63, 200, 255, 0.9),
+    0 0 46px rgba(45, 123, 255, 0.65),
+    0 14px 48px rgba(45, 123, 255, 0.45);
+}
+.truss-lamp.is-white {
+  background: radial-gradient(ellipse, #ffffff 0%, #d4eeff 45%, rgba(160, 210, 255, 0.15) 85%, transparent 100%);
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.85),
+    0 0 44px rgba(140, 205, 255, 0.55),
+    0 14px 44px rgba(220, 240, 255, 0.35);
+}
+@keyframes lampPulse {
+  0% { opacity: 0.52; transform: translateX(-50%) scale(0.92); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.12); }
+}
+
+/* Keep section content crisp above ambient layers */
+.section-block > .container,
+.chapter-anchor > .section-block > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Interactive cursor-tracking spotlight sheen on modern cards */
+.platform-card,
+.rail-card,
+.fx-card,
+.feat-spotlight,
+.lyric-card {
+  position: relative;
+}
+.platform-card::before,
+.rail-card::before,
+.fx-card::before,
+.feat-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(106, 184, 255, 0.12), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.platform-card:hover::before,
+.rail-card:hover::before,
+.fx-card:hover::before,
+.feat-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Cinema video player inside #lyrics */
+.lyrics-cinema {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #02050c;
+  overflow: hidden;
+}
+.perf-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.perf-video.is-active { opacity: 1; z-index: 2; }
+.cinema-toggle {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(5, 8, 15, 0.82);
+  border: 1px solid rgba(106, 174, 255, 0.48);
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+.cinema-toggle:hover { background: var(--accent); border-color: var(--accent-cyan); }
+.lyric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+.lyric-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 22, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--lc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.lyric-card .lyric-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--lc);
+}
+
+/* Remove harsh checkerboard noise globally for modern smooth ambience */
+.grid-bg { background-image: none; }
+
+/* Fix blurry zoom in moment-zoom: crisp 3D depth crossfade instead of 3.2x upscale */
+.moment-zoom .mz-base {
+  transition: transform 0.55s var(--ease-out), opacity 0.45s ease !important;
+  transform-origin: center center !important;
+}
+.moment-zoom .mz-plugin {
+  transform: scale(0.92) !important;
+}
+.moment-zoom.is-zoomed .mz-base {
+  transform: scale(0.96) !important;
+  opacity: 0.14 !important;
+}
+.moment-zoom.is-zoomed .mz-plugin {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
 /* ---------------------------------------------------------------
    01. INTRO STAGE (Black screen sound-wave -> floating real logo)
 --------------------------------------------------------------- */
@@ -123,9 +312,19 @@
 /* ---------------------------------------------------------------
    02. 3D STUDIO HERO
 --------------------------------------------------------------- */
+.feat-spot-actions .btn-ghost.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-cyan);
+  color: #fff;
+}
+.hero-jump-btn {
+  align-self: flex-end;
+  white-space: nowrap;
+}
+/* Clean soft blurred backdrop for #studio-hero */
 .hero3d-section {
   position: relative;
-  background: rgba(2, 5, 12, 0.58);
+  background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(16, 42, 92, 0.28), rgba(2, 5, 12, 0.92) 72%);
   border-top: 1px solid var(--line);
 }
 .hero3d-section.is-3d {
